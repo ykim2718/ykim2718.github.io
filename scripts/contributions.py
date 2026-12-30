@@ -1,6 +1,8 @@
-"""Count the owner's commits per day in the repositories on the page's cards, into contributions.json.
+"""Refresh the data of the start page from the repositories on its cards.
 
-A commit counts when GitHub links its author to USER, on the date written in the commit.
+contributions.json: the owner's commits per day. A commit counts when GitHub links its author to USER,
+on the date written in the commit.
+recent.json: the notes changed last. Moving or renaming a file does not count as a change.
 """
 import json, os, re, subprocess, sys, tempfile, time, urllib.request
 from collections import Counter
@@ -9,6 +11,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 USER = 'ykim2718'
+RECENT = 10
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -30,10 +33,15 @@ def get_json(request):
         return json.load(r)
 
 
-def clone(repo, tmp):
-    subprocess.run(['git', 'init', '-q', '--bare', tmp], check=True)
-    subprocess.run(['git', '-C', tmp, 'fetch', '-q', '--filter=tree:0', f'https://github.com/{USER}/{repo}.git',
-                    '+HEAD:refs/heads/main'], check=True, timeout=180, capture_output=True, text=True)
+def git(folder, *args):
+    return subprocess.run(['git', '-C', folder, '-c', 'core.quotePath=false', *args], check=True, timeout=180,
+                          capture_output=True, encoding='utf-8').stdout
+
+
+def clone(repo, folder, has_notes):
+    """History only; with has_notes also the file names, but no file contents."""
+    subprocess.run(['git', 'clone', '-q', '--bare', '--single-branch', '--filter=' + ('blob:none' if has_notes else 'tree:0'),
+                    f'https://github.com/{USER}/{repo}.git', folder], check=True, timeout=180, capture_output=True, text=True)
 
 
 def own_commits(repo):
@@ -51,19 +59,52 @@ def own_commits(repo):
         page += 1
 
 
-def commit_dates(repo):
+def commit_dates(repo, folder):
     """Date of each of those commits. The API gives UTC only, so the local date comes from git."""
     own = own_commits(repo)
-    if not own:
-        return []
-    with tempfile.TemporaryDirectory() as tmp:
-        retry(f'{repo} clone', lambda: clone(repo, tmp))
-        log = subprocess.run(['git', '-C', tmp, 'log', 'refs/heads/main', '--format=%H %ad', '--date=short'],
-                             check=True, capture_output=True, text=True).stdout
-    dates = dict(line.split() for line in log.splitlines())
+    dates = dict(line.split() for line in git(folder, 'log', '--format=%H %ad', '--date=short').splitlines())
     if own - dates.keys():
-        sys.exit(f'{repo}: {len(own - dates.keys())} commits are missing from the clone')
+        sys.exit(f'::error::{repo}: {len(own - dates.keys())} commits are missing from the clone')
     return [dates[h] for h in own]
+
+
+def recent_notes(repo, folder, titles):
+    """The notes changed last, newest first. The English and Korean files of a note are one note."""
+    files = [f for f in git(folder, 'ls-tree', '-r', '--name-only', 'HEAD').splitlines()
+             if f.endswith('.md') and '/' in f and f[0] != '.' and not f.endswith('README.md')]
+    now_at, changed = {f: f for f in files}, {}  # name at that point of the history -> name today
+    for line in git(folder, 'log', '-M100%', '--name-status', '--format=@%at %ad', '--date=short', '--', '*.md').splitlines():
+        if line.startswith('@'):
+            when = line[1:].split()
+        elif line:
+            status, *names = line.split('\t')
+            today = now_at.get(names[-1])
+            if today and status == 'R100':
+                now_at[names[0]] = now_at.pop(names[-1])
+            elif today:
+                changed.setdefault(today, (int(when[0]), when[1]))
+    notes = {}
+    for f, when in changed.items():
+        notes.setdefault(re.sub(r'(-ko)?\.md$', '', f), []).append((when, f))
+    rows = []
+    for versions in sorted(notes.values(), key=max, reverse=True)[:RECENT]:
+        f = min((f for _, f in versions), key=lambda f: f.endswith('-ko.md'))
+        title = titles.get(f)
+        if not title:
+            text = retry(f'{repo} {f}', lambda: git(folder, 'show', 'HEAD:' + f))
+            head = re.search(r'^# (.+)', text, re.M)
+            title = re.sub(r'[*`]', '', head.group(1)).strip() if head else Path(f).stem.replace('-', ' ')
+        (time_, day), _ = max(versions)
+        rows.append((time_, {'repo': repo, 'title': title, 'path': f, 'date': day}))
+    return rows
+
+
+def read_repo(repo):
+    titles = data[repo]['d']
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = os.path.join(tmp, 'repo')
+        retry(f'{repo} clone', lambda: clone(repo, folder, bool(titles)))
+        return commit_dates(repo, folder), recent_notes(repo, folder, titles) if titles else []
 
 
 def year_rows(y, per_day):
@@ -77,9 +118,10 @@ def year_rows(y, per_day):
 
 
 page = (ROOT / 'index.html').read_text(encoding='utf-8')
-repos = list(json.loads(re.search(r'DATA=(\{.*\});\n', page).group(1)))
+data = json.loads(re.search(r'DATA=(\{.*\});\n', page).group(1))
 with ThreadPoolExecutor(6) as pool:
-    dates = dict(zip(repos, pool.map(commit_dates, repos)))
+    found = dict(zip(data, pool.map(read_repo, data)))
+dates = {r: ds for r, (ds, _) in found.items()}
 per_day = Counter(d for ds in dates.values() for d in ds)
 if not per_day:
     sys.exit('no contributions found')
@@ -88,4 +130,7 @@ years = {str(y): year_rows(y, per_day) for y in sorted({int(d[:4]) for d in per_
 asof = (datetime.now(timezone.utc) - timedelta(hours=6)).strftime('%Y-%m-%d')
 (ROOT / 'contributions.json').write_text(
     json.dumps({'asof': asof, 'years': years}, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
+recent = sorted((row for _, rows in found.values() for row in rows), key=lambda row: row[0], reverse=True)[:RECENT]
+(ROOT / 'recent.json').write_text(
+    json.dumps([note for _, note in recent], ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 print(asof, {r: len(ds) for r, ds in dates.items()}, sorted(Counter(d[:4] for d in per_day.elements()).items()))

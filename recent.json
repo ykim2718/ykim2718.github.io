@@ -1,0 +1,62 @@
+[
+ {
+  "repo": "AIML",
+  "title": "Time Series Foundation Model Benchmarking Report",
+  "path": "Models/Time-Series-Foundation-Model/TSFM-Benchmarking/tsfm-benchmarking-report-ko.md",
+  "date": "2026-12-27"
+ },
+ {
+  "repo": "AIML",
+  "title": "Time Series Foundation Model Benchmarking Specification",
+  "path": "Models/Time-Series-Foundation-Model/TSFM-Benchmarking/tsfm-benchmarking-spec-ko.md",
+  "date": "2026-12-27"
+ },
+ {
+  "repo": "Math",
+  "title": "Simplex Representation and Ternary Diagram",
+  "path": "Geometry/simplex-representation-and-ternary-diagram-ko.md",
+  "date": "2026-12-27"
+ },
+ {
+  "repo": "AIML",
+  "title": "From Neuron to Perceptron",
+  "path": "Models/Neural-Network-Theory/Neuron-to-Perceptron/neuron-to-perceptron-lecture-ko.md",
+  "date": "2026-12-26"
+ },
+ {
+  "repo": "Math",
+  "title": "Sharp Upper Bound",
+  "path": "Sharp-Upper-Bound/sharp-upper-bound-lecture-ko.md",
+  "date": "2026-12-25"
+ },
+ {
+  "repo": "Math",
+  "title": "NU Prediction Model Improvement",
+  "path": "Statistical Process Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement.md",
+  "date": "2026-12-25"
+ },
+ {
+  "repo": "Math",
+  "title": "Standard Deviation of Standard Deviations",
+  "path": "Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-ko.md",
+  "date": "2026-12-24"
+ },
+ {
+  "repo": "Math",
+  "title": "NU Prediction Model Improvement: Case Study of Within-Wafer Improvement",
+  "path": "Statistical Process Control/NU-Prediction-Model-Improvement/within-wafer-improvement-case-study.md",
+  "date": "2026-12-24"
+ },
+ {
+  "repo": "Math",
+  "title": "NU Prediction Model Improvement: Case Study of NU Accuracy Improvement",
+  "path": "Statistical Process Control/NU-Prediction-Model-Improvement/nu-accuracy-improvement-case-study-ko.md",
+  "date": "2026-12-24"
+ },
+ {
+  "repo": "Math",
+  "title": "R2 in Excel and scikit-learn",
+  "path": "R2-Excel-vs-Sklearn/r2-excel-vs-sklearn-ko.md",
+  "date": "2026-12-24"
+ }
+]

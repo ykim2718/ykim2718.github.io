@@ -30,6 +30,13 @@ header #ver{font-size:14px;margin-bottom:12px;max-width:none;font-variant-numeri
 #days .l1{background:var(--c1)}#days .l2{background:var(--c2)}#days .l3{background:var(--c3)}#days .l4{background:var(--c4)}
 #top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
 #top section{background:var(--card);border-radius:14px;padding:22px 22px 10px}
+@media(hover:hover){#top section:hover{animation:wiggle .3s linear infinite;box-shadow:0 10px 25px rgba(0,0,0,.1)}}
+@keyframes wiggle{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-1.5px,1px) rotate(-.5deg)}50%{transform:translate(1.5px,-1px) rotate(.5deg)}75%{transform:translate(-1px,-1.5px) rotate(-.2deg)}100%{transform:translate(1px,1.5px) rotate(.2deg)}}
+#new{margin-top:16px;background:var(--card);border-radius:14px;padding:22px 22px 10px}
+#new h2{font-size:21px;line-height:1.3;margin:0 0 12px}
+#new ol{list-style:none;margin:0;padding:0}
+#new li{align-items:baseline;border:0;border-top:1px solid var(--line)}
+#new small{flex:none;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
 #top h2{font-size:21px;line-height:1.3;margin:0 0 12px}
 #top a{display:block;text-decoration:none;border-top:1px solid var(--line);padding:14px 0}
 #top a:hover b{color:var(--acc);text-decoration:underline}
@@ -68,14 +75,14 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 [hidden]{display:none!important}
 @media(max-width:1000px){#top{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#top{grid-template-columns:1fr}#cal{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}#yr{display:flex;align-items:center;gap:14px}#sum{margin:0}.sc{padding-bottom:12px}main,header{padding-left:16px;padding-right:16px}header{padding-top:32px}h1{font-size:34px}.g{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.c.o{grid-template-columns:1fr;gap:12px;padding:14px}.c.o .h img{width:130px}li{flex-direction:column;gap:6px}.l span{padding-left:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#top section:hover{animation:none}}
 </style>
 </head>
 <body>
 <header>
 <h1>yRocket's Notes and Code</h1>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 5 | Created 2026-12-30 | Updated 2026-12-30 12:43 AM CST</p>
+<p id="ver">Version 6 | Created 2026-12-30 | Updated 2026-12-30 1:06 AM CST</p>
 <p>Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
@@ -84,6 +91,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <div class="sc" tabindex="0" role="group" aria-label="Contribution calendar"><div id="days"></div></div>
 </section>
 <div id="top"></div>
+<section id="new" hidden><h2>Recent Notes</h2><ol></ol></section>
 <div class="find"><input id="q" type="search" placeholder="Search titles and folders" aria-label="Search titles and folders"><span id="hit" role="status"></span></div>
 <div id="docs"></div>
 <footer>Every note opens on GitHub. Listing as of 2026-12-29<span id="asof"></span>.</footer>
@@ -95,12 +103,15 @@ const GROUPS=[
  ['Semiconductors',[['Semiconductor','AI for chip design, devices and yield, plus non-volatile memory and test data']]],
  ['Programming',[['Snippets','Example code by language, from Python and C++ to Fortran and shell'],['MongoDB','Scripts to install, back up and restore MongoDB on Windows, and a REST API']]],
  ['Mathematics',[['Math','Linear algebra, statistics, process control and design of experiments, with worked examples']]]];
-// Interactive charts on GitHub Pages, by repository and note (the note's path without -ko and .md).
-const CHARTS={Math:{
- 'F1-Score/f1-score':'F1-Score/f1-score.html',
- 'Geometry/simplex-representation-and-ternary-diagram':'Geometry/simplex-representation-and-ternary-diagram-interactive-ko.html',
- 'Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations':'Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-interactive-ko.html',
- 'Statistical Process Control/NU-Prediction-Model-Improvement/within-wafer-improvement-case-study':'Statistical Process Control/NU-Prediction-Model-Improvement/within-wafer-improvement-case-study.html'}};
+// Pages on GitHub Pages that belong to a note, by repository and note (the note's path without -ko and .md).
+const PAGES={AIML:{
+ 'Feature-Engineering/IGTD/image-generator-for-tabular-data':['Slides','Feature-Engineering/IGTD/IGTD_Lecture_Slides.html']},
+Math:{
+ 'F1-Score/f1-score':['Interactive chart','F1-Score/f1-score.html'],
+ 'Geometry/simplex-representation-and-ternary-diagram':['Interactive chart','Geometry/simplex-representation-and-ternary-diagram-interactive-ko.html'],
+ 'Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations':['Interactive chart','Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-interactive-ko.html'],
+ 'Statistical Process Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement':['Slides','Statistical Process Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html'],
+ 'Statistical Process Control/NU-Prediction-Model-Improvement/within-wafer-improvement-case-study':['Interactive chart','Statistical Process Control/NU-Prediction-Model-Improvement/within-wafer-improvement-case-study.html']}};
 const $=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const enc=p=>p.split('/').map(encodeURIComponent).join('/');
 const url=(r,p,k='blob')=>`https://github.com/${OWNER}/${r}`+(p?`/${k}/main/`+enc(p):'');
@@ -127,8 +138,8 @@ for(const [g,repos] of GROUPS){
      const m=o.en||o.ko,name=d[o.en]||d[o.ko]||nice(k.split('/').pop()),l=$('span',{className:'l'});
      if(o.ko&&o.en)l.append($('a',{href:url(r,o.en),textContent:'English',ariaLabel:name+', English'}),$('a',{href:url(r,o.ko),textContent:'Korean',ariaLabel:name+', Korean'}));
      else if(o.ko)l.append($('span',{textContent:'Korean'}));
-     const chart=CHARTS[r]?.[k];
-     if(chart)l.append($('a',{href:`https://${OWNER}.github.io/${r}/`+enc(chart),textContent:'Interactive chart',ariaLabel:name+', interactive chart'}));
+     const page=PAGES[r]?.[k];
+     if(page)l.append($('a',{href:`https://${OWNER}.github.io/${r}/`+enc(page[1]),textContent:page[0],ariaLabel:name+', '+page[0]}));
      const li=$('li',{},$('div',{},$('a',{className:'t',href:url(r,m),textContent:name}),$('code',{textContent:k.split('/').slice(1,-1).join(' / ')})),l);
      li.dataset.s=norm(r+' '+name+' '+k);u.append(li)}
     c.append(b,u);toggle(c,false)}
@@ -152,6 +163,11 @@ fetch('contributions.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;
  CAL=j.years;Object.keys(CAL).sort().reverse().forEach(y=>year.append($('option',{textContent:y})));drawYear();
  document.getElementById('asof').textContent=`, contributions to these repositories as of ${j.asof}`;
 }).catch(()=>{document.getElementById('sum').textContent='Contributions could not be loaded.'});
+const new_=document.getElementById('new');
+fetch('recent.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
+ new_.querySelector('ol').append(...j.map(n=>$('li',{},$('a',{className:'t',href:url(n.repo,n.path),textContent:n.title}),$('small',{textContent:n.repo+' | '+n.date}))));
+ new_.hidden=!!q.value;
+}).catch(()=>new_.remove());
 const q=document.getElementById('q');
 q.addEventListener('input',()=>{
  const w=norm(q.value).split(/\s+/).filter(Boolean),on=w.length>0,has=x=>w.every(s=>x.dataset.s.includes(s));let n=0;
@@ -161,7 +177,7 @@ q.addEventListener('input',()=>{
   c.hidden=li.length?!k:!has(c);n+=li.length?k:!c.hidden;
   if(li.length)toggle(c,on&&k>0)});
  docs.querySelectorAll('.r').forEach(x=>x.hidden=!x.querySelector('.c:not([hidden])'));
- top_.hidden=document.getElementById('cal').hidden=on;document.getElementById('hit').textContent=on?(n?many(n,'result'):'No results'):''});
+ top_.hidden=new_.hidden=document.getElementById('cal').hidden=on;document.getElementById('hit').textContent=on?(n?many(n,'result'):'No results'):''});
 </script>
 </body>
 </html>

@@ -75,7 +75,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <h1>yRocket's Notes and Code</h1>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 4 | Created 2026-12-30 | Updated 2026-12-30 12:38 AM CST</p>
+<p id="ver">Version 5 | Created 2026-12-30 | Updated 2026-12-30 12:43 AM CST</p>
 <p>Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
@@ -95,6 +95,12 @@ const GROUPS=[
  ['Semiconductors',[['Semiconductor','AI for chip design, devices and yield, plus non-volatile memory and test data']]],
  ['Programming',[['Snippets','Example code by language, from Python and C++ to Fortran and shell'],['MongoDB','Scripts to install, back up and restore MongoDB on Windows, and a REST API']]],
  ['Mathematics',[['Math','Linear algebra, statistics, process control and design of experiments, with worked examples']]]];
+// Interactive charts on GitHub Pages, by repository and note (the note's path without -ko and .md).
+const CHARTS={Math:{
+ 'F1-Score/f1-score':'F1-Score/f1-score.html',
+ 'Geometry/simplex-representation-and-ternary-diagram':'Geometry/simplex-representation-and-ternary-diagram-interactive-ko.html',
+ 'Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations':'Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-interactive-ko.html',
+ 'Statistical Process Control/NU-Prediction-Model-Improvement/within-wafer-improvement-case-study':'Statistical Process Control/NU-Prediction-Model-Improvement/within-wafer-improvement-case-study.html'}};
 const $=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const enc=p=>p.split('/').map(encodeURIComponent).join('/');
 const url=(r,p,k='blob')=>`https://github.com/${OWNER}/${r}`+(p?`/${k}/main/`+enc(p):'');
@@ -121,6 +127,8 @@ for(const [g,repos] of GROUPS){
      const m=o.en||o.ko,name=d[o.en]||d[o.ko]||nice(k.split('/').pop()),l=$('span',{className:'l'});
      if(o.ko&&o.en)l.append($('a',{href:url(r,o.en),textContent:'English',ariaLabel:name+', English'}),$('a',{href:url(r,o.ko),textContent:'Korean',ariaLabel:name+', Korean'}));
      else if(o.ko)l.append($('span',{textContent:'Korean'}));
+     const chart=CHARTS[r]?.[k];
+     if(chart)l.append($('a',{href:`https://${OWNER}.github.io/${r}/`+enc(chart),textContent:'Interactive chart',ariaLabel:name+', interactive chart'}));
      const li=$('li',{},$('div',{},$('a',{className:'t',href:url(r,m),textContent:name}),$('code',{textContent:k.split('/').slice(1,-1).join(' / ')})),l);
      li.dataset.s=norm(r+' '+name+' '+k);u.append(li)}
     c.append(b,u);toggle(c,false)}

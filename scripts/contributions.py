@@ -16,14 +16,15 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def retry(what, call):
-    """Run call, and try again after a pause when GitHub refuses or drops the request."""
+    """Run call, and try again after a pause when it fails for any reason, so one bad request does not end the job."""
     for pause in (5, 20, 60, None):
         try:
             return call()
-        except (OSError, subprocess.SubprocessError) as e:
-            detail = getattr(e, 'stderr', None) or e
+        except Exception as e:
+            detail = ' '.join(f"{type(e).__name__}: {getattr(e, 'stderr', None) or e}".split())  # one line, as GitHub's log needs
             if pause is None:
-                sys.exit(f'::error::{what}: {detail}')
+                print(f'::error::{what}: {detail}', flush=True)
+                sys.exit(1)
             print(f'::warning::{what}: {detail}; trying again in {pause} s', flush=True)
             time.sleep(pause)
 
@@ -34,7 +35,7 @@ def get_json(request):
 
 
 def git(folder, *args):
-    return subprocess.run(['git', '-C', folder, '-c', 'core.quotePath=false', *args], check=True, timeout=180,
+    return subprocess.run(['git', '-C', folder, '-c', 'core.quotePath=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', *args], check=True, timeout=180,
                           capture_output=True, encoding='utf-8').stdout
 
 
@@ -52,7 +53,7 @@ def own_commits(repo):
     found, page = set(), 1
     while True:
         url = f'https://api.github.com/repos/{USER}/{repo}/commits?author={USER}&per_page=100&page={page}'
-        rows = retry(f'{repo} commit list', lambda: get_json(urllib.request.Request(url, headers=headers)))
+        rows = get_json(urllib.request.Request(url, headers=headers))
         found.update(c['sha'] for c in rows)
         if len(rows) < 100:
             return found
@@ -64,7 +65,7 @@ def commit_dates(repo, folder):
     own = own_commits(repo)
     dates = dict(line.split() for line in git(folder, 'log', '--format=%H %ad', '--date=short').splitlines())
     if own - dates.keys():
-        sys.exit(f'::error::{repo}: {len(own - dates.keys())} commits are missing from the clone')
+        raise RuntimeError(f'{len(own - dates.keys())} commits are missing from the clone')
     return [dates[h] for h in own]
 
 
@@ -91,7 +92,7 @@ def recent_notes(repo, folder, titles):
         f = min((f for _, f in versions), key=lambda f: f.endswith('-ko.md'))
         title = titles.get(f)
         if not title:
-            text = retry(f'{repo} {f}', lambda: git(folder, 'show', 'HEAD:' + f))
+            text = git(folder, 'show', 'HEAD:' + f)
             head = re.search(r'^# (.+)', text, re.M)
             title = re.sub(r'[*`]', '', head.group(1)).strip() if head else Path(f).stem.replace('-', ' ')
         (time_, day), _ = max(versions)
@@ -101,9 +102,9 @@ def recent_notes(repo, folder, titles):
 
 def read_repo(repo):
     titles = data[repo]['d']
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         folder = os.path.join(tmp, 'repo')
-        retry(f'{repo} clone', lambda: clone(repo, folder, bool(titles)))
+        clone(repo, folder, bool(titles))
         return commit_dates(repo, folder), recent_notes(repo, folder, titles) if titles else []
 
 
@@ -120,7 +121,7 @@ def year_rows(y, per_day):
 page = (ROOT / 'index.html').read_text(encoding='utf-8')
 data = json.loads(re.search(r'DATA=(\{.*\});\n', page).group(1))
 with ThreadPoolExecutor(6) as pool:
-    found = dict(zip(data, pool.map(read_repo, data)))
+    found = dict(zip(data, pool.map(lambda repo: retry(repo, lambda: read_repo(repo)), data)))
 dates = {r: ds for r, (ds, _) in found.items()}
 per_day = Counter(d for ds in dates.values() for d in ds)
 if not per_day:

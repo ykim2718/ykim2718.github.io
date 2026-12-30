@@ -1,0 +1,31 @@
+name: Update the contribution calendar
+on:
+  schedule:
+    - cron: '17 6 * * *' # every day, 00:17 CST / 01:17 CDT
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/contributions.py, .github/workflows/contributions.yml]
+permissions:
+  contents: write
+  pages: write
+concurrency: contributions
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 scripts/contributions.py
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add contributions.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update the contribution calendar'
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

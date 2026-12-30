@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [scripts/contributions.py, .github/workflows/contributions.yml]
+    paths: [index.html, scripts/contributions.py, .github/workflows/contributions.yml]
 permissions:
   contents: write
   pages: write
@@ -17,6 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 scripts/contributions.py
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Commit and publish
         env:
           GH_TOKEN: ${{ github.token }}

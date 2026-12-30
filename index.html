@@ -75,11 +75,11 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <h1>yRocket's Notes and Code</h1>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 2 | Created 2026-12-30 | Updated 2026-12-30 12:31 AM CST</p>
+<p id="ver">Version 3 | Created 2026-12-30 | Updated 2026-12-30 12:37 AM CST</p>
 <p>Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
-<section id="cal" aria-label="GitHub contributions by day">
+<section id="cal" aria-label="Contributions to these repositories by day">
 <div id="yr"><select id="year" aria-label="Year"></select><p id="sum" role="status"></p></div>
 <div class="sc" tabindex="0" role="group" aria-label="Contribution calendar"><div id="days"></div></div>
 </section>
@@ -142,7 +142,7 @@ const drawYear=()=>{
 year.onchange=drawYear;
 fetch('contributions.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
  CAL=j.years;Object.keys(CAL).sort().reverse().forEach(y=>year.append($('option',{textContent:y})));drawYear();
- document.getElementById('asof').textContent=`, contributions as of ${j.asof}`;
+ document.getElementById('asof').textContent=`, contributions to these repositories as of ${j.asof}`;
 }).catch(()=>{document.getElementById('sum').textContent='Contributions could not be loaded.'});
 const q=document.getElementById('q');
 q.addEventListener('input',()=>{

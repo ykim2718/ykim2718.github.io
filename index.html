@@ -87,7 +87,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <h1>yRocket's Posts and Codes</h1>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 12 | Created 2026-12-30 | Updated 2026-12-31 12:43 PM CST</p>
+<p id="ver">Version 13 | Created 2026-12-30 | Updated 2026-12-31 12:53 PM CST</p>
 <p>Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
@@ -185,7 +185,7 @@ const new_=document.getElementById('new');
 // A note is new for 14 days after its date, counted in US Central days.
 const NEW_DAYS=14, today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Chicago'});
 // recent.json holds the 10 notes listed below and, after them, every other note that is still new.
-const isNew=n=>(Date.parse(today)-Date.parse(n.date))/864e5<=NEW_DAYS, badge=()=>$('span',{className:'new',textContent:'New'});
+const isNew=n=>(Date.parse(today)-Date.parse(n.date))/864e5<=NEW_DAYS, badge=(n='')=>$('span',{className:'new',textContent:('New '+n).trim()});
 const recent=fetch('recent.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
  new_.querySelector('ol').append(...j.slice(0,10).map(n=>$('li',{},$('div',{},$('a',{className:'t',href:url(n.repo,n.path),textContent:n.title}),...isNew(n)?[badge()]:[]),$('small',{},`${n.repo}/${n.path.split('/')[0]} | `,$('span',{textContent:n.date})))));
  new_.hidden=!!q.value;
@@ -196,7 +196,7 @@ Promise.all([listed,recent]).then(([,fresh])=>{
  if(fresh instanceof Set)docs.querySelectorAll('.c').forEach(c=>{
   const L=[...c.querySelectorAll('li')].filter(x=>fresh.has(x.dataset.k));
   L.forEach(x=>x.querySelector('.t').after(badge()));
-  if(L.length)c.querySelector('img').after(badge())});
+  if(L.length)c.querySelector('img').after(badge(L.length))});
  if(location.hash)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({behavior:'instant'})});
 const q=document.getElementById('q');
 q.addEventListener('input',()=>{

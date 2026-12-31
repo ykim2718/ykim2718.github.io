@@ -1,5 +1,22 @@
 [
  {
+  "at": "2026-12-31T22:44:37Z",
+  "kind": "push",
+  "n": 1,
+  "changes": [
+   {
+    "text": "1 excerpt written",
+    "names": []
+   }
+  ]
+ },
+ {
+  "at": "2026-12-31T22:44:26Z",
+  "kind": "page",
+  "version": 22,
+  "text": "Keep the cards open and the position when coming back to the page"
+ },
+ {
   "at": "2026-12-31T22:41:31Z",
   "kind": "manual",
   "n": 4,

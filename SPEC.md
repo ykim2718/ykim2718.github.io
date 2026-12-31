@@ -29,7 +29,8 @@ ykim2718.github.io/
 ├─ .github/workflows/contributions.yml  자동 갱신 작업
 ├─ thumbs/<repo>/<폴더>.svg              폴더 카드 그림
 ├─ thumbs/folder.svg                    그림이 아직 없는 새 폴더의 기본 그림
-└─ .claude/skills/spec-driven-operation/SKILL.md  SPEC대로 코드를 맞추는 작업 순서
+├─ .claude/skills/spec-driven-operation/SKILL.md  SPEC대로 코드를 맞추는 작업 순서
+└─ .claude/skills/sdo/SKILL.md         위 작업의 짧은 이름 (/sdo)
 ```
 
 - 외부 라이브러리와 빌드 과정 없이 `index.html` 하나로 동작한다.

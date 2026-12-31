@@ -4,7 +4,7 @@
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 15 |
+| 이 SPEC이 기술하는 페이지 | Version 16 |
 | SPEC 작성일 | 2026-12-31 |
 
 ## 1. 운영 원칙 (SPEC as SOURCE)
@@ -52,7 +52,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 �
 | 항목 | 내용 |
 |---|---|
 | 제목 (브라우저 탭 제목도 같음) | yRocket's Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 15 \| Created 2026-12-30 \| Updated 2026-12-31 12:56 PM CST` |
+| 버전 줄 (제목 바로 밑) | `Version 16 \| Created 2026-12-30 \| Updated 2026-12-31 1:03 PM CST` |
 | 소개 | Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
 - Created는 바꾸지 않는다.
@@ -92,6 +92,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 �
 - 한 줄의 왼쪽에 제목, 오른쪽 끝에 `<repo>/<최상위 폴더> | <날짜>`를 표시한다. 예: `Math/Statistical Process Control | 2026-12-30`. 폴더는 한 단계만, 실제 이름 그대로 쓰고 `|` 앞뒤에 빈칸을 하나씩 둔다.
 - 제목을 누르면 GitHub 문서가 열린다.
 - 목록은 새 문서가 더 많아도 10개만 보인다.
+- 제목 `Recent Posts` 옆에 작은 글씨로 `Latest 10 | 141 new in the last 14 days`처럼 `New` 배지가 붙는 전체 문서 수를 쓴다. 새 문서가 없으면 `Latest 10`만 쓴다.
 - **`New` 배지:** 최근 14일 이내에 바뀐 문서는 10개가 넘어도 모두 배지를 붙인다. 페이지를 연 날(미국 중부 날짜)에서 문서 날짜를 뺀 값이 14 이하이면 최근이고, 15일째부터 배지가 없어진다. 붙이는 곳은 다음 세 곳이다.
   - Recent Posts: 제목 바로 뒤
   - 폴더 안의 문서 목록: 제목 바로 뒤
@@ -355,3 +356,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 13 | 폴더 그림의 `New` 배지에 새 문서 수 표시 |
 | 14 | `New` 배지를 노란 바탕에 빨간 글씨로 변경 |
 | 15 | `New` 배지를 빨간 바탕에 노란 글씨로 변경 |
+| 16 | Recent Posts 제목 옆에 새 문서 수 표시 |

@@ -33,7 +33,8 @@ header #ver{font-size:14px;margin-bottom:12px;max-width:none;font-variant-numeri
 @media(hover:hover){.c:not(.o):hover{animation:wiggle .3s linear infinite}}
 @keyframes wiggle{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-1.5px,1px) rotate(-.5deg)}50%{transform:translate(1.5px,-1px) rotate(.5deg)}75%{transform:translate(-1px,-1.5px) rotate(-.2deg)}100%{transform:translate(1px,1.5px) rotate(.2deg)}}
 #new{margin-top:16px;background:var(--card);border-radius:14px;padding:22px 22px 10px}
-#new h2{font-size:21px;line-height:1.3;margin:0 0 12px}
+#new h2{font-size:21px;line-height:1.3;margin:0 0 12px;display:flex;align-items:baseline;gap:2px 12px;flex-wrap:wrap}
+#new h2 small{font-weight:400}
 #new ol{list-style:none;margin:0;padding:0}
 #new li{align-items:baseline;border:0;border-top:1px solid var(--line)}
 #new small span{white-space:nowrap}
@@ -87,7 +88,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <h1>yRocket's Posts and Codes</h1>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 15 | Created 2026-12-30 | Updated 2026-12-31 12:56 PM CST</p>
+<p id="ver">Version 16 | Created 2026-12-30 | Updated 2026-12-31 1:03 PM CST</p>
 <p>Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
@@ -187,9 +188,11 @@ const NEW_DAYS=14, today=new Date().toLocaleDateString('en-CA',{timeZone:'Americ
 // recent.json holds the 10 notes listed below and, after them, every other note that is still new.
 const isNew=n=>(Date.parse(today)-Date.parse(n.date))/864e5<=NEW_DAYS, badge=(n='')=>$('span',{className:'new',textContent:('New '+n).trim()});
 const recent=fetch('recent.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
+ const fresh=j.filter(isNew);
+ new_.querySelector('h2').append($('small',{textContent:'Latest 10'+(fresh.length?` | ${fresh.length} new in the last ${NEW_DAYS} days`:'')}));
  new_.querySelector('ol').append(...j.slice(0,10).map(n=>$('li',{},$('div',{},$('a',{className:'t',href:url(n.repo,n.path),textContent:n.title}),...isNew(n)?[badge()]:[]),$('small',{},`${n.repo}/${n.path.split('/')[0]} | `,$('span',{textContent:n.date})))));
  new_.hidden=!!q.value;
- return new Set(j.filter(isNew).map(n=>n.repo+'/'+n.path.replace(/(-ko)?\.md$/,'')));
+ return new Set(fresh.map(n=>n.repo+'/'+n.path.replace(/(-ko)?\.md$/,'')));
 }).catch(()=>new_.remove());
 // The sections are drawn late, so go to the one in the address once everything above it is in place.
 Promise.all([listed,recent]).then(([,fresh])=>{

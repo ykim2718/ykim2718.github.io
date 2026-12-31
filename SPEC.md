@@ -4,7 +4,7 @@
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 14 |
+| 이 SPEC이 기술하는 페이지 | Version 15 |
 | SPEC 작성일 | 2026-12-31 |
 
 ## 1. 운영 원칙 (SPEC as SOURCE)
@@ -52,7 +52,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 �
 | 항목 | 내용 |
 |---|---|
 | 제목 (브라우저 탭 제목도 같음) | yRocket's Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 14 \| Created 2026-12-30 \| Updated 2026-12-31 12:54 PM CST` |
+| 버전 줄 (제목 바로 밑) | `Version 15 \| Created 2026-12-30 \| Updated 2026-12-31 12:56 PM CST` |
 | 소개 | Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
 - Created는 바꾸지 않는다.
@@ -158,8 +158,8 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 강조 | `#4338ca` | `#a5b4fc` |
 | 버튼 바탕 | `#eef2ff` | `#273057` |
 | 버튼 글자 | `#3730a3` | `#d5dcff` |
-| New 배지 바탕 (노랑) | `#ffdd00` | `#ffdd00` |
-| New 배지 글자 (빨강) | `#c00000` | `#c00000` |
+| New 배지 바탕 (빨강) | `#c00000` | `#c00000` |
+| New 배지 글자 (노랑) | `#ffdd00` | `#ffdd00` |
 | 달력: 기여 없음 | `#ebedf0` | `#1d2638` |
 | 달력 1단계 | `#9be9a8` | `#1b4a2a` |
 | 달력 2단계 | `#40c463` | `#2f7a3c` |
@@ -354,3 +354,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 12 | 14일 이내 문서는 10개가 넘어도 모두 `New` 배지 표시. 폴더 안 문서 목록에도 표시 |
 | 13 | 폴더 그림의 `New` 배지에 새 문서 수 표시 |
 | 14 | `New` 배지를 노란 바탕에 빨간 글씨로 변경 |
+| 15 | `New` 배지를 빨간 바탕에 노란 글씨로 변경 |

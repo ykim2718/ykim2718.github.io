@@ -159,7 +159,7 @@ per_day = Counter(d for ds in dates.values() for d in ds)
 if not per_day:
     sys.exit('no contributions found')
 years = {str(y): year_rows(y, per_day) for y in sorted({int(d[:4]) for d in per_day})}
-# The job runs just after midnight US Central; UTC-6 gives that date.
+# The job runs at 4 AM US Central; UTC-6 gives that date in summer too.
 asof = (datetime.now(timezone.utc) - timedelta(hours=6)).strftime('%Y-%m-%d')
 (ROOT / 'contributions.json').write_text(
     json.dumps({'asof': asof, 'years': years}, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
@@ -171,7 +171,7 @@ repos = {r: listed for r, (_, _, listed) in found.items()}
     json.dumps({'asof': asof, 'repos': repos}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 for r in cards:
     for f in repos[r]['n'].keys() - cards[r].keys():
-        print(f'::warning::{r}/{f} is a new folder: add its description and picture', flush=True)
+        print(f'::warning::{r}/{f} is a new folder: the daily Claude task adds its description and picture', flush=True)
     for f in cards[r].keys() - repos[r]['n'].keys():
         print(f'::warning::{r}/{f} is gone: remove its description and picture', flush=True)
 print(asof, {r: len(ds) for r, ds in dates.items()}, sorted(Counter(d[:4] for d in per_day.elements()).items()))

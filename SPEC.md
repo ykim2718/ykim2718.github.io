@@ -12,7 +12,7 @@
 1. 이 문서가 원본이고, 코드는 이 문서를 구현한 결과다.
 2. 변경은 SPEC을 먼저 고친 뒤 코드에 반영하고, 둘을 같은 commit에 넣는다.
 3. SPEC과 코드가 다르면 SPEC이 맞다. 코드를 SPEC에 맞춘다.
-4. 페이지를 고칠 때마다 Version을 1 올리고 Updated 시각을 바꾼다. 매일 자동 갱신되는 데이터는 여기에 해당하지 않는다.
+4. 페이지를 고칠 때마다 Version을 1 올리고 Updated 시각을 바꾼다. 매일 자동 갱신되는 데이터와 7.2의 새 폴더 카드 추가는 여기에 해당하지 않는다.
 5. 반영 후 9장의 확인 항목을 모두 통과해야 완료다.
 
 ## 2. 파일 구성
@@ -26,10 +26,12 @@ ykim2718.github.io/
 ├─ recent.json                          Recent Posts 데이터 (자동 생성)
 ├─ notes.json                           문서 목록 데이터 (자동 생성)
 ├─ scripts/contributions.py             위 세 JSON을 만드는 스크립트
+├─ scripts/new_folders.py               새 폴더를 찾고 폴더 카드의 규칙을 검사하는 스크립트
 ├─ .github/workflows/contributions.yml  자동 갱신 작업
 ├─ thumbs/<repo>/<폴더>.svg              폴더 카드 그림
 ├─ thumbs/folder.svg                    그림이 아직 없는 새 폴더의 기본 그림
 ├─ .claude/skills/spec-driven-operation/SKILL.md  SPEC대로 코드를 맞추는 작업 순서
+├─ .claude/skills/new-folder-cards/SKILL.md  새 폴더 카드를 추가하는 작업 순서
 └─ .claude/skills/sdo/SKILL.md         위 작업의 짧은 이름 (/sdo)
 ```
 
@@ -106,7 +108,7 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 항목 | 규칙 |
 |---|---|
 | 카드 내용 | 정사각형 그림, 폴더 이름, 설명, 문서 수 (문서가 없으면 파일 수, 파일 수도 없으면 `View on GitHub`) |
-| 새 폴더 | 8장에 아직 없는 폴더는 설명 없이 기본 그림 `thumbs/folder.svg`로 보인다 |
+| 새 폴더 | 7.2의 작업이 설명과 그림을 추가하기 전까지는 설명 없이 기본 그림 `thumbs/folder.svg`로 보인다 |
 | 문서가 있는 폴더 | 누르면 그 자리에서 펼쳐 문서 목록을 보인다. 다시 누르면 접힌다 |
 | 문서가 없는 폴더 | 누르면 GitHub의 그 폴더가 열린다 |
 | 흔들림 | 마우스를 올린 동안 0.3초 주기로 흔들린다. 펼친 카드, 마우스가 없는 기기, 움직임 줄이기를 켠 기기에서는 흔들리지 않는다 |
@@ -168,7 +170,7 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 
 ### 6.1 문서 목록 (`notes.json`)
 
-매일 자동으로 갱신된다. 폴더 설명만 `index.html`의 `FOLDERS`에 두고 손으로 관리한다.
+매일 자동으로 갱신된다. 폴더 설명은 `index.html`의 `FOLDERS`에 두며, 새 폴더의 설명은 7.2의 작업이 추가한다.
 
 - 형식: `{asof, repos: {repo: {n: {폴더: 파일 수}, d: {문서 경로: 제목}}}}`
 - 8장에 없는 새 폴더나 8장에 있는데 repo에서 없어진 폴더는 자동 갱신 작업에 경고로 남긴다.
@@ -204,10 +206,12 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 
 ## 7. 자동 갱신
 
+### 7.1 데이터 갱신 (GitHub Actions)
+
 | 항목 | 규칙 |
 |---|---|
 | 작업 이름 | Update the start page data |
-| 매일 실행 | `17 6 * * *` (00:17 CST, 01:17 CDT). GitHub 사정에 따라 늦게 시작할 수 있다 |
+| 매일 실행 | Austin 시각 04:00 (`0 4 * * *`, `timezone: America/Chicago`). 여름과 겨울 모두 같은 시각이다. GitHub 사정에 따라 늦게 시작할 수 있다 |
 | 그 밖의 실행 | 수동 실행, 그리고 `index.html`, `scripts/contributions.py`, 작업 파일이 `main`에 올라올 때 |
 | 갱신 대상 | `contributions.json`, `recent.json`, `notes.json` |
 | 게시 | 바뀐 것이 있을 때만 `github-actions[bot]`이 commit하고 Pages 게시를 요청한다. 기여 기준일이 날마다 바뀌므로 매일 한 번은 commit한다 |
@@ -215,9 +219,30 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 권한 | 작업에 기본으로 주어지는 `GITHUB_TOKEN`만 쓴다. 별도 키는 없다 |
 | 동시 실행 | 한 번에 하나만 실행한다. 제한 시간은 10분이다 |
 
+### 7.2 새 폴더 카드 추가 (Claude 예약 작업)
+
+| 항목 | 규칙 |
+|---|---|
+| 작업 이름 | New folder cards |
+| 매일 실행 | Austin 시각 04:30. 7.1이 늦어져도 되도록 폴더 목록은 repo에서 직접 읽는다 |
+| 대상 | 3장의 repo에 있으나 8장에 없는 최상위 폴더. 이름이 `.`으로 시작하는 폴더와 내용이 없는 submodule 링크는 뺀다 |
+| 하는 일 | 폴더 안의 파일을 읽고 8장의 규칙대로 설명과 그림을 만들어 `index.html`의 `FOLDERS`, 8장의 표, `thumbs/`에 추가하고 `main`에 push한다 |
+| 새 폴더가 없을 때 | 아무것도 바꾸지 않는다 |
+| 주제를 알 수 없을 때 | 추가하지 않고 보고한다 |
+| 없어진 폴더 | 카드를 지우지 않는다. 7.1의 경고로만 남긴다 |
+| 작업 순서 | `.claude/skills/new-folder-cards/SKILL.md` |
+
 ## 8. 폴더 카드 목록
 
-그림은 `thumbs/<repo>/<폴더>.svg`다. 설명과 그림은 직접 만든다.
+설명과 그림의 규칙은 다음과 같다. `scripts/new_folders.py`가 검사한다.
+
+| 항목 | 규칙 |
+|---|---|
+| 설명 | 폴더의 내용을 알리는 짧은 영어 구. 60자 이하이며 마침표를 붙이지 않는다 |
+| 그림 파일 | `thumbs/<repo>/<폴더>.svg`. `viewBox`는 `0 0 400 400`, `title`은 폴더 이름, `desc`는 설명과 같다 |
+| 그림 내용 | 검은 바탕에 폴더 주제를 나타내는 선과 도형. 글자는 꼭 필요할 때만 짧게 쓴다 |
+| 색 | 바탕 `#000000`, 주된 색 `#56b4e9` `#ff9f1c` `#1fc18e`, 보조 색 `#ece133` `#e08fd0` `#3b86b5`, 축과 배경 요소 `#7d8aa0` `#1d2430`, 글자 `#ffffff` |
+| 요소 | `g`, `rect`, `path`, `circle`, `ellipse`, `text`만 쓴다 |
 
 | repo | 폴더 | 설명 |
 |---|---|---|

@@ -884,8 +884,8 @@
   "text": "The Zen of Python, from PEP 20, lists nineteen aphorisms on Pythonic style: prefer beautiful, explicit, simple, flat, sparse, readable code; let practicality beat purity; never silence errors unintentionally; refuse to guess amid ambiguity; favor one obvious way; act now, though not rashly; distrust hard-to-explain implementations; and use more namespaces."
  },
  "SandBox4Python/yPython on Deep Learning/CNN Basic 2023/README": {
-  "blob": "f512c7ef18b554f244efb9a132a656cdc0955549",
-  "text": "Five CPU-run TensorFlow notebooks, sharing a helper module, teach CNN basics: Dense versus Conv2D (305,290 versus 26,250 parameters), AlexNet-style and VGG-11 models (0.951 and 0.944 accuracy), Dropout and normalization, learning-rate schedules (step decay lowers loss from 0.454 to 0.364), and filter and VGG16 feature-map visualization."
+  "blob": "ffa973837a98a56ad672f4108bb6ee85ec210f48",
+  "text": "Five CPU-run Jupyter notebooks with a shared helper module teach CNN basics: parameter counts, output shapes, AlexNet-style and VGG-11 models, dropout and normalization, learning rate schedules, and feature maps. Saved results include 0.951 best validation accuracy for the AlexNet-style model and lower validation loss with step decay (0.364 versus 0.454)."
  },
  "SandBox4Python/yPython on Deep Learning/YOLO Datasets/yolo-datasets": {
   "blob": "a04829dabb477c80463b80448f6c074236154c51",

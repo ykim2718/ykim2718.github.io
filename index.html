@@ -21,8 +21,8 @@ main,header{max-width:1160px;margin:auto;padding:0 24px}
 header{padding-top:52px}
 h1{font-size:42px;line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
 header .hd{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
-#logb,#log button{flex:none;font:inherit;font-size:15px;line-height:1.4;background:var(--soft);color:var(--softink);border:1px solid transparent;border-radius:18px;padding:5px 16px;cursor:pointer}
-#logb{margin-top:8px}#logb:hover,#log button:hover{border-color:var(--acc)}
+#logb,#log button,.k{flex:none;font:inherit;font-size:15px;line-height:1.4;background:var(--soft);color:var(--softink);border:1px solid transparent;border-radius:18px;padding:5px 16px;cursor:pointer}
+#logb{margin-top:8px}#logb:hover,#log button:hover,.k:hover{border-color:var(--acc)}
 header p{max-width:60ch;margin:0;color:var(--mute);font-size:17px}
 header #ver{font-size:14px;margin-bottom:12px;max-width:none;font-variant-numeric:tabular-nums}
 #cal{min-height:176px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;background:var(--card);border-radius:14px;padding:18px 22px;margin-top:32px}
@@ -72,9 +72,10 @@ li .t{margin-right:10px}
 .h:hover b{color:var(--acc);text-decoration:underline}
 .h p{margin:3px 0 0;font-size:14.5px;line-height:1.45;color:var(--mute)}
 .h small{display:block;margin-top:4px;font-size:14px;color:var(--acc)}
-.c>ul{display:none}
+.v{display:none}
 .c.o{grid-column:1/-1;display:grid;grid-template-columns:205px minmax(0,1fr);gap:28px;background:var(--card);border-radius:14px;padding:18px}
-.c.o>ul{display:block}.c.o>.h{align-self:start}
+.c.o>.v{display:block}.c.o>.h{align-self:start}
+.v>div{position:sticky;top:78px;z-index:1;background:var(--card);text-align:right;padding:4px 0}
 ul{list-style:none;margin:0;padding:0}
 li{display:flex;gap:16px;align-items:baseline;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
 li:last-child{border:0}
@@ -110,7 +111,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <div class="hd"><h1>yRocket's Posts and Codes</h1><button id="logb" type="button" aria-haspopup="dialog">Log</button></div>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 22 | Created 2026-12-30 | Updated 2026-12-31 4:43 PM CST</p>
+<p id="ver">Version 23 | Created 2026-12-30 | Updated 2026-12-31 4:48 PM CST</p>
 <p>Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
@@ -174,7 +175,9 @@ for(const [g,repos] of GROUPS){
    if(!L.length) c.append($('a',{className:'h',href:url(r,t,'tree')},...inner));
    else{
     const b=$('button',{className:'h',type:'button'},...inner),u=$('ul');
+    const shut=$('button',{className:'k',type:'button',textContent:'Close',ariaLabel:'Close '+nice(t)});
     b.onclick=()=>{toggle(c,!c.classList.contains('o'));b.scrollIntoView({block:'nearest'})};
+    shut.onclick=()=>{b.onclick();b.focus({preventScroll:true})};
     for(const [k,o] of L){
      const m=o.en||o.ko,name=d[o.en]||d[o.ko]||nice(k.split('/').pop()),l=$('span',{className:'l'});
      if(o.ko&&o.en)l.append($('a',{href:url(r,o.en),textContent:'English',ariaLabel:name+', English'}),$('a',{href:url(r,o.ko),textContent:'Korean',ariaLabel:name+', Korean'}));
@@ -183,7 +186,7 @@ for(const [g,repos] of GROUPS){
      if(page)l.append($('a',{href:`https://${OWNER}.github.io/${r}/`+enc(page[1]),textContent:page[0],ariaLabel:name+', '+page[0]}));
      const li=$('li',{},$('div',{},$('a',{className:'t',href:url(r,m),textContent:name}),$('code',{textContent:k.split('/').slice(1,-1).join(' / ')})),l);
      li.dataset.s=norm(r+' '+name+' '+k);li.dataset.k=r+'/'+k;u.append(li)}
-    c.append(b,u);toggle(c,!!kept?.cards.includes(c.dataset.f))}
+    c.append(b,$('div',{className:'v'},$('div',{},shut),u));toggle(c,!!kept?.cards.includes(c.dataset.f))}
    grid.append(c)}
  }}};
 const year=document.getElementById('year'), days=document.getElementById('days');

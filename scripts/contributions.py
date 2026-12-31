@@ -116,17 +116,18 @@ def recent_notes(repo, folder, titles):
     """The notes changed last, newest first. The English and Korean files of a note are one note."""
     files = [f for f in titles if not f.endswith('README.md')]
     now_at, changed, added = {f: f for f in files}, {}, {}  # name at that point of the history -> name today
-    for line in git(folder, 'log', '-M100%', '--name-status', '--format=@%at %ad', '--date=short', '--', '*.md').splitlines():
+    for line in git(folder, 'log', '-M50%', '-l0', '--name-status', '--format=@%at %ad', '--date=short', '--', '*.md').splitlines():
         if line.startswith('@'):
             when = line[1:].split()
         elif line:
             status, *names = line.split('\t')
             today = now_at.get(names[-1])
-            if today and status == 'R100':
-                now_at[names[0]] = now_at.pop(names[-1])
-            elif today:
-                changed.setdefault(today, (int(when[0]), when[1]))
-                if status == 'A':  # older files of the same name are other notes
+            if today:
+                if status != 'R100':  # a new name alone is not a change
+                    changed.setdefault(today, (int(when[0]), when[1]))
+                if status[0] == 'R':  # also when the text was edited in the same commit
+                    now_at[names[0]] = now_at.pop(names[-1])
+                elif status == 'A':  # older files of the same name are other notes
                     added[now_at.pop(names[-1])] = when[1]
     notes = {}
     for f, when in changed.items():

@@ -1,5 +1,22 @@
 [
  {
+  "at": "2026-12-31T21:14:37Z",
+  "kind": "push",
+  "n": 150,
+  "changes": [
+   {
+    "text": "150 excerpts written",
+    "names": []
+   }
+  ]
+ },
+ {
+  "at": "2026-12-31T21:14:07Z",
+  "kind": "page",
+  "version": 20,
+  "text": "Add a Log button for the update log and base excerpts on whole notes"
+ },
+ {
   "at": "2026-12-31T20:12:47Z",
   "kind": "page",
   "version": 19,

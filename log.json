@@ -1,0 +1,169 @@
+[
+ {
+  "at": "2026-12-31T20:12:47Z",
+  "kind": "page",
+  "version": 19,
+  "text": "Add a home screen icon"
+ },
+ {
+  "at": "2026-12-31T19:23:23Z",
+  "kind": "push",
+  "n": 230,
+  "changes": [
+   {
+    "text": "230 excerpts written",
+    "names": []
+   }
+  ]
+ },
+ {
+  "at": "2026-12-31T19:23:18Z",
+  "kind": "page",
+  "version": 18,
+  "text": "Add an Excerpt button with a 50-word summary to every note"
+ },
+ {
+  "at": "2026-12-31T19:06:00Z",
+  "kind": "page",
+  "version": 17,
+  "text": "Set only the number of the folder badge in bold"
+ },
+ {
+  "at": "2026-12-31T19:04:01Z",
+  "kind": "page",
+  "version": 16,
+  "text": "Show the number of new notes beside Recent Posts"
+ },
+ {
+  "at": "2026-12-31T18:56:20Z",
+  "kind": "page",
+  "version": 15,
+  "text": "Make the New badge yellow on red"
+ },
+ {
+  "at": "2026-12-31T18:54:30Z",
+  "kind": "page",
+  "version": 14,
+  "text": "Make the New badge red on yellow"
+ },
+ {
+  "at": "2026-12-31T18:53:13Z",
+  "kind": "page",
+  "version": 13,
+  "text": "Show the number of new notes on the folder badge"
+ },
+ {
+  "at": "2026-12-31T18:43:21Z",
+  "kind": "page",
+  "version": 12,
+  "text": "Give every note changed in the last 14 days a New badge"
+ },
+ {
+  "at": "2026-12-31T18:39:37Z",
+  "kind": "page",
+  "version": 11,
+  "text": "Show the New badge for 14 days, in Recent Posts too"
+ },
+ {
+  "at": "2026-12-31T18:36:09Z",
+  "kind": "page",
+  "version": 10,
+  "text": "Mark the folders of the recent posts with a New badge"
+ },
+ {
+  "at": "2026-12-31T18:07:59Z",
+  "kind": "page",
+  "version": 9,
+  "text": "Show the top folder of each note in Recent Posts"
+ },
+ {
+  "at": "2026-12-31T17:45:28Z",
+  "kind": "page",
+  "version": 8,
+  "text": "Refresh the note list every day"
+ },
+ {
+  "at": "2026-12-31T14:26:40Z",
+  "kind": "scheduled",
+  "n": 1,
+  "changes": [
+   {
+    "text": "1 post added",
+    "names": [
+     "NU Prediction Error Target"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-30T07:12:43Z",
+  "kind": "push",
+  "n": 0,
+  "changes": [],
+  "failed": [
+   "data"
+  ]
+ },
+ {
+  "at": "2026-12-30T07:12:39Z",
+  "kind": "page",
+  "version": 7,
+  "text": "Rename the site and the recent list, and move the wiggle to the folder cards"
+ },
+ {
+  "at": "2026-12-30T07:08:39Z",
+  "kind": "page",
+  "version": 6,
+  "text": "Add recent notes, slides buttons and the card wiggle"
+ },
+ {
+  "at": "2026-12-30T06:43:33Z",
+  "kind": "push",
+  "n": 0,
+  "changes": [],
+  "failed": [
+   "data"
+  ]
+ },
+ {
+  "at": "2026-12-30T06:43:29Z",
+  "kind": "page",
+  "version": 5,
+  "text": "Link the interactive charts next to the language buttons"
+ },
+ {
+  "at": "2026-12-30T06:39:06Z",
+  "kind": "page",
+  "version": 4,
+  "text": "Rename the AI card and reorder the cards"
+ },
+ {
+  "at": "2026-12-30T06:38:05Z",
+  "kind": "page",
+  "version": 3,
+  "text": "Count only the repositories on the cards in the contribution calendar"
+ },
+ {
+  "at": "2026-12-30T06:32:00Z",
+  "kind": "push",
+  "n": 1,
+  "changes": [
+   {
+    "text": "1 contribution added",
+    "names": []
+   }
+  ]
+ },
+ {
+  "at": "2026-12-30T06:31:55Z",
+  "kind": "page",
+  "version": 2,
+  "text": "Update the contribution calendar daily"
+ },
+ {
+  "at": "2026-12-30T06:27:13Z",
+  "kind": "page",
+  "version": 1,
+  "text": "Add the contribution calendar and version line, split the Mathematics and Semiconductors cards"
+ }
+]

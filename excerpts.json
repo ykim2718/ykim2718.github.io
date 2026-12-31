@@ -1,6 +1,6 @@
 {
  "AIML/AI Assistant/Claude/automatic-rule-loading": {
-  "blob": "746200f9fe95156b0ce2c946985375241e29e4cc",
+  "blob": "",
   "text": "Automatic rule loading in Claude Code requires recording rules in a plugin marketplace, pushing it to GitHub, and enabling it in settings.json: once per machine for Desktop, per repository for Web. Plugins then update and rules apply automatically; Desktop updates need a session-start hook. Mandatory rules belong in prompt-submit hooks; plugin.json should omit version."
  },
  "AIML/AIOps/AI-Deployment-Locations/ai-deployment-locations": {
@@ -16,11 +16,11 @@
   "text": "An AI/ML model development workflow progresses through PSM (Problem–Solution–Model), EVD (Evidence-Based Decision) and Deployment, each producing an output and requiring gate approval: an agreed plan, a selected model with evidence, and an operating model with controls. In R&D terms, PSM is Plan, EVD and Deployment are Develop, and Review follows deployment."
  },
  "AIML/AIOps/Agile-AIML-Development/agile-aiml-development": {
-  "blob": "a338568c78f85eeed78b0ef26d4fcbca4ae90aae",
+  "blob": "",
   "text": "Agile AI/ML development, practiced as MLOps, deploys a simple baseline within one or two weeks, then improves it iteratively. Code, data and model versioning, non-determinism and drift distinguish it from software development. Five looping lifecycle stages run from problem framing to retraining; timeboxing, data repair and shadow deployment contain exploration."
  },
  "AIML/AIOps/Agile-AIML-Modeling-Meeting/agile-aiml-modeling-meeting": {
-  "blob": "8c6d7573eb97f76efb524736472e9cf6791c8b8e",
+  "blob": "",
   "text": "Agile AI/ML modeling applies Scrum through four once-per-sprint stages: Premise Check, Claim Setting, Product Review and Decision. Nine items, including target, baseline, hypothesis, run and verdict, each have a definition of done. A stage closes only when its items pass, and a single testable hypothesis per modeler limits work in progress."
  },
  "AIML/AIOps/Agile-Development/agile-development": {
@@ -28,7 +28,7 @@
   "text": "Agile development, formally begun in 2001, is a mindset for creating and responding to change in uncertain environments. Covered are its four manifesto values, twelve principles, and contrasts with traditional Waterfall management: incremental delivery, continuous planning, frequent releases and welcomed change. Agile software frameworks use cross-functional teams to deliver iterative value."
  },
  "AIML/AIOps/Agile-Software-Development/agile-software-development": {
-  "blob": "fd832efe0de9b43db004a5e5ed0684afdf75af23",
+  "blob": "",
   "text": "Agile, DevOps and CI/CD are nested layers, not alternatives: development philosophy, collaboration culture and automation practice. A team decides how far down that stack to go. Agile builds in short sprints with regular feedback, made checkable through a definition of done, withdrawable releases, retrospectives that change later cycles, and shared vocabulary."
  },
  "AIML/AIOps/Cracked-Engineer/cracked-engineer": {
@@ -40,11 +40,11 @@
   "text": "DX means Digital Transformation, a fundamental change to business operations through digital technology. AX can mean Agent Experience, concerning customer service staff, or less commonly Adult Experience. Related terms include CX, EX, UX, TX, MX and BX, often bundled into Total Experience strategy. In medicine, DX instead means diagnosis."
  },
  "AIML/AIOps/Deposition-Equipment-Agent/deposition-equipment-agent-proposal": {
-  "blob": "e1085f490e60c2f0c81672c82496d1708b56d856",
+  "blob": "",
   "text": "A proposed two-tier AI agent system for semiconductor deposition gives each tool an agent, coordinated by an orchestrator. Validated ML models predict thickness, invert recipes and detect drift; the LLM calls functions and explains results. Engineers approve actions, autonomy rises from advisory to closed-loop control, and four gates govern model reuse."
  },
  "AIML/AIOps/DevOps/devops": {
-  "blob": "457e4f6adc06afcce191f9b458ff595fd6a2ab37",
+  "blob": "",
   "text": "DevOps closes the gap between developers and operators through a continuous loop of planning, coding, building, testing, releasing, deploying, operating and monitoring. It relies on automation, collaboration, microservices, fast failure and shifting testing and security earlier. Planning recurs every few weeks, and a GitHub Actions example illustrates CI/CD."
  },
  "AIML/AIOps/Fab-Microservices/fab-microservices": {
@@ -60,23 +60,23 @@
   "text": "Four methods connect AI applications to tools: REST APIs for communication, SDKs for implementation, frameworks like LangChain for orchestrating tool selection, and Model Context Protocol for interoperability. MCP addresses fragmentation: an MCP server built once lets any model, such as Claude or Gemini, access GitHub, filesystems or databases."
  },
  "AIML/AIOps/Model-Developer-Agent/model-developer-agent": {
-  "blob": "6878165671837bd2eb57235f2ea560bd0a7d430b",
+  "blob": "",
   "text": "A model developer agent needs four capabilities: registering, searching, validating and freezing models. Managed platforms, modular stacks and single libraries are compared against seven criteria, without a proof of concept. The recommendation is to proceed with PyCaret and MLflow, since no single open source tool covers all four capabilities."
  },
  "AIML/AIOps/Multi-Agent-Debate/multi-agent-debate": {
-  "blob": "f0145469df2834fd523b04ee2e6fcb999daf191f",
+  "blob": "",
   "text": "Multi-Agent Debate creates model specifications from existing code: an author drafts, critics check against the code, the author revises or rebuts, and a judge decides when to stop. Humans settle facts absent from code. Verification has a fresh coding agent rebuild from the specification alone, then compares results using acceptance criteria."
  },
  "AIML/AIOps/Prefect-AI-Agent-Backend/prefect-ai-agent-backend": {
-  "blob": "82de2fe41797cdca1d8a07383d591ef8dbb1827c",
+  "blob": "",
   "text": "Prefect serves as the orchestrator in an AI agent backend, handling admission, throughput and run records. Wrapping tool calls as tasks also gives it retries and resume points, while LLM decisions and tool code remain with agent frameworks such as LangGraph. Nine criteria are identified for benchmarking orchestration products."
  },
  "AIML/AIOps/Semiconductor-Equipment-AX/semiconductor-equipment-ax-stages": {
-  "blob": "565f6e4978b22c5dc8191a96a63a151a482e160a",
+  "blob": "",
   "text": "Semiconductor equipment AX is divided into nine stages, progressing from data engineering through modeling, reliability, process integration, AI agents, orchestration and deployment to autonomous operation. Each stage specifies technologies for virtual metrology (VM), process control (APC) and fault monitoring (FDC). Exit criteria and proposed KPI targets determine advancement."
  },
  "AIML/AIOps/Spec-Driven-Development/spec-driven-development": {
-  "blob": "b28ba5ebde402a10800857691dfd673166bc7912",
+  "blob": "",
   "text": "Spec-Driven Development has people write specs covering scope, data schema, behavior and acceptance criteria, then AI agents implement until checks pass, with human review of plans, tests and results. Compared with prompt-based development, it suits pipelines and deployable code. Persistence levels are spec-first, spec-anchored and spec-as-source."
  },
  "AIML/AIOps/Spec-Driven-Development/spec-types-and-reuse": {
@@ -112,7 +112,7 @@
   "text": "Choosing experiments under costly labels, as in semiconductor work, matters more than model choice. Design of experiments is treated as data acquisition, linked to active learning, Bayesian optimization and data-centric AI. The recommended order is to define the model's purpose, cover a wide range, densify the production window, then add targeted points."
  },
  "AIML/Deployment/BOCPD/bocpd": {
-  "blob": "061348b0804d775e03d5b0268d4f537fb120c797",
+  "blob": "",
   "text": "Bayesian online change point detection updates the run length probability distribution as each wafer residual arrives, separating regime changes in virtual metrology. Under constant hazard, the zero run length probability always equals the hazard, so decisions use delayed short-run probabilities or MAP drops. Outliers require delay and robust likelihoods."
  },
  "AIML/Deployment/Post-hoc-Prediction-Correction/post-hoc-prediction-correction": {
@@ -120,19 +120,19 @@
   "text": "Production regressors can be corrected without retraining by subtracting two per-group terms: residual bias, the mean training over-prediction, and recent drift, the training-tail target mean minus recent observed labels. Clipping both is advised. Drift correction needs timely labels and suits mean shifts, not scale or feature-dependent nonlinear changes."
  },
  "AIML/Deployment/R2-Retention-Probability/r2-retention-probability": {
-  "blob": "570a619d553f6f0396ac1f61497f4c8ab98405e9",
+  "blob": "",
   "text": "Retention probability, the chance that measured R² stays above a minimum, follows a chi-square distribution with freedom equal to the measured wafer count. The smallest count reaching the target probability sets the measurement interval, lot size divided by count. Required counts fall as the error-share ratio rises or target drops."
  },
  "AIML/EDA/Medallion-Architecture/medallion-architecture-in-practice": {
-  "blob": "5c0c7092ca3350f35beebd31a32110f2dc4a7818",
+  "blob": "",
   "text": "A pipeline maps six stages onto Databricks' Medallion layers: original and raw data in Bronze; clean, reshaped and transformed data in Silver; features in Gold. Each stage has one responsibility, supporting reproducibility and auditability. Originals remain unedited, and scaling or encoding parameters come from training rows to avoid train/serve skew."
  },
  "AIML/EDA/Modeling-Elements/modeling-elements-from-joint-distribution-decomposition-for-manufacturing-data": {
-  "blob": "bd5678064a346a412a5bb5c240999ffd767452c9",
+  "blob": "",
   "text": "Factorizing the joint distribution links manufacturing data P(X), model P(Y|X) and prediction P(Y), each subject to sudden shift or gradual drift. Prediction error combines estimation error and post-training relation changes. Output changes mostly stem from data or relation changes, so label shift correction premises often fail in manufacturing."
  },
  "AIML/EDA/Noise/noise-color-taxonomy/noise-color-taxonomy": {
-  "blob": "d2a4beba66810a5c125e17a95d1cbd57784cae3d",
+  "blob": "",
   "text": "Noise colors describe how power spreads across frequency: white is flat, pink falls 3 dB per octave, red falls 6, and blue rises 3. Waveforms, sound, point patterns, naming and applications differ accordingly. These slopes are widely used conventions, with only pink's value fixed by a measurement standard, IEC 60268-1."
  },
  "AIML/EDA/Noise/noise-in-lsb/noise-in-lsb": {
@@ -140,11 +140,11 @@
   "text": "Noise in LSB divides signal standard deviation by one converter step, giving a unitless measure comparable across devices. Below 0.5, the lowest bit stays stable; at 1 or above, it keeps flipping. Its base-2 logarithm gives lost bits, and on semiconductor equipment it guides whether to fix digitization or analog noise."
  },
  "AIML/EDA/Outlier/GESD/generalized-esd": {
-  "blob": "c9996a50ae2d2128a4f28877a1ca5275d3300277",
+  "blob": "",
   "text": "The generalized extreme studentized deviate procedure detects an unknown number of univariate outliers, given an upper bound. It removes the most extreme value at each step and compares statistics with t-based critical values. The largest significant step sets the count, preventing masking; approximately normal, independent observations are assumed."
  },
  "AIML/EDA/Outlier/Hampel/hampel-identifier": {
-  "blob": "7ddc13da773986461c95217da4b54e833561dfde",
+  "blob": "",
   "text": "The Hampel identifier flags univariate outliers using a modified z-score built on the median and median absolute deviation, rescaled by 1.4826, with a conventional threshold of 3.5. Contaminating minorities cannot inflate this scale, giving 50% breakdown versus 0% for mean and standard deviation, but it fails when MAD is zero."
  },
  "AIML/EDA/Outlier/README": {
@@ -152,7 +152,7 @@
   "text": "Outlier detection folder covering univariate numeric data: a survey, GESD for unknown outlier counts, the Hampel identifier for non-normal samples, and the z-score ceiling of (n-1)/sqrt(n). Detection is kept separate from treatment; users should inspect distributions, choose tests by assumptions, fix significance beforehand, and investigate flags before removal."
  },
  "AIML/EDA/Outlier/outlier-detection": {
-  "blob": "c775802ddb8983c7515a12fa758875cda8bb097f",
+  "blob": "",
   "text": "Outlier detection methods are organized by their assumptions, so data shape, meaning dimension and distribution, determines the choice. Outliers are classified along eight axes, including form, cause and count. Statistical, machine learning and deep learning families progressively relax assumptions. A flag signals inconsistency with a model, not error, and warrants investigation."
  },
  "AIML/EDA/README": {
@@ -160,35 +160,35 @@
   "text": "Exploratory data analysis establishes data structure and properties before modeling, asking what form data takes and what to call it. Documents cover column manifests, modality taxonomy, semiconductor signal parameterization and outlier detection. The recommended order records origin, profiles columns, fixes modality, selects preprocessing and models, then reduces waveforms to features."
  },
  "AIML/EDA/Variability/WiW-W2W/wiw-w2w-anova": {
-  "blob": "20a182f8a950b8f13d14458f69f1ccc4615da768",
+  "blob": "",
   "text": "One-way ANOVA splits total variation into within-group and between-group sums of squares, so total standard deviation approximates the root of average within-group variance plus between-group variance. A random effects model underlies it. Applied to wafers and sites, it yields a wafer-to-wafer threshold wafer count and a within-wafer excursion limit."
  },
  "AIML/EDA/data-modality-taxonomy": {
-  "blob": "2befe57e095191b0e59dabf6a9ea7f6df2218c35",
+  "blob": "",
   "text": "Data modality classifies data by representation form. The general taxonomy uses orthogonal structure and signal axes plus composites. Semiconductor data adds an entity hierarchy from fab to device, alongside modality and lifecycle stage, covering traces, wafer maps and images. Because data often occupies several slots, the taxonomy should serve as tags."
  },
  "AIML/EDA/semiconductor-machine-signal-parameterization-continuous": {
-  "blob": "1ed47c12564f1041c3f55cac853a6705752827f4",
+  "blob": "",
   "text": "Turning semiconductor machine waveforms into fixed-width feature rows depends on the regime: small signals are judged against noise, large signals by distortion near machine limits. Count, frequency and peak-to-peak form the core set, with RMS and SNR completing a recommended minimum. Window length, hop and thresholds must be recorded."
  },
  "AIML/EDA/semiconductor-machine-signal-parameterization-quantized": {
-  "blob": "98341d004b736dc901c33fabb3a3362fbba2bedb",
+  "blob": "",
   "text": "Quantized machine signals, which jump between an unknown number of discrete levels, need a fixed-width row that still allows reconstruction. Mapping samples to level indices lets exact representation cost 2S+3 numbers, where S counts transitions. Parameter count therefore scales with transitions, not levels, and fidelity becomes a declared budget."
  },
  "AIML/EDA/semiconductor-machine-signal-parameterization-shape-taxonomy": {
-  "blob": "33acf786e594c3a137e1cbc34eacc54e07cc7249",
+  "blob": "",
   "text": "Semiconductor machine traces are classified by waveform geometry without domain knowledge, assuming each sensor keeps one class across wafers. Classes split into inactive and active, then deterministic step, rectangle and triangle or stochastic oscillation. Maximum likelihood fitting with BIC selects classes, while confidence and stability measure classification accuracy and consistency."
  },
  "AIML/EDA/structured-data-manifest-for-semiconductor-machine-data": {
-  "blob": "00501b88ce919e17d2988e7103bcf794d717e36e",
+  "blob": "",
   "text": "A manifest for semiconductor structured data uses catalog, column configuration and column profile files, plus a shared class vocabulary. Humans record provenance, row keys, renaming, missing values, types and units; analysis determines each column's final class. Classes span separate axes such as activity, value type, cell structure and array length."
  },
  "AIML/Feature-Engineering/Feature-Importance/feature-importance": {
-  "blob": "70337fd21d2a779c65ef465c703fdddb6475d3da",
+  "blob": "",
   "text": "Feature importance methods answer different questions, notably a fitted model's reliance versus information in the data. A survey arranges them along seven axes, including object, scope, conditioning, data and guarantee. Correlated features drive major disagreements between marginal and conditional approaches, and only error-controlled selection bounds false discovery rates."
  },
  "AIML/Feature-Engineering/Feature-Selection/BIC/bic": {
-  "blob": "a7555603ee60bafa45cf2754f1268179ee2709b4",
+  "blob": "",
   "text": "Bayesian Information Criterion scores a model as deviance plus ln n per parameter, approximating the marginal likelihood; the smallest score wins. Covered are its conditions and breaking cases, the linear regression form, use along selection paths at one fit per candidate, and a scale where differences under 2 mean ties."
  },
  "AIML/Feature-Engineering/Feature-Selection/README": {
@@ -196,11 +196,11 @@
   "text": "A folder index for methods choosing model input columns, organized by whether features are scored alone or in subsets and when the model is consulted. It covers univariate, multivariate, equipment trace and BIC stopping-criterion documents, with Korean editions, and gives a reading order. The documents are cumulative rather than exclusive."
  },
  "AIML/Feature-Engineering/Feature-Selection/multivariate-feature-selection/multivariate-feature-selection": {
-  "blob": "8d7a5e3bb25632749f8c34af21580971d7c737bb",
+  "blob": "",
   "text": "Multivariate feature selection reads interaction and redundancy that one-at-a-time testing misses. Methods split by approach (filter, wrapper, embedded) and by interaction handling (redundancy reduction, synergy, dimensionality tradeoff). Filters such as mRMR and VIF are cheap, wrappers capture interactions very well at very high cost, and embedded methods sit between."
  },
  "AIML/Feature-Engineering/Feature-Selection/trace-feature-selection/trace-feature-selection": {
-  "blob": "60c0d3b6db2050a2492d6fac76339dc4df07e9f0",
+  "blob": "",
   "text": "Trace feature selection for thousands of sensor columns and few hundred wafers is classified along four axes: evaluation criterion, label availability, search strategy and selection unit. Evaluation criteria range through preprocessing, filter, wrapper, embedded, post-hoc ranking and error-controlled selection; only the last yields an error rate. Selection unit is added for trace data."
  },
  "AIML/Feature-Engineering/Feature-Selection/univariate-feature-selection/univariate-feature-selection": {
@@ -208,11 +208,11 @@
   "text": "Univariate feature selection tests each feature separately, after removing constants, using chi-square, ANOVA F, Pearson correlation or mutual information according to data type. It is cheap and simple but misses interactions and redundancy. On augmented iris data, all four metrics selected both petal features despite their 0.96 correlation."
  },
  "AIML/Feature-Engineering/Feature-Space-Representation/feature-spatial-representation-for-cnn": {
-  "blob": "137e242f2ab78fb75de494d6212cfa2734e2c8c5",
+  "blob": "",
   "text": "CNN predictions on tabular features reshaped into images depend on feature ordering, because kernels combine only neighboring pixels. Remedies are optimizing one arrangement, combining several through augmentation or ensembles, or using order-independent models such as Deep Sets, Set Transformer and GAT. Sensitivity is measured by R-squared standard deviation across arrangements."
  },
  "AIML/Feature-Engineering/IGTD/image-generator-for-tabular-data": {
-  "blob": "7560b978d4327119c59db00f6a7eaf9bbe9a6bda",
+  "blob": "",
   "text": "IGTD converts tabular data into images for CNNs by swapping features until feature-distance ranks match pixel-distance ranks. A four-feature example cuts rank error from 12 to 4. Feature values are preserved, but global optimality and better prediction are not guaranteed. Distances are chosen by validation, and arrangements use only training data."
  },
  "AIML/Feature-Engineering/PCA/README": {
@@ -220,39 +220,39 @@
   "text": "PCA is presented as a lineage of variants, each relaxing a classical assumption, so methods are chosen by which assumption the data breaks rather than ranked by performance. Documents cover the algorithm, derivation, classical and modern lineages, applications and an FPCA worked example, with two scripts and a recommended reading order."
  },
  "AIML/Feature-Engineering/PCA/fpca-worked-example": {
-  "blob": "e447c9b2ed7f4883fa2737b81a47cdc964dd1343",
+  "blob": "",
   "text": "FPCA is run by hand on four curves built from a rising linear mean, sine and cosine eigenfunctions, and integer scores, so estimates can be checked. Averaging recovers the planted mean exactly; the covariance surface matches the construction. The pipeline ultimately returns the planted scores, with eigenvalues expected at 10/3 and 4/3."
  },
  "AIML/Feature-Engineering/PCA/pca-algorithm": {
-  "blob": "fe5ee2cd000fc2b8ca72f8ae732b08aee4f94779",
+  "blob": "",
   "text": "Plain PCA is written out as centering, optional scaling, singular value decomposition, sign fixing, truncation and projection, producing loadings, scores and explained variance. The SVD route is the numerically preferred default over covariance eigendecomposition. Component-count rules are compared, and recomputing means or deviations from new data is leakage."
  },
  "AIML/Feature-Engineering/PCA/pca-applications": {
-  "blob": "aafde59e0daa1f4e81befa210e9d2569aa0dd0ea",
+  "blob": "",
   "text": "PCA extensions fall into four directions: nonlinear, robustness and missing data, complex structure, and large data. Semiconductor data types, including wafer metrology, FDC traces, wafer maps and pooled tools, each break different classical assumptions, so method choice is made per dataset. Metrology needs standardization and careful component selection."
  },
  "AIML/Feature-Engineering/PCA/pca-classical-lineage": {
-  "blob": "6ffb0b0134874f0c08ffca1d87780c537cf5b427",
+  "blob": "",
   "text": "PCA is arranged as a lineage of branches, each relaxing one original assumption at a cost: computation, probabilistic, online, robustness, sparsity, nonlinearity, high-dimensional asymptotics, data structure, supervision and distribution. Variance maximization, low-rank approximation and linear autoencoders share one subspace. Choose by identifying which assumption the data breaks."
  },
  "AIML/Feature-Engineering/PCA/pca-derivation": {
-  "blob": "9ca2c53b16f29f9a54ea893d7b2d2f2ba67af62a",
+  "blob": "",
   "text": "Derives PCA as constrained variance maximization: a Lagrange multiplier shows that candidate directions are eigenvectors of the covariance matrix, each eigenvalue being the variance along its direction. Centering is mandatory; the largest eigenvalue gives the first component, and later orthogonal components follow in descending order. Maximizing kept variance equals minimizing reconstruction error."
  },
  "AIML/Feature-Engineering/PCA/pca-modern-lineage": {
-  "blob": "9009ff5647dee8e432ceca8eb109964270a99a93",
+  "blob": "",
   "text": "PCA survives in representation learning as a covariance constraint preventing collapse, a post-hoc tool for reading representations, and a component fused with functional structure or target variables. Hybrids gain nonlinearity or target relevance but can lose component ordering, orthogonality or reusability. Target-aware reduction must occur within training folds to avoid leakage."
  },
  "AIML/Feature-Engineering/PFE/polynomial-feature-expansion": {
-  "blob": "2ec6ae8f584a4c83fde1d26f7d102b565c4264bf",
+  "blob": "",
   "text": "Polynomial feature expansion adds powers and interaction products so linear models can capture curves and variable interactions in numeric tabular data. Because columns multiply, the defaults are degree two, standardization, and ridge or lasso penalties. Expansion is unsuitable beyond a few dozen variables, for multiple bends, or for extrapolation."
  },
  "AIML/Feature-Engineering/Summary-Statistics/semiconductor-equipment-trace-integral-summary-statistics": {
-  "blob": "0bfc4712e217f6da3c18cdf9715a3af660ef6ac8",
+  "blob": "",
   "text": "AUC-based features for equipment traces are defined, noting that plain AUC merely equals mean times length. Informative variants include reference residuals, cumulative-AUC quantiles, physics integrals and block slopes. The cumulative curve's OLS slope proves to be a weighted average, not a trend; its ratio to the mean describes waveform shape."
  },
  "AIML/Feature-Engineering/Summary-Statistics/semiconductor-equipment-trace-non-integral-summary-statistics": {
-  "blob": "8cecaf9fba54b964370cd88b32f6d3db9a6b80a1",
+  "blob": "",
   "text": "Non-integral trace features are split into closed-form statistics and threshold-dependent event counts, with failure modes and dimensionality control. Seven core features, one per axis, form the base set, with options used only as replacements. The short-term-to-overall sigma ratio estimates lag-1 autocorrelation, equals one for white noise, and resists scale changes."
  },
  "AIML/Feature-Engineering/Wide-Data/README": {
@@ -260,11 +260,11 @@
   "text": "Strategies for wide semiconductor sensor data, roughly 200 wafers by 200 sensors with traces of thousands of points, compress the trace axis, sensor axis, or both into narrow per-wafer tables. One document surveys conversion methods and recommends a pipeline; another details channel-independent encoding, sparse selection, and PLS validation."
  },
  "AIML/Feature-Engineering/Wide-Data/semiconductor-sensor-trace-wide-to-narrow": {
-  "blob": "f01a2d975379e59f22c0836b6b72f28c4dd6310e",
+  "blob": "",
   "text": "Methods for compressing wafer-by-sensor-by-time semiconductor data, with about 200 wafers but up to millions of values each, into narrow tables are ordered by difficulty: summary statistics, linear projections, feature libraries, tensor decomposition, random convolutions, deep representations and foundation embeddings. Information preservation is judged by reconstruction, prediction and interpretability."
  },
  "AIML/Feature-Engineering/Wide-Data/wide-to-narrow-practice": {
-  "blob": "62cd9631804687904fe6a157bea94762ad2f93d9",
+  "blob": "",
   "text": "Three wide-to-narrow techniques for semiconductor sensor traces are detailed: a weight-shared encoder, sparse sensor selection and supervised PLS reduction. Sharing one encoder turns wafer-sensor pairs into many training samples, but should be discarded without baseline improvement. Sensor-level group lasso is recommended, with stability selection considered essential for reliable choices."
  },
  "AIML/Feature-Engineering/fe-cs": {
@@ -280,7 +280,7 @@
   "text": "A capability map for wide semiconductor time-series data, where features far outnumber samples, covering sensor, experiment, metrology and drift data; feature construction and supervised or unsupervised reduction; and modeling. It pairs tree models with wide, cliff-type experiments, regression with narrow, centering experiments, and pretrained transfer with small samples."
  },
  "AIML/Marketing/AI-Viral-Marketing/ai-viral-marketing": {
-  "blob": "df2d2432ec16875ba470aebe6658db1a7c0e6984",
+  "blob": "",
   "text": "AI viral marketing is organized into discovery, creation, seeding, and measurement stages. Self-sustaining spread requires a K-factor above one. Predictive and diffusion models select audiences and seeds, generative models create content, and online experiments choose what actually spreads better. Paid relationships and realistic AI-generated content require disclosure."
  },
  "AIML/Marketing/K-Beauty-Insight-Generator/k-beauty-insight-generator": {
@@ -292,15 +292,15 @@
   "text": "CAI (Center Alignment Index) scores from 0 to 1 how closely two variables' data centers coincide on the 1:1 line. It equals one for equal means and approaches zero as bias grows. Normalizing by standard deviations makes it unit-independent, and it relates directly to the location component of Lin's CCC bias correction factor."
  },
  "AIML/Metrics/CCC/README": {
-  "blob": "1c5624d42d7e0ab6baabd3c9e228af25a521ccf1",
+  "blob": "",
   "text": "Lin's Concordance Correlation Coefficient combines precision (Pearson r) and accuracy (bias correction) to assess agreement between two measurement methods, while Bland-Altman plots diagnose why they disagree. Pearson r alone can mislead under systematic bias. For narrow-range data, where CCC becomes unstable, RMSD, TDI and coverage probability are recommended instead."
  },
  "AIML/Metrics/R2/Bayesian-R2/bayesian-r2": {
-  "blob": "ec57313441f3791d7984c7f82223da8c2bd518d9",
+  "blob": "",
   "text": "Bayesian R² computes one value per posterior draw, giving a distribution with a credible interval, such as 0.87 [0.81, 0.91], instead of a point. Because standard R² can turn negative on individual draws, Gelman's form divides explained variance by explained plus residual variance, keeping values within 0 to 1."
  },
  "AIML/Metrics/R2/R2-Denominator/r2-denominator": {
-  "blob": "b92059e42da813c0cd301ceea9597bcf510ff279",
+  "blob": "",
   "text": "The R² denominator can be replaced by an externally stated baseline: the training mean (out-of-sample R²), a fixed reference dispersion such as spec spread, or a per-sample baseline model. This changes the metric's meaning, so the replacement must be reported. With fixed dispersion, R² equals one minus squared RMSE-to-spec ratio."
  },
  "AIML/Metrics/R2/R2-MAPE/r2-vs-mape": {
@@ -308,7 +308,7 @@
   "text": "R-squared and MAPE have no universal formula, although MAPE tends to fall as R-squared rises. Synthetic linear data produced a straight line, while regression with varying noise and covariance designs with fixed total variance produced two different curves. The relationship depends on how data are generated and what stays fixed."
  },
  "AIML/Metrics/R2/R2-SStot/variance-components": {
-  "blob": "9d88e4b8f72d196ec2157619b2cf7664e627123c",
+  "blob": "",
   "text": "R² is a ratio of variances, so it falls when residual noise increases and rises when predictor range widens, even with unchanged error variance. It is therefore a relative measure of explanatory power, not absolute accuracy. Low values need not mean a wrong model, and comparing R² across differently spread datasets misleads."
  },
  "AIML/Metrics/R2/README": {
@@ -316,11 +316,11 @@
   "text": "Documents on R² explain that its data-computed denominator mixes model error with dataset spread. They cover variance components, metric families, stated baselines, uncentered and Bayesian forms, MAPE (no fixed conversion), and scikit-learn multioutput scoring. Advice: check data spread, state the denominator across datasets, and report distributions when possible."
  },
  "AIML/Metrics/R2/Regression-Metrics/regression-metrics": {
-  "blob": "1158e1828f22bf73ccff6889907176228c63d77e",
+  "blob": "",
   "text": "Regression evaluation metrics fall into mean-based, variance-based and hybrid agreement families, judged against the y=x line. Pearson correlation, R² and explained variance become unreliable under low target variance. MAE and RMSE resist this, while percentage errors and CV(RMSE) explode near zero. A single score cannot separate precision from accuracy."
  },
  "AIML/Metrics/R2/Uncentered-R2/centered-r2-vs-uncentered-r2": {
-  "blob": "b06e320ad91b36b869a49a412b3e5dafa0edb84e",
+  "blob": "",
   "text": "Centered R² measures improvement over a mean baseline, while uncentered R² uses a zero baseline. Derivations and geometric interpretation compare them. Uncentered R² is judged better for same-unit 1:1-line agreement, resisting low variance and penalizing bias, though it is scale-dependent and can look artificially high when means are large."
  },
  "AIML/Metrics/R2/sklearn_r2/r2-multioutput": {
@@ -332,15 +332,15 @@
   "text": "Training results can differ between runs because of set element order, CPU-specific matrix multiplication and Adam weight updates, and Python or package version differences. The remedies are sorting sets, setting MKL_CBWR to COMPATIBLE, using fused Adam, and running the deployment Docker image. All four measures are needed for identical results."
  },
  "AIML/Models/Continual-Learning-for-Time-Series/continual-learning-for-time-series": {
-  "blob": "1d7427ef3b4c68d0810a12dfeead7fca87f0f66b",
+  "blob": "",
   "text": "Continual learning for time series updates forecasting models with new data, classified by learning schedule, method, knowledge retention, and model selection. Methods keep architectures static or dynamic, while serving models are chosen through delayed evaluation or online ensembles. Key challenges are concept drift, catastrophic forgetting, and delayed feedback."
  },
  "AIML/Models/Domain-Specific-Transformer-Models/domain-specific-transformer-models-quick-start": {
-  "blob": "e029a6340b8b588013f11f37490d03c5e7e11990",
+  "blob": "",
   "text": "Transformers are an architecture using self-attention, while large language models are only their text-trained branch. Models split by discrete or continuous input across text, vision, time series, audio, and protein domains. Representative choices and libraries are listed for each, and time-series Transformers, not language models, suit sensor data."
  },
  "AIML/Models/Ensemble/Ensemble-Learning/ensemble-learning": {
-  "blob": "77f18a00b986bef96de6eadd0c0b68956cb53875",
+  "blob": "",
   "text": "Ways of combining fitted model outputs are organized by input type, fitting level and member origin: fixed rules, fitted weights, stacking or blending combiners, and bagging or boosting frameworks. Combinations beat the average member, not necessarily the best; correlation limits gains, and only fitted combiners and above-average diversity address redundancy."
  },
  "AIML/Models/FinBERT/finbert-quick-start": {
@@ -348,31 +348,31 @@
   "text": "FinBERT and KR-FinBERT adapt BERT to classify English and Korean financial text as positive, negative or neutral, with probability scores. Domain corpora improve accuracy over general-text models. Uses include stock trading, credit risk and investor relations, and both models load from Hugging Face Hub through the transformers library."
  },
  "AIML/Models/Graph-Attention-Virtual-Metrology/graph-attention-virtual-metrology": {
-  "blob": "55fe825f22b1908fc895f6fe94bf1c016af6a94e",
+  "blob": "",
   "text": "Graph attention virtual metrology for semiconductor film deposition treats each process step and parameter pair as a node, with attention to film-layer nodes predicting each layer's thickness. Sensor traces pass through temporal convolution, averaging, attention and a multilayer perceptron. Attention weights are intended to show which parameters influence each layer."
  },
  "AIML/Models/Hybrid/Single-Predicted-Value/single-predicted-value": {
-  "blob": "e2a5cca2ec79bfc9bed39d8ab6506499c1400e12",
+  "blob": "",
   "text": "Two models' predictions and probabilities are combined by weighted soft voting, with binary and multi-class class decisions and probability-weighted averaging of predicted values. A grid search on validation data selects the weight using R², MAPE, F1, accuracy, ROC-AUC or log loss, then applies it unchanged to test data."
  },
  "AIML/Models/Inference-Server/time-series-inference-server": {
-  "blob": "74160908bc6b596438830920b358604538977fd5",
+  "blob": "",
   "text": "Time series inference servers turn fitted models into operational answers across thousands of continuously observed series. Models return numbers from arrays but lack identity, time, memory and self-evaluation. Servers fill these gaps through context assembly, version routing, validation, stored predictions, drift monitoring and governed refitting, while callers supply options and feedback."
  },
  "AIML/Models/Inverse-Problem/inverse-problem": {
-  "blob": "e5c5d584e0fa7b815e7b8cf91a1b3e37b5bb2b43",
+  "blob": "",
   "text": "Inverse problems seek inputs that produce a desired output, and are usually ill-posed. They can be solved by learning a direct inverse model or by inverting a trained forward model. Solutions are classified along five axes, with inversion methods for each model family, cases without model access, and solution validity checks."
  },
  "AIML/Models/Inverse-Problem/inverse-problem-quick-start": {
-  "blob": "7b6a6913f99d20813e1fcb2ce59449921f7e964a",
+  "blob": "",
   "text": "Inverse problems seek inputs that produce target outputs, either by directly learning an inverse model or by numerically inverting a forward surrogate model. Direct inversion is fast but trains unstably when multiple solutions exist. Optimization-based inversion is slower but stable. Suitable models and libraries are listed for both methods."
  },
  "AIML/Models/Layer-Parameter-Count/param-count": {
-  "blob": "01935224584f513441feaea5e76bbec44d543ea0",
+  "blob": "",
   "text": "Parameter counts in Keras model summaries come from summing the element counts of each layer's weight arrays. Calculations cover Conv2D with or without bias, Dense, BatchNormalization and weightless layers, plus total, trainable and non-trainable parameters. BatchNormalization's moving mean and variance are non-trainable; pooling and reshaping layers have none."
  },
  "AIML/Models/Machine-Learning-Architecture-Taxonomy/machine-learning-architecture-taxonomy": {
-  "blob": "cf44bc8b04c0ea32c36ce0cfa9608bc31b8ebaad",
+  "blob": "",
   "text": "Machine learning architectures divide into traditional ML and neural networks, which are single-layer, shallow or deep with zero, one, or at least two hidden layers. Shallow networks build one representation stage; deep networks build successive stages. Neural network names denote architectures, while deep learning names a learning method and research field."
  },
  "AIML/Models/Model-Deployment/model-deployment-quick-start": {
@@ -380,11 +380,11 @@
   "text": "Model deployment quick start organized by location, serving method and transition strategy, with options and Python libraries for each. For real-time control it recommends edge inference with on-premise retraining, an online API, and shadow followed by canary rollout, avoiding immediate automatic control when one wrong action is costly. Embedded serving converts models to ONNX."
  },
  "AIML/Models/Modeling-Strategies/Non-Linear-Data-Modeling-Basics/non-linear-data-modeling-basics": {
-  "blob": "00f87225cea8fc85c8e5c30ff42ed2879ea73ad1",
+  "blob": "",
   "text": "Model linearity means being first order in the weights, distinct from non-linear data properties such as curvature and interaction. Feature-Intensive Models add transformed columns to linear models and keep readable coefficients; Algorithm-Intensive Models use tree ensembles or neural networks on original features, but lose accuracy when extrapolating or with small samples."
  },
  "AIML/Models/Neural-Network-Theory/Neuron-to-Perceptron/neuron-to-perceptron-lecture": {
-  "blob": "e19b56b2b4b6c3a8eaa445df18911246d124a842",
+  "blob": "",
   "text": "A lecture distinguishing neurons, whose weights people set, from perceptrons, which learn them from data. One neuron computes only linearly separable functions: AND and OR work, XOR does not, and 14 of 16 two-input logic functions are separable. Changing the bias switches gates, while networks of neurons achieve more, including memory."
  },
  "AIML/Models/Overfitting/README": {
@@ -392,15 +392,15 @@
   "text": "Overfitting guidance is split by data shape. Wide data, where columns rival or exceed rows, calls first for reducing columns or constraining coefficients. Long data, with far more rows than columns, calls for limiting model capacity and fixing data splits. When both are large, combine both defenses; splits follow how data are grouped."
  },
  "AIML/Models/Overfitting/overfitting-in-long-data": {
-  "blob": "fb7c46ee4e4c60756b142174f1ff20f2c4226ae5",
+  "blob": "",
   "text": "Overfitting in long data enters through model capacity, dependent rows and leakage, with dependent rows largest and latest to appear. In simulation, random splitting reported error 0.94 versus 1.86 on new groups. Remedies are capacity control, group-aware splits, adding new groups, checking column recording times and fold-internal preprocessing."
  },
  "AIML/Models/Overfitting/overfitting-in-wide-data": {
-  "blob": "97209779041654b678cc44541fa0e150894c9361",
+  "blob": "",
   "text": "Overfitting in wide data stems from excess parameters, chance correlation and selection bias. The best defense depends on where signal lies: lasso for few columns (error 1.32 versus ridge 2.50), while ridge, projection or random subspace suit spread signals. Preprocessing and selection belong inside training folds, verified by nested cross-validation and permutation tests."
  },
  "AIML/Models/PLS-Bootstrap-Ensemble/pls-bootstrap-ensemble": {
-  "blob": "089d9898c014f129722a757cbd447218dfa23cac",
+  "blob": "",
   "text": "PLS bootstrap ensembling fits PLS on resampled rows and averages predictions. Accuracy gains are small because PLS is stable; its value lies in member spread, out-of-bag error and coefficient distributions. Prediction intervals must add residual variance, covering 90.7% in an example. Correlated rows require group or block bootstrap."
  },
  "AIML/Models/Probabilistic-ML-Books/probabilistic-ml-books": {
@@ -408,39 +408,39 @@
   "text": "Kevin Murphy's Probabilistic Machine Learning book series is listed with links to each volume: Book 0, Machine Learning: A Probabilistic Perspective (2012); Book 1, Probabilistic Machine Learning: An Introduction (2022); and Book 2, Probabilistic Machine Learning: Advanced Topics (2023). The series has its own website."
  },
  "AIML/Models/Regression/TPLS/README": {
-  "blob": "e578d40dbd72d0ad3c8c2bffffde05b84ee1bc8b",
+  "blob": "",
   "text": "Temporal PLS methods are classified by where time enters: lags within samples (DPLS, DiPLS), trajectories across samples (MPLS, N-PLS), or model adaptation as data arrive (recursive or moving-window PLS). Validation must use later data than training, never random folds, and latent-space monitoring uses Hotelling T² and SPE statistics."
  },
  "AIML/Models/Regression/TVC/README": {
-  "blob": "0fbcad3447a509b5e9d995b85bed30d752543aac",
+  "blob": "",
   "text": "Time-varying coefficient regression handles effects that decay, reverse sign or shift between regimes. Coefficients can be parametric, spline-based or random-walk states estimated by Kalman filtering, with noise variances fitted by likelihood. Benefits include visible temporal effects and intervention guidance, at the cost of more parameters and overfitting risk."
  },
  "AIML/Models/Temporal-Convolutional-Network/temporal-convolutional-network-quick-start": {
-  "blob": "fdade2664008f140c85cc3f2e8ee053d53694380",
+  "blob": "",
   "text": "Temporal Convolutional Networks use causal, dilated convolutions and residual connections, offering parallelism, variable-length inputs and controllable receptive fields compared with RNNs. Standard TCNs predict each step; TCN encoders pool outputs into one embedding. For wafer sensor data, the encoder compresses each wafer and a Transformer learns trends across wafers."
  },
  "AIML/Models/Time-Series-Foundation-Model/TSFM-Benchmarking/tsfm-benchmarking-report": {
-  "blob": "6939f6904749b61b6fd6bdbff2d34753a52f29b4",
+  "blob": "",
   "text": "Time series foundation models are compared on prediction, small-data and small-system capability using published results. On identical data and hardware, four models' accuracy and small-data ranking, led by Chronos-Bolt, reverses for CPU latency, where TTM-R2 leads. Chronos-3 Large has the lowest GIFT-Eval MASE; no model is confirmed passing hard gates."
  },
  "AIML/Models/Time-Series-Foundation-Model/TSFM-Benchmarking/tsfm-benchmarking-spec": {
-  "blob": "a05cf9e103bba123dde3ea695ce9baed896aaf08",
+  "blob": "",
   "text": "Specifies how to benchmark time series foundation models against lightweight baselines under identical conditions for industrial use, prioritizing semiconductor process and equipment data. Small-data and small-system capability each carry 25% weight. It defines candidate models, tasks, metrics and experimental design; thresholds and hardware profiles remain initial proposals."
  },
  "AIML/Models/Uncertainty/predictive-uncertainty": {
-  "blob": "89cd925bf0e5445613ef578699b2d59cd30672e2",
+  "blob": "",
   "text": "Regression uncertainty can come from probabilistic regression, quantile regression or bootstrap resampling. Per-row ensemble weights need per-row variances; bootstrap and tree spreads measure model disagreement, not outcome noise. Variance-based weighting improved two-member RMSE from 2.3910 with equal weights to 2.1689, though one member alone achieved 2.0643."
  },
  "AIML/Models/Validation/model-validation-considerations": {
-  "blob": "b373940375c8968994c9ab2cb6ace3a5c0f7bbec",
+  "blob": "",
   "text": "A pre-deployment model validation guideline covers fourteen items in eight categories, from evaluation and generalization gaps to distribution gaps. Two mathematical identities split training-to-deployment loss differences into train-to-test and test-to-deploy parts, allowing checks to be extended. Each item specifies what, how and interpretation, including time-series leakage and stationarity."
  },
  "AIML/Models/Validation/time-series-ml-model-validation-checklist": {
-  "blob": "158bd6a1ef8dd11ae9877069f779abdea58772b6",
+  "blob": "",
   "text": "A time-series model validation checklist separates general checks, such as overfitting, feature leakage and baselines, from time-dependent ones. To keep future information out, it requires chronological splits instead of random K-Fold, fits scaling and imputation on training data only, and checks stationarity, concept drift and look-ahead bias."
  },
  "AIML/Models/Wafer-Profile-Model-Search/wafer-profile-model-search": {
-  "blob": "ef0fc1dd0c3473b0e9c8a1f209435c2cf88fcf81",
+  "blob": "",
   "text": "Candidate solutions for wafer profile models missing R² targets are organized under five root-cause hypotheses: insufficient input information, underused inputs, distribution shift, inefficient output representation and unmodeled output dependencies. Four receive solutions and model candidates; missing information would require new data. Zero-sum projection applies to all models."
  },
  "AIML/Prompt-Engineering/AI-Prompt-Framework/ai-prompt-framework": {
@@ -464,7 +464,7 @@
   "text": "Two Gemini image prompts describe a tranquil beach holiday: golden sand, turquoise ocean, cloud-scattered blue sky, and a woman in a straw hat and blue dress lounging on a wooden chair with a smartphone. The second version requests a wide cinematic 16:9 composition with warm lighting. Each is accompanied by an image."
  },
  "AIML/Prompt-Engineering/LLM-Prompting-Techniques/llm-prompting-techniques": {
-  "blob": "608d2e49103626a40541ba6bc7a5750c7302d19b",
+  "blob": "",
   "text": "Advanced reasoning prompts make language models more accurate and transparent on multi-step tasks. Chain of Thought generates textual steps, Chain of Table applies successive table operations, Self-Consistency takes a majority vote across reasoning paths, and Tree of Thoughts explores branches with backtracking. The choice depends on task, required accuracy and computing resources."
  },
  "AIML/Prompt-Engineering/LLM-Prompting-Techniques/llm-prompting-techniques-v2": {
@@ -528,39 +528,39 @@
   "text": "Kafka and Redis Sorted Sets are compared on priority, idempotency, cancellation, persistence and consumption. Redis suits dynamic ranking, easy cancellation and delayed tasks; Kafka suits durable, high-throughput streaming, event sourcing and log aggregation. A hybrid uses Redis as an active buffer and Kafka as the permanent system of record."
  },
  "MLOps/Docker/MLflow/mlflow": {
-  "blob": "3e1c46920cfa000d6bb2cf96b536d3a0a082db17",
+  "blob": "",
   "text": "MLflow tracks experiments and manages, deploys and serves models, storing metadata in PostgreSQL and artifacts in MinIO. Covered are the tracking-to-serving flow, Docker Compose setup on the shared mlops network, allowed-host settings that avoid 403 errors, credentials in an environment file, and logging parameters, metrics and artifacts within runs."
  },
  "MLOps/Docker/MinIO/minio": {
-  "blob": "ed30f18c0345ff829736bd5c45e45c5dc8af8412",
+  "blob": "",
   "text": "MinIO, an S3-compatible open-source object store, holds datasets, models and MLflow artifacts. A single Docker Compose service starts the server, creates the datasets, models and mlflow buckets, and enables versioning on two. Access uses boto3 or the mc client, with versions encoded in key paths; VersionId serves only manual recovery."
  },
  "MLOps/Docker/MongoDB/mongodb": {
-  "blob": "b3d271b4ce3b1cad299f9d707085e6ad1651dc10",
+  "blob": "",
   "text": "MongoDB serves as the stack's document database for the yControl and yImprove logical databases, whose collections appear on first insert. Docker Compose runs mongo:7 with authentication, a single-member replica set rs0 enabling change streams, named-volume persistence and log rotation, on the mlops network, with bridge or Swarm overlay setups."
  },
  "MLOps/Docker/PostgreSQL/postgresql": {
-  "blob": "635d00db3dfe344b74537e63b2727969b670318b",
+  "blob": "",
   "text": "PostgreSQL stores only metadata for the stack across four logical databases: prefect, mlflow, optuna and catalog, while large files stay in object storage. Docker Compose runs postgres:16 and pgAdmin, with inline init SQL creating the databases on first startup. Access uses Python, psql or pgAdmin; per-database roles limit permissions."
  },
  "MLOps/Docker/Prefect/PrefectFlow/prefect-flow": {
-  "blob": "bce25fad1d51145966508de829eefc4bc2cb1f87",
+  "blob": "",
   "text": "Prefect workers launch an independent Pipeline Flow container per job. Its image contains only libraries and the pipeline.py orchestrator, while team code is shallow-fetched by commit at runtime. A multi-architecture Dockerfile handles TA-Lib and numpy build problems, and push_flow_image.sh publishes it before the work pool is re-registered."
  },
  "MLOps/Docker/Prefect/PrefectServer/prefect-server": {
-  "blob": "6e8c8d6d2555546d5db5b9353461e8e029706789",
+  "blob": "",
   "text": "Prefect server setup runs through Docker Compose after PostgreSQL, alongside a worker_pruner sidecar that hourly deletes offline worker records. PREFECT_API_URL set to the host LAN IP keeps the dashboard reachable remotely. Docker work pools are registered once, needing no workers, using high and low base job templates that differ in memory limits."
  },
  "MLOps/Docker/Prefect/PrefectWorker/prefect-worker": {
-  "blob": "8a356727ac3bb900fc6b06a033427ac18f810760",
+  "blob": "",
   "text": "Prefect docker workers, one per machine, poll a work pool, spawn a pipeline_flow container for each job, report status and clean up. A slim multi-architecture image containing prefect and prefect-docker is pushed to a registry. Compose mounts the host Docker socket, and run_worker.sh rejects wrong names or server addresses before startup."
  },
  "MLOps/Docker/Prefect/prefect-concepts": {
-  "blob": "8618d2f7cc30268b79ac55edcf959324f1b07a65",
+  "blob": "",
   "text": "Prefect concepts: serve mode versus process, Docker, and Kubernetes work pools; deployment triggering through CLI or Python SDK; common CLI commands; and @task. The server stores only deployments and records, while execution mode determines what runs code. Triggers are identical across modes. @flow suffices for history and reproducibility; @task adds partial retries and caching."
  },
  "MLOps/Docker/Prefect/prefect-registry": {
-  "blob": "391a8bf6cf56271af4bd11553c9a71f6802d743d",
+  "blob": "",
   "text": "Sharing flow and worker images across machines through a Docker registry: image naming, four pull policies, insecure-registries setup, and deployment registration. Pushing once to a LAN HTTP registry serves every worker. The Always policy applies same-tag updates on the next run, while IfNotPresent keeps the cached image. HTTP registries suit only trusted networks."
  },
  "MLOps/Docker/Prefect/prefect-secret": {
@@ -568,23 +568,23 @@
   "text": "Storing keys, passwords, and credentials in Prefect server Secret blocks via Python or the web UI, then loading them by name with .get(); values may be strings or dictionaries. Per-user block names separate values but do not block access on unauthenticated self-hosted servers. Variables store plaintext, so sensitive values belong in Secrets."
  },
  "MLOps/Docker/Prefect/prefect-stack": {
-  "blob": "551484a99d04371835b159d9ca39ae4da31cc7db",
+  "blob": "",
   "text": "Overview of an MLOps Prefect stack split into server, worker, and ephemeral flow containers, covering architecture, installation order, networking, registry, credentials, and job triggering. It uses a Docker work pool to isolate runs from workers; the server never executes code. PostgreSQL, MinIO, and MLflow are backing services."
  },
  "MLOps/Docker/Prefect/prefect-stack-troubleshooting": {
-  "blob": "81889ab91a982ff1f9efa785402b228482ee10aa",
+  "blob": "",
   "text": "Prefect stack troubleshooting by symptom, cause, diagnosis, and fix: empty replies on port 4200 from wedged Docker Desktop forwarding; unregistered deployments from naming mismatches; accumulating offline workers from a missing pruner sidecar; and server crash loops from unreachable PostgreSQL, typically firewall-blocked port 5432. Fixes include container restarts and redeployment."
  },
  "MLOps/Docker/Prefect/prefect-work-queue": {
-  "blob": "347353b4b4d265cb83f86a4d308c896d9b02a1f4",
+  "blob": "",
   "text": "Prefect work queues provide priority, concurrency limits, and pausing within a work pool, so urgent runs can start despite other long runs. The method uses a priority-1 queue, a dedicated worker, other workers restricted to default, and a pool limit at least equal to all worker limits. Prefect has no preemption."
  },
  "MLOps/Docker/Python/python": {
-  "blob": "036e5c7dde170fc1b7307159e8c188c2b1b1a653",
+  "blob": "",
   "text": "A one-shot Docker container runs Python 3.11.15 analysis and training code with pinned dependencies and compiled libraries such as TA-Lib. A Dockerfile and Compose file build it, join the shared mlops network and bind-mount app/, so scripts run via docker compose run and result files appear directly on the host."
  },
  "MLOps/Docker/docker-cli": {
-  "blob": "5ea8ec2f658848dbdf8f2c876ff9a48bb9df56f3",
+  "blob": "",
   "text": "Common Docker commands cover version checks, the shared mlops network, running containers, Compose files and scaling, container states, starting and stopping, logs, memory and CPU limits, and disk cleanup. Exceeding memory caps triggers OOM kills, unless-stopped suits long-running services, and pruning or removing volumes deletes data irreversibly."
  },
  "MLOps/Docker/docker-hub": {
@@ -600,15 +600,15 @@
   "text": "Docker containers recover automatically through two complementary paths: a restart policy, preferably unless-stopped, handles PID 1 exits and reboots, while healthchecks with willfarrell/autoheal restart unhealthy, hung processes. Using a Temporal server example, it concludes entrypoints should exec the server and each host should run only one autoheal."
  },
  "MLOps/GitHub/git-cli": {
-  "blob": "654f2bb26b9c49ea0e439365ca6e267ce1f9190e",
+  "blob": "",
   "text": "Git commands are organized around four areas (working tree, stage, local and remote repositories) and the repository and branch lifecycles of creation, publishing, tracking, management and deletion. External repositories can be nested as submodules, which pin commit pointers for independent management, or subtrees, which merge code into main history."
  },
  "MLOps/GitHub/git-fork": {
-  "blob": "de73456bf5fec73f95bf17dbf3e8af3bc8d24333",
+  "blob": "",
   "text": "GitHub forks are explained through permissions: Contributors push to their own fork, and only Maintainers merge pull requests into the upstream repository. Trusted teammates with write access should use branches in a shared repository; external contributors should fork, keep origin and upstream remotes, synchronize first, and work on topic branches."
  },
  "MLOps/GitHub/git-subtree-monorepo-convention": {
-  "blob": "7211517bfe5521d8aa6cdbaaf492dbff5690b060",
+  "blob": "",
   "text": "Code deployment pinned to exact commit hashes uses one monorepo and main branch. Physically included subfolders are allowed, including conditional git subtree use; submodules and symlinks are rejected because they store only references. URLs, hashes, and paths are injected, and code is downloaded through full clone, shallow fetch, or worktree."
  },
  "MLOps/GitHub/github-actions": {
@@ -616,19 +616,19 @@
   "text": "A GitHub Actions workflow synchronizes selected files and folders one-way from a private repository to a public one. It authenticates with a write-enabled, non-expiring deploy key, triggers on specified paths or manually, and commits only when content changes. Folder mirroring with rsync deletion also propagates removals, overwriting target edits."
  },
  "MLOps/GitHub/monorepo-subfolder-export-convention": {
-  "blob": "13a7b0c4c83ede4104b662276d2b80106d4e03e9",
+  "blob": "",
   "text": "Exporting one monorepo folder without history uses an orphan snapshot, force-pushed to a remote main branch, so transfer size reflects only current files. When force pushes are blocked or earlier versions must remain, chained snapshots build on the remote head. Scripts use git commit-tree, access tokens, and hash verification."
  },
  "MLOps/Ubuntu/ubuntu-cli": {
-  "blob": "ded1f1575a5397163c12b54111dfde210dd74a9e",
+  "blob": "",
   "text": "Ubuntu command-line reference covering user creation, listing, deletion and sudo rights, recursive ownership changes with chown, finding IP and MAC addresses, checking listening ports, reducing repeated sudo prompts through root shells or a longer timeout, and SSH connections with custom ports or key files. Interactive adduser and deluser are recommended."
  },
  "MLOps/Ubuntu/ubuntu-nomachine-remote-setup": {
-  "blob": "2647ae6b7cc84c0c86ccea8af35dcc2a57c27539",
+  "blob": "",
   "text": "An Ubuntu 26.04 laptop becomes a remote desktop server for a Windows 11 client through Rufus-based clean installation, NoMachine, and GDM automatic login. NoMachine replaced RDP, giving correct display scaling and keyboard behavior over the LAN. Rebooting remains safe, but logging out prevents remote keyboard input at the login screen."
  },
  "MLOps/VS-Code/vscode-docker-desktop-guide": {
-  "blob": "bb7445a27b4c650f54f04433c101da4bf04d59ee",
+  "blob": "",
   "text": "Development inside containers uses Docker Desktop, the prebuilt yrocket/pipeline-flow image, and VS Code Dev Containers. Developers can reopen through devcontainer.json, recommended for reproducibility, or attach to a disposable docker run container. Bind mounts preserve source code, named volumes retain caches, and WSL2 memory appears as vmmem on Windows."
  },
  "MLOps/Windows/MASM-Hello-World/masm-hello-world": {
@@ -648,19 +648,19 @@
   "text": "Passwordless SSH from Windows 11 to a Linux server: generate an ed25519 key pair, append the public key to remote authorized_keys, and define a myserver alias in the SSH config. Load passphrase-protected keys into ssh-agent unless using Bitwarden. All commands start in local PowerShell, and BatchMode testing should print ok."
  },
  "MLOps/Workflow/Prefect/example/Kaggle_EPC/README": {
-  "blob": "a59671af1dcae210eaaa29c544d910488222f691",
+  "blob": "",
   "text": "A Prefect pipeline using LightGBM forecasts Tetouan power consumption, Zone1 by default, from weather and calendar features in 52,416 ten-minute samples from 2017. Fourteen features and temporal train, validation and test splits prevent future leakage. Small recent smoke-test windows stay within one season, which inflates scores."
  },
  "MLOps/Workflow/Prefect/example/PHM_2016_CMP/README": {
-  "blob": "81cc6f85550b1775aaaaf8c3da32dd5dd1489ec0",
+  "blob": "",
   "text": "LightGBM virtual metrology predicts wafer average removal rate from PHM 2016 CMP sensor trajectories, downloaded through the Wayback Machine. Each wafer-stage trajectory becomes 155 aggregated features, giving 1,981 training and 424 test samples. Splits are by wafer, and a few extreme target values mean outliers dominate RMSE."
  },
  "MLOps/Workflow/Prefect/prefect-capabilities": {
-  "blob": "3e98502c7a21b1c18fb84446398edfb310c14c76",
+  "blob": "",
   "text": "Prefect is classified as a Python workflow orchestration platform with six capabilities, from trigger management to observability, and five application areas. In a Windows Update reboot design, the AI agent only decides whether to reboot; Prefect handles scheduling, human approval, execution, retries and job restarts, with workers on a management server."
  },
  "MLOps/Workflow/Prefect/prefect-workflow": {
-  "blob": "eaba1d6d35ad631d807ebebd971aa202ed5afdc0",
+  "blob": "",
   "text": "A Docker-based Prefect 3 AI training environment for shared servers, combining MinIO, Git, MLflow, PostgreSQL and Optuna for traceability and reproducibility. Prefect orchestrates execution through temporary per-job containers. The ML workflow has training, validation and test stages, while manifest files register data in MinIO and a PostgreSQL catalog."
  },
  "MLOps/Workflow/Prefect/sow": {
@@ -668,11 +668,11 @@
   "text": "Statement of work for a self-hosted multi-user MLOps platform with concurrent isolated jobs, reproducibility, experiment lineage and best-trial search. One senior engineer needs 5–6 months, including design and 10 hours of training. Estimates total ₩46.5–80.5 million for a freelancer or ₩93.5–155 million for an outsourcing company."
  },
  "Math/Bayesian/Bayesian-Statistics/bayesian-statistics": {
-  "blob": "2890f63c21056190bdf04893482244cdff042951",
+  "blob": "",
   "text": "Classical statistics computes the probability of data given a model; Bayesian statistics computes the probability of a model given data. In the pool table problem, classical point estimates give odds near 18:1 or 7:1, while the Bayesian answer is 10:1. With 100 coin tosses, different priors yield nearly identical posteriors."
  },
  "Math/Bayesian/Marginal-Likelihood/marginal-likelihood": {
-  "blob": "6b1b021b4847c8c2ddd66b968e1e88a039c9bfa1",
+  "blob": "",
   "text": "Marginal likelihood averages the data probability over the prior, usually without a closed-form integral. Laplace approximation fits a Gaussian at the posterior mode using one optimization and one Hessian; dropping terms that do not grow with sample size gives BIC. It fails with multimodal posteriors, small samples, or boundary modes."
  },
  "Math/DOE/DOE-Basics/doe-basics": {
@@ -684,79 +684,79 @@
   "text": "A Design of Experiments framework is a structured statistical approach for identifying influential factors and optimal settings. It defines factors, levels, responses and noise, follows six steps from definition to confirmation, and rests on replication, randomization and blocking. Unlike one-factor-at-a-time testing, it detects interactions and needs fewer runs."
  },
  "Math/DOE/PLS-RSM/pls-rsm": {
-  "blob": "102d7916e4e0e78bfbe8dcecd916572dec62cdeb",
+  "blob": "",
   "text": "PLS-RSM fits a second-order response surface using partial least squares instead of ordinary least squares, treated as a set of design choices. Expanding factors creates multicollinearity; the component count, chosen by cross-validation, regularizes. Coefficients rebuild the surface, eigenvalues classify the stationary point, and replicated simulations compare PLS with OLS."
  },
  "Math/DOE/design-of-experiments": {
-  "blob": "b80ae0a8bfd6582d83af610f3c63ae45cd080ad9",
+  "blob": "",
   "text": "A guide to choosing experimental designs by target model, run budget and factor-space constraints. It compares full factorial, fractional factorial including Plackett-Burman, response surface (central composite, Box-Behnken) and D-optimal designs. Stronger model assumptions allow fewer runs, and coefficient precision follows from the design before responses are measured."
  },
  "Math/Distributions/Chi-squared/chi-squared-distribution": {
-  "blob": "234cd1a122a6234faa008d594db642e410d4282a",
+  "blob": "",
   "text": "The chi-squared distribution describes a sum of squared independent standard normals. Its mean equals the degrees of freedom k, its variance is 2k, and independent variables add. It relates to gamma, t and F distributions, underlies sample variance and Pearson tests, and approaches normality slowly, where the Wilson-Hilferty transform performs better."
  },
  "Math/F1-Score/f1-score": {
-  "blob": "e609e01ef75a587d3e2b940b214c124a1f7a0a53",
+  "blob": "",
   "text": "F1-score equals 2R/(1+R+f(1-p)/p), using recall R, false positive rate f, and anomaly ratio p. When f is positive, F1 rises with p, so identical models score differently across datasets. A target below 2R/(1+R) requires a minimum anomaly ratio; a target at or above it is unattainable."
  },
  "Math/Geometry/simplex-representation-and-ternary-diagram": {
-  "blob": "3fb87428dd4aa6ece2086fcd8d968fd431d792bf",
+  "blob": "",
   "text": "A simplex generalizes segments, triangles and tetrahedra. Normalizing three nonnegative factors gives a composition on a 2-simplex, plotted in a ternary diagram using barycentric coordinates. Normalization loses total magnitude, which point size or color can preserve. Four or more factors extend the same definition to higher-dimensional simplexes."
  },
  "Math/Graph-Theory/Bipartite-Graph/bipartite-graph-quick-start": {
-  "blob": "3e3df420df9e0ca0e5f3e356ea0bafeb79e08d18",
+  "blob": "",
   "text": "Bipartite graphs split vertices into two sets, with edges only between them; equivalently, they contain no odd cycles and can be two-colored. Complete bipartite graphs join every cross-set pair. Fully connected layers share this structure, adding direction, weights and biases. Applications include matching, assignment, collaborative filtering and recommendation."
  },
  "Math/Linear-Algebra/Dimension-and-Rank/dimension-and-rank-primer": {
-  "blob": "e81eb2e1f933a7d063a95e7a237e28d1c57bcbf6",
+  "blob": "",
   "text": "Dimension counts the basis vectors of a vector space, while rank is the dimension of a matrix's column space. Even for nonsquare matrices, row space and column space have equal dimension, although rows and columns lie in spaces of different dimensions. Reduced row echelon form and pivots show why."
  },
  "Math/Linear-Algebra/Dot-Product/dot-product-primer": {
-  "blob": "2fdec3d2663b0fa1f01ba37aebb58ad9aaa218fb",
+  "blob": "",
   "text": "The dot product of two vectors, computed as the sum of elementwise products, equals their lengths multiplied by the cosine of the angle between them. With a unit weight vector, it is the signed projection length, used in linear regression and PLS or PCA scores. A semiconductor sensor example gives 10."
  },
  "Math/Linear-Algebra/Left-Null-Space/left-null-space-primer": {
-  "blob": "8f924296926e28bc6a18f2366207286ca77a9abd",
+  "blob": "",
   "text": "The left null space, the null space of the transposed matrix, lies in the output space and is orthogonal to the column space; together they span it, with dimensions m minus r and r. When Ax = b has no solution, b's nonzero left null space component is the least squares residual."
  },
  "Math/Linear-Algebra/Linear-System-Types/linear-system-types": {
-  "blob": "76644fb6226724a6b90ef65db013b7eaa594a20e",
+  "blob": "",
   "text": "Linear systems are classified by shape, number of solutions and whether the right-hand side is zero. Ranks of the coefficient and augmented matrices, not equation counts, determine solution numbers. A unique solution uses the inverse, no solution calls for least squares, and infinitely many allow the minimum norm solution via pseudo-inverse."
  },
  "Math/Linear-Algebra/Matrix-Operations/matrix-operations-primer": {
-  "blob": "256fd738e6c8de5e9737f4428c499228ee3cee74",
+  "blob": "",
   "text": "Matrix addition, subtraction and scalar multiplication work elementwise, while matrix multiplication requires matching inner dimensions and is generally not commutative. Division is replaced by multiplying by an inverse, where order matters. Differentiation and integration are elementwise; gradients yield least squares normal equations, and Gaussian integrals give multivariate normal constants."
  },
  "Math/Linear-Algebra/Minimum-Norm-Solution/minimum-norm-solution-primer": {
-  "blob": "61e86e3f0db49a1058f98d90e4e9cd11c1c5241d",
+  "blob": "",
   "text": "When a linear system has infinitely many solutions, the minimum norm solution is the one with the smallest Euclidean length. It is the unique solution lying entirely in the row space, with zero null space component. With full row rank, it equals A transpose times inverse(A A transpose) times b."
  },
  "Math/Linear-Algebra/Norm-Types/norm-types": {
-  "blob": "fd65965b35b79ad6677938c515a87b35cd3564da",
+  "blob": "",
   "text": "Norms measure size and satisfy positivity, homogeneity and the triangle inequality. Vector norms include L1, L2 and L-infinity; matrix norms include Frobenius, spectral and nuclear, while L0 is not a norm. Least squares, ridge and minimum norm solutions use L2, lasso uses L1, and elementwise limits use L-infinity."
  },
  "Math/Linear-Algebra/Null-Space/null-space-primer": {
-  "blob": "95f5ad010cbc6fed5c5f5fbdc23a1ce1ae953d93",
+  "blob": "",
   "text": "The null space of an m-by-n matrix A contains every input mapped to zero. When Ax = b is solvable, a zero-only null space means one solution; otherwise there are infinitely many. Nullity plus rank equals n. These ideas help explain why linear regression weights may not be uniquely determined."
  },
  "Math/Linear-Algebra/Outer-Product-Expansion/outer-product-expansion-primer": {
-  "blob": "24a63cb8e225627f67b40cb9e35eb21fcb621646",
+  "blob": "",
   "text": "Matrix product AB equals the sum of outer products pairing each column of A with the corresponding row of B. Each term has rank at most one, so the product's rank cannot exceed the inner dimension n. A two-by-two example confirms this, and singular value decomposition and sample-wise Gram accumulation use such sums."
  },
  "Math/Linear-Algebra/Pseudo-Inverse/pseudo-inverse-primer": {
-  "blob": "5f22f04f1f10fb6bc5fa6a1c6c633e182e6a2545",
+  "blob": "",
   "text": "The Moore–Penrose pseudo-inverse generalizes inversion to any m-by-n matrix. Full column rank gives a formula yielding least-squares solutions; full row rank gives one yielding minimum-norm solutions. Rank-deficient matrices require singular value decomposition. Applied to b, the pseudo-inverse always selects the smallest-norm vector among those minimizing the residual."
  },
  "Math/Linear-Algebra/Rank-Nullity-Theorem/rank-nullity-theorem-primer": {
-  "blob": "a601b3823d5c9754d5cea4dba0e88b68ce4e8f14",
+  "blob": "",
   "text": "The rank-nullity theorem states that, for any real m-by-n matrix, rank (column space dimension) plus nullity (null space dimension) equals the number of columns, n. Nullity can therefore be found from rank without constructing the null space. Positive nullity means adding a nonzero null vector to an input leaves output unchanged."
  },
  "Math/Linear-Algebra/Row-Space/row-space-primer": {
-  "blob": "32bde883c341f76dd36d63e74cd180800f9b5f6b",
+  "blob": "",
   "text": "The row space of an m-by-n real matrix consists of all linear combinations of its rows. It is orthogonal to the null space, and its dimension equals the rank. Every input splits uniquely into row space and null space components, and only the row space component determines the matrix's output."
  },
  "Math/Linear-Algebra/Singular-Value-Decomposition/singular-value-decomposition-primer": {
-  "blob": "5e2b4350428f00bce65f09616c56a71a48eae20f",
+  "blob": "",
   "text": "Singular value decomposition factors any real matrix into orthogonal, diagonal, and orthogonal matrices. Singular values give stretching lengths, while singular vectors give input and output directions. The matrix becomes a sum of rank-one terms; keeping the k largest gives the closest rank-k approximation in Frobenius norm, supporting PCA and pseudo-inverses."
  },
  "Math/Notation/Conditioning-vs-Parameterization/conditioning-vs-parameterization": {
@@ -764,87 +764,87 @@
   "text": "In statistical and machine learning notation, the vertical bar denotes conditioning one random variable on another, as in a VAE encoder giving latent z from input x. The semicolon separates random variables from distribution parameters such as mean and covariance, while subscripts like phi mark learned weights updated during training."
  },
  "Math/Optimization/Lagrange-Multiplier/lagrange-multiplier": {
-  "blob": "869daa3b753723dc5a219d83166661f4221e2110",
+  "blob": "",
   "text": "Lagrange multiplier method for equality-constrained optimization: objective and constraint gradients are parallel at extrema, and the multiplier equals the rate of optimal-value change with the constraint constant. Maximizing xy with x+y=10 gives x=y=5, multiplier 5. Applications include SVM, regularization and semiconductor processes; inequality constraints require KKT conditions."
  },
  "Math/R2-Aggregation/r2-aggregation": {
-  "blob": "ab41bec0abdc2e33f479a1783617ec659f8d73ba",
+  "blob": "",
   "text": "Four R² measures for semiconductor wafer predictions (all values, wafer averages, per-location mean and minimum) are linked through identities and inequalities. Their targets become conditions on unexplained variance, pattern ratio, error ratio and related quantities, determining joint feasibility, which error to reduce first, and required SSE reduction per target."
  },
  "Math/R2-Between-Within-Wafer/r2-between-within-wafer": {
-  "blob": "0370db258677e6c1edc205c17802d8197f95e23a",
+  "blob": "",
   "text": "Overall wafer R² decomposes into a weighted average of between-wafer and within-wafer R², using a measurement-only variance fraction as weight. Following from orthogonal decomposition, the identity holds for any model, including test data, and splits unexplained variance into two error contributions, showing which prediction error lowers overall R²."
  },
  "Math/R2-Excel-vs-Sklearn/r2-excel-vs-sklearn": {
-  "blob": "53ff524399dbf3298e7d77a6829e3d241acabae8",
+  "blob": "",
   "text": "Excel R² is the squared Pearson correlation, while scikit-learn r2_score is one minus SSE over SST. They match for ordinary least squares with intercept; otherwise, for predictions, Excel's value is equal or higher. Use r2_score for prediction accuracy and Excel R² for linear association. Historical origins are also covered."
  },
  "Math/Regression/OLS/ordinary-least-squares": {
-  "blob": "7b920776c8b067f2b1f2a32449e5358c3e4e8705",
+  "blob": "",
   "text": "Ordinary least squares regression builds a design matrix and minimizes the residual sum of squares, yielding the normal equation and a closed-form coefficient estimate, unique when the inverse exists. Geometrically, residuals are orthogonal to the column space. A NumPy example matches scikit-learn: intercept 2.9106, coefficients 1.9658 and 5.1439."
  },
  "Math/Regression/PLS/partial-least-squares-scores": {
-  "blob": "448e1b8fac2f23862c323360d39d7048733c3246",
+  "blob": "",
   "text": "Partial least squares extracts scores by choosing input and target directions that maximize covariance, unlike variance-based PCA. These low-dimensional coordinates serve four purposes: dimension reduction, target-relevant feature extraction, handling multicollinearity and high dimensionality, and visualization with anomaly detection, particularly for correlated semiconductor sensor or spectral data."
  },
  "Math/Regression/PLS/pls-where-ols-fails": {
-  "blob": "9e598b41da4c850df8919978290254945bea068e",
+  "blob": "",
   "text": "Explains when ordinary least squares fails but partial least squares works. OLS has no unique coefficients when inputs are at least as numerous as samples or perfectly collinear, because the cross-product matrix is singular. Under high multicollinearity, OLS coefficients are unstable. PLS regresses on a few orthogonal scores, avoiding inversion and stabilizing estimates."
  },
  "Math/Regression/Regularization/regularization": {
-  "blob": "ce9caa8917b6ea03b2a7e1a1bd8beb12ab910ae3",
+  "blob": "",
   "text": "Regularization addresses linear regression where X-transpose-X cannot be inverted or is unstable due to multicollinearity, by penalizing coefficient size. Ridge (L2) shrinks coefficients without zeroing them, Lasso (L1) sets unneeded ones exactly to zero, and ElasticNet combines both to handle correlated variable groups. VIF-based removal and PCA regression are alternatives."
  },
  "Math/Relative-Error-Band/relative-error-band": {
-  "blob": "136ec813dfbb159649a2965075e37e0bd4a0e130",
+  "blob": "",
   "text": "Finding the 95 percent error band around the 1:1 line of predicted versus measured values, motivated by wafer film thickness prediction. PCA of measured values and error sizes selects relative or absolute errors. Raw data give the percentile directly; otherwise normality permits estimates, or a distribution-free conservative bound applies. R² and RMSE alone generally cannot."
  },
  "Math/Shapley-Decomposition/shapley-decomposition": {
-  "blob": "c52c159799342dbf656b5771045c2fea34d3b993",
+  "blob": "",
   "text": "The Shapley value splits a jointly produced outcome into contributions by averaging each participant's marginal contribution over all entry orders. It is the only rule satisfying efficiency, symmetry, null player, and additivity. Applications include change decomposition, R² decomposition, and SHAP. Exact computation grows exponentially, and results depend on the value function, without guaranteeing causality."
  },
  "Math/Sharp-Upper-Bound/sharp-upper-bound-lecture": {
-  "blob": "2770f1e7772c1c343633b085c9226c30ed322b1c",
+  "blob": "",
   "text": "A sharp upper bound is defined as the supremum under stated conditions, whether or not it is attained. For sample size 10, the z-score maximum is 2.846, so an outlier threshold of 3 flags nothing. Sharp constants are distinguished from asymptotically sharp, sharp-up-to-a-constant, universal, and dimension-free constants."
  },
  "Math/Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations": {
-  "blob": "51240039ac81d6ea9c651bf66ec986c423ae4f06",
+  "blob": "",
   "text": "The standard deviation of group standard deviations measures how consistent spread is across groups. Two systems with identical mean standard deviation of 2.0 can differ, with values of 0 versus 1.140 for this measure. Total variance equals average within-group variance plus the variance of group means. Sampling error and applications are also addressed."
  },
  "Math/Statistical Process Control/APC Performance Metrics/apc-performance-metrics": {
-  "blob": "aa4851cc2a3fe4c448aed222b121bac5eed910d0",
+  "blob": "",
   "text": "APC performance needs one quantitative metric. Ten candidates, grouped by specification, Baseline, or theoretical-limit reference, are compared on baseline independence, APC contribution, literature support and verifiability. Variance Reduction Rate is chosen despite lacking baseline independence; its self-proposed target of at least 50% equals 29.29% lower standard deviation and 41.42% higher Cp."
  },
  "Math/Statistical Process Control/Intervals/RMSE-Intervals/rmse-intervals-and-spc": {
-  "blob": "d52ba68ae8f0c201c527a587ef7e8489c69c895d",
+  "blob": "",
   "text": "Intervals built from a model's RMSE set SPC limits. Using 1.96 with an RMSE from n errors covers less than 95%, about 94% at n=28. The t-distribution multiplier, 2.05 there, restores 95% and sets the error limit; conformity decisions using predictions narrow the spec inward by a guard band."
  },
  "Math/Statistical Process Control/Multivariate-SPC/multivariate-spc": {
-  "blob": "f8fa737aaec0d212b09b59190dc71fa5e6cf114c",
+  "blob": "",
   "text": "Multivariate statistical process control tracks tens to hundreds of tool sensors together. Separate univariate charts fail because false alarms accumulate, reaching 0.2369 for 100 sensors, and miss broken correlations. Hotelling's T-squared measures covariance-weighted Mahalanobis distance; when covariance inversion is unreliable, PCA splits monitoring into T-squared within the model subspace and SPE residuals."
  },
  "Math/Statistical Process Control/NU-Prediction-Error-Target/nu-prediction-error-target": {
-  "blob": "22e0a21ad33bf9b69790aedfec56d1b7ee8698b2",
+  "blob": "",
   "text": "Statistical targets for NU prediction error are set in two steps: a tolerance from measured NU and the improvement to be distinguished, then an SEP limit equal to tolerance divided by a sample-dependent tolerance factor. Distinguishing 0.5 improvement requires tolerance 0.3333 times NU. Tolerance ignores sample count; fewer samples tighten SEP."
  },
  "Math/Statistical Process Control/NU-Prediction-Model-Improvement/nu-accuracy-improvement-case-study": {
-  "blob": "94535796eeddb90c82e4defe2606c249189086be",
+  "blob": "",
   "text": "A case study on 44 test wafers finds NU accuracy depends mainly on sigma prediction, which accounts for 0.9765 of the Proposed model's 1.754 %p P95 NU APE. Reducing sigma bias and over-dispersion is recommended. Proposed beats Baseline, with 1.193 %p GMI, but the 95% interval for improvement includes zero."
  },
  "Math/Statistical Process Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement": {
-  "blob": "4a39e0f0ec3daee656fdfc926980cce365b749f3",
+  "blob": "",
   "text": "Wafer thickness prediction models are compared on non-uniformity (NU) using a quantile of wafer-wise NU absolute prediction errors. Improvement splits exactly into between-wafer, within-wafer and interaction effects. Bounds on mean and standard deviation relative errors give an NU Upper Bound and Guaranteed Minimum Improvement; a positive value guarantees improvement for models satisfying those bounds."
  },
  "Math/Statistical Process Control/NU-Prediction-Model-Improvement/within-wafer-improvement-case-study": {
-  "blob": "5821a7d8b4938dbed7383ff858b556ba47e5f680",
+  "blob": "",
   "text": "A virtual scenario improving only within-wafer prediction shows that further reducing standard deviation relative error does not always lower the NU error quantile. On assumed data, the 95% quantile is minimized at 91.6% reduction (0.2322 %p), rising to 0.2529 %p at 100%. Reducing the standard deviation ratio likewise does not always reduce the NU Upper Bound."
  },
  "Math/Statistical Process Control/Process-Capability-Index/process-capability-index": {
-  "blob": "b32bc9dfebc9a7d6dee80b989d589cfa50483369",
+  "blob": "",
   "text": "Cp measures process spread against specification width, k measures off-centring, and Cpk equals (1−k)Cp. They should be read together: equal Cp with different centring can differ twentyfold in defect rate, while equal Cpk can indicate misalignment or excessive spread. Under normality, indices convert to defect rates; when both are poor, centre first."
  },
  "Math/Statistical Process Control/README": {
-  "blob": "26fc317b13e49e9fc071c6da77ae792ba99dfc65",
+  "blob": "",
   "text": "The SPC folder covers statistics for judging process stability and product adequacy, separating common from special cause variation. Its documents address Shewhart, s and mean charts, capability indices, wafer uniformity, multivariate monitoring, prediction intervals, APC performance metrics and NU prediction improvement, using semiconductor examples. Capability is meaningful only after stability is established."
  },
  "Math/Statistical Process Control/S-Chart/s-chart": {
@@ -856,27 +856,27 @@
   "text": "Shewhart control charts separate common cause from special cause process variation. Three-sigma limits, an engineering trade-off between false alarms and missed changes, give an in-control average run length of 370.4. Large shifts are detected quickly, small ones slowly; run rules add sensitivity but raise false alarms. Stability must precede capability assessment."
  },
  "Math/Statistical Process Control/Uniformity/wafer-uniformity-index": {
-  "blob": "834d4b355b0bfc2b3f1d839e7cbff333bd35c477",
+  "blob": "",
   "text": "The wafer uniformity index reduces measurements across a wafer to one non-uniformity number, using range or standard deviation formulas divided by the mean. The range method is outlier-sensitive and grows with point count. Neither reveals spatial pattern: centre-thick and edge-thick wafers can score identically yet need opposite corrections. Metrology variance also contributes."
  },
  "Math/Statistical Process Control/Xbar-S-Chart/xbar-s-chart": {
-  "blob": "755fa30f0cd099a09cb700af7babf358ff96fde4",
+  "blob": "",
   "text": "Xbar-s charts track subgroup means and spread, reading the s chart first. Increased spread alone can trigger mean-chart signals, while accepting wider limits slows shift detection: with five observations and doubled sigma, one-sigma-shift run length rises from 4.5 to 33.4. Excursions are judged by control charts, so within-specification processes can qualify."
  },
  "Math/Time-Series/Stationary/stationarity": {
-  "blob": "ecd1b3c8ade6f6abe8065e3d74f187da8d1e612f",
+  "blob": "",
   "text": "Stationarity in engineering data means the system generating measurements stayed the same during observation. Coverage includes strict and weak definitions, physical interpretation, cyclostationary, quasi-stationary, difference- and trend-stationary forms, ergodicity, and spectral analysis. Checking only mean and variance misses changing correlation structure; difference-stationary and trend-stationary records need opposite treatments."
  },
  "Math/ZScore/long-term-short-term-sigma-shift": {
-  "blob": "4b1bc6d357fbf8c5c21f463cfe6bc093a8e9a966",
+  "blob": "",
   "text": "The Six Sigma 1.5-sigma shift converts short-term capability into long-term claims, yielding 3.4 defective parts per million at six sigma. Mean-shift and variance-inflation models explain the gap differently: at long-term 4.5 sigma, they predict 3.4 versus 6.8 parts per million, so any quoted defect rate needs its model named."
  },
  "Math/ZScore/standard-error-of-the-mean": {
-  "blob": "efe45afd83a5cfa81bfaf9547df88c49b225fcb2",
+  "blob": "",
   "text": "The standard error of the mean equals the population standard deviation divided by the square root of sample size, assuming independent draws from one population. Halving it requires four times the sample. Population sigma, sample s, standard error and summation sigma are distinguished; unknown sigma is replaced by s, using t intervals."
  },
  "Math/ZScore/z-score-ceiling": {
-  "blob": "7fd4b38015eb881461ee1ef96d838bdca3bf212c",
+  "blob": "",
   "text": "A classical absolute z-score cannot exceed (n−1)/√n when using the sample standard deviation, and one value set apart from tied others attains this ceiling. Consequently, fixed outlier cut-offs may never fire in small samples: a 3.5 threshold requires at least 15 observations. Dividing by n instead changes the ceiling to √(n−1)."
  },
  "Semiconductor/AI-Aided-Design/ai-aided-design": {
@@ -884,7 +884,7 @@
   "text": "AI and machine learning are applied to semiconductor design in EDA placement, routing and timing, circuit and device modeling, verification and testing, system-level exploration, and manufacturability. Examples include Synopsys DSO.ai and Google's reinforcement-learning floorplanning. Benefits are shorter design cycles, better power-performance-area, lower costs, fewer re-spins, and more complex advanced-node designs."
  },
  "Semiconductor/AI-Device-Modeling/ai-device-modeling": {
-  "blob": "ae11bb216b57df657dd888936ea6ba2781492d28",
+  "blob": "",
   "text": "AI-powered device modeling uses machine learning on simulation or silicon data to predict semiconductor behavior far faster than physics-based simulation. Applications include SRAM yield, variability-aware design, reliability, and parameter extraction. Benefits include faster development and better power, performance, area and yield; drawbacks are data dependency, opacity, cost and training."
  },
  "Semiconductor/AI-Device-Modeling/ai-device-modeling-v2": {
@@ -908,7 +908,7 @@
   "text": "STDF, developed by Teradyne, is a binary format storing semiconductor test results from automatic test equipment during wafer sort and final testing. It offers interoperability, compactness and traceability through records such as MIR, PIR, PTR, PRR and MRR. Python libraries like pystdf, or viewers like JMP, handle the files."
  },
  "Semiconductor/TSMC-AI-FinFET-GAA/tsmc-ai-finfet-gaa": {
-  "blob": "90f15edbcb389d747dab48692d5a66bd90255855",
+  "blob": "",
   "text": "TSMC applies AI to FinFET and nanosheet GAA technologies across design automation, co-optimization, variation and yield modeling, test circuits, process development, reliability, manufacturing and customer support. Partner EDA tools optimize power, performance and area, while machine learning accelerates yield learning and defect detection. Redesigned test circuits improved failure analysis efficiency over 70%."
  },
  "Semiconductor/nvSRAM/infineon-nonvolatile-memory": {
@@ -916,7 +916,7 @@
   "text": "Infineon's non-volatile memory portfolio spans F-RAM (over 100 trillion cycles), nvSRAM (infinite SRAM endurance), SEMPER and HYPERFLASH NOR Flash, embedded Flash IP, and radiation-hardened F-RAM. These serve automotive, industrial, space, defense and other high-reliability applications, with mission-critical uses relying on specialized parts where data integrity is paramount."
  },
  "Semiconductor/nvSRAM/nvsram-technology": {
-  "blob": "b318fea3a2106d74ab20460bf3abe52b42204d4a",
+  "blob": "",
   "text": "Non-volatile SRAM pairs a 6T SRAM cell with a SONOS shadow element, automatically storing data on power loss using a capacitor and recalling it at startup. It offers 20–45 ns access, unlimited read/write cycles and over 20 years' retention, but roughly one million store cycles, higher cost and lower density."
  }
 }

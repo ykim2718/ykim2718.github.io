@@ -52,7 +52,7 @@ def get_json(request):
 
 def git(folder, *args, text=None):
     return subprocess.run(['git', '-C', folder, '-c', 'core.quotePath=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', *args], check=True, timeout=180,
-                          input=text, capture_output=True, encoding='utf-8').stdout
+                          input=text and text.encode(), capture_output=True).stdout.decode('utf-8')  # bytes, so Windows keeps the line ends
 
 
 def clone(repo, folder):
@@ -89,7 +89,7 @@ def listing(repo, folder):
     """Files per top folder, and the title of every note."""
     if repo in NAMES_ONLY:
         names = git(folder, 'ls-tree', '-d', '--name-only', 'HEAD').splitlines()
-        return {'n': {f: 0 for f in sorted(names, key=str.casefold) if f[0] != '.'}, 'd': {}}
+        return {'n': {f: 0 for f in sorted(names, key=str.casefold) if f[0] != '.'}, 'd': {}, 'b': []}
     entries = [line.split('\t') for line in git(folder, 'ls-tree', '-r', 'HEAD').splitlines()]
     blobs = {f: meta.split()[2] for meta, f in entries if '/' in f and f[0] != '.' and meta.split()[1] == 'blob'}
     count = Counter(f.split('/')[0] for f in blobs)
@@ -98,7 +98,8 @@ def listing(repo, folder):
         git(folder, '-c', 'fetch.negotiationAlgorithm=noop', 'fetch', '-q', '--no-tags', '--no-write-fetch-head',
             '--filter=blob:none', '--stdin', 'origin', text='\n'.join(sorted(set(notes.values()))) + '\n')
     return {'n': {f: count[f] for f in sorted(count, key=str.casefold)},
-            'd': {f: TITLES.get(repo, {}).get(f) or title(git(folder, 'cat-file', 'blob', blob), f) for f, blob in notes.items()}}
+            'd': {f: TITLES.get(repo, {}).get(f) or title(git(folder, 'cat-file', 'blob', blob), f) for f, blob in notes.items()},
+            'b': [blob[:10] for blob in notes.values()]}  # shows update_log.py which notes changed
 
 
 def title(text, path):

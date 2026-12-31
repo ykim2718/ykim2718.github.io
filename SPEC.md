@@ -4,7 +4,7 @@
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 10 |
+| 이 SPEC이 기술하는 페이지 | Version 11 |
 | SPEC 작성일 | 2026-12-31 |
 
 ## 1. 운영 원칙 (SPEC as SOURCE)
@@ -52,7 +52,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 �
 | 항목 | 내용 |
 |---|---|
 | 제목 (브라우저 탭 제목도 같음) | yRocket's Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 10 \| Created 2026-12-30 \| Updated 2026-12-31 12:35 PM CST` |
+| 버전 줄 (제목 바로 밑) | `Version 11 \| Created 2026-12-30 \| Updated 2026-12-31 12:39 PM CST` |
 | 소개 | Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
 - Created는 바꾸지 않는다.
@@ -91,6 +91,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 �
 - 카드 밑에 가장 최근에 바뀐 문서 10개를 최신순으로 보인다.
 - 한 줄의 왼쪽에 제목, 오른쪽 끝에 `<repo>/<최상위 폴더> | <날짜>`를 표시한다. 예: `Math/Statistical Process Control | 2026-12-30`. 폴더는 한 단계만, 실제 이름 그대로 쓰고 `|` 앞뒤에 빈칸을 하나씩 둔다.
 - 제목을 누르면 GitHub 문서가 열린다.
+- 최근 14일 이내의 문서는 제목 바로 뒤에 `New` 배지를 붙인다. 페이지를 연 날(미국 중부 날짜)에서 문서 날짜를 뺀 값이 14 이하이면 최근이다. 15일째부터 배지가 없어지며, 문서는 목록에 남는다.
 - 데이터를 못 읽으면 이 구역을 없앤다.
 
 ### 4.5 검색
@@ -109,7 +110,7 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 항목 | 규칙 |
 |---|---|
 | 카드 내용 | 정사각형 그림, 폴더 이름, 설명, 문서 수 (문서가 없으면 파일 수, 파일 수도 없으면 `View on GitHub`) |
-| New 배지 | 4.4의 Recent Posts에 나온 문서가 들어 있는 폴더는 그림 왼쪽 위에 `New`를 표시한다. 목록에서 빠지면 배지도 없어진다. Recent Posts를 못 읽으면 표시하지 않는다 |
+| New 배지 | 4.4에서 `New`가 붙은 문서가 하나라도 들어 있는 폴더는 그림 왼쪽 위에 `New`를 표시한다. Recent Posts를 못 읽으면 표시하지 않는다 |
 | 새 폴더 | 7.2의 작업이 설명과 그림을 추가하기 전까지는 설명 없이 기본 그림 `thumbs/folder.svg`로 보인다 |
 | 문서가 있는 폴더 | 누르면 그 자리에서 펼쳐 문서 목록을 보인다. 다시 누르면 접힌다 |
 | 문서가 없는 폴더 | 누르면 GitHub의 그 폴더가 열린다 |
@@ -325,7 +326,7 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 2. 달력에 7요일이 모두 보이고, 연도를 바꾸면 달력과 합계가 바뀐다.
 3. 분야 카드 4개의 순서가 4.3과 같다.
 4. Recent Posts에 10개가 보이고 링크가 열린다.
-5. 폴더 카드만 흔들리고, 분야 카드와 펼친 카드는 흔들리지 않는다. `New` 배지가 Recent Posts의 폴더에만 있다.
+5. 폴더 카드만 흔들리고, 분야 카드와 펼친 카드는 흔들리지 않는다. `New` 배지가 14일 이내의 Recent Posts 문서와 그 문서가 든 폴더에만 있다.
 6. `Interactive chart`와 `Slides` 버튼의 페이지가 모두 열린다.
 7. 검색하면 4.5의 구역이 숨고, 지우면 다시 보인다.
 8. 폭 1280 px와 375 px, 밝은 화면과 어두운 화면에서 깨지지 않고 브라우저 오류가 없다.
@@ -345,3 +346,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 8 | 폴더별 문서 목록 매일 자동 갱신 |
 | 9 | Recent Posts에 문서의 최상위 폴더 표시 |
 | 10 | Recent Posts에 나온 폴더의 그림에 `New` 배지 표시 |
+| 11 | `New` 배지를 최근 14일 이내 문서로 한정하고 Recent Posts에도 표시 |

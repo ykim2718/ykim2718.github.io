@@ -4,7 +4,7 @@
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 18 |
+| 이 SPEC이 기술하는 페이지 | Version 19 |
 | SPEC 작성일 | 2026-12-31 |
 
 ## 1. 운영 원칙 (SPEC as SOURCE)
@@ -22,6 +22,9 @@ ykim2718.github.io/
 ├─ SPEC.md                              이 문서
 ├─ CLAUDE.md                            Git 작업 규칙 (항상 main에 push)
 ├─ index.html                           페이지 전체 (CSS, JavaScript 포함)
+├─ manifest.json                        휴대폰 홈 화면에 추가할 때의 이름과 아이콘
+├─ apple-touch-icon.png                 아이폰 홈 화면 아이콘 (180×180)
+├─ icon-192.png, icon-512.png           안드로이드 홈 화면과 브라우저 탭 아이콘
 ├─ contributions.json                   기여 달력 데이터 (자동 생성)
 ├─ recent.json                          Recent Posts 데이터 (자동 생성)
 ├─ notes.json                           문서 목록 데이터 (자동 생성)
@@ -55,7 +58,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 �
 | 항목 | 내용 |
 |---|---|
 | 제목 (브라우저 탭 제목도 같음) | yRocket's Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 18 \| Created 2026-12-30 \| Updated 2026-12-31 1:22 PM CST` |
+| 버전 줄 (제목 바로 밑) | `Version 19 \| Created 2026-12-30 \| Updated 2026-12-31 2:12 PM CST` |
 | 소개 | Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
 - Created는 바꾸지 않는다.
@@ -180,6 +183,7 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 
 - 글꼴은 Inter, Segoe UI, Arial 순서다.
 - 폴더 그림은 400×400 SVG이고 검은 바탕에 선과 도형으로 폴더 주제를 나타낸다. 파일 이름은 폴더 이름과 같다.
+- **홈 화면 아이콘:** 휴대폰 홈 화면에 추가하면 이름은 `yRocket`, 그림은 `#4338ca` 바탕의 흰 로켓이다. 누르면 브라우저에서 페이지가 열린다. 브라우저 탭 아이콘도 같은 그림이다. `index.html`의 `<head>`에서 `manifest.json`, `apple-touch-icon.png`, `icon-192.png`를 연결한다.
 
 ## 6. 데이터 규칙
 
@@ -384,3 +388,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 16 | Recent Posts 제목 옆에 새 문서 수 표시 |
 | 17 | 폴더 그림의 `New` 배지에서 숫자만 굵게 표시 |
 | 18 | 모든 글에 영문 요약을 펼치는 `Excerpt` 버튼 추가 |
+| 19 | 휴대폰 홈 화면 아이콘과 브라우저 탭 아이콘 추가 |

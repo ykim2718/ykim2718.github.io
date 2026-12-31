@@ -4,7 +4,7 @@
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 7 |
+| 이 SPEC이 기술하는 페이지 | Version 8 |
 | SPEC 작성일 | 2026-12-31 |
 
 ## 1. 운영 원칙 (SPEC as SOURCE)
@@ -24,9 +24,11 @@ ykim2718.github.io/
 ├─ index.html                           페이지 전체 (CSS, JavaScript 포함)
 ├─ contributions.json                   기여 달력 데이터 (자동 생성)
 ├─ recent.json                          Recent Posts 데이터 (자동 생성)
-├─ scripts/contributions.py             위 두 JSON을 만드는 스크립트
+├─ notes.json                           문서 목록 데이터 (자동 생성)
+├─ scripts/contributions.py             위 세 JSON을 만드는 스크립트
 ├─ .github/workflows/contributions.yml  자동 갱신 작업
 ├─ thumbs/<repo>/<폴더>.svg              폴더 카드 그림
+├─ thumbs/folder.svg                    그림이 아직 없는 새 폴더의 기본 그림
 └─ .claude/skills/spec-driven-operation/SKILL.md  SPEC대로 코드를 맞추는 작업 순서
 ```
 
@@ -47,7 +49,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 �
 | 항목 | 내용 |
 |---|---|
 | 제목 (브라우저 탭 제목도 같음) | yRocket's Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 7 \| Created 2026-12-30 \| Updated 2026-12-30 1:12 AM CST` |
+| 버전 줄 (제목 바로 밑) | `Version 8 \| Created 2026-12-30 \| Updated 2026-12-31 11:44 AM CST` |
 | 소개 | Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
 - Created는 바꾸지 않는다.
@@ -98,11 +100,12 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 �
 
 ### 4.6 폴더 카드와 문서 목록
 
-repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는다. 구역은 4.3의 카드 순서를 따른다.
+repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는다. 구역은 4.3의 카드 순서를, 폴더는 대소문자를 구분하지 않은 이름 순서를 따른다. 문서 목록 데이터를 못 읽으면 4.3의 카드와 폴더 카드를 그리지 않고 `Notes could not be loaded.`를 표시한다.
 
 | 항목 | 규칙 |
 |---|---|
 | 카드 내용 | 정사각형 그림, 폴더 이름, 설명, 문서 수 (문서가 없으면 파일 수, 파일 수도 없으면 `View on GitHub`) |
+| 새 폴더 | 8장에 아직 없는 폴더는 설명 없이 기본 그림 `thumbs/folder.svg`로 보인다 |
 | 문서가 있는 폴더 | 누르면 그 자리에서 펼쳐 문서 목록을 보인다. 다시 누르면 접힌다 |
 | 문서가 없는 폴더 | 누르면 GitHub의 그 폴더가 열린다 |
 | 흔들림 | 마우스를 올린 동안 0.3초 주기로 흔들린다. 펼친 카드, 마우스가 없는 기기, 움직임 줄이기를 켠 기기에서는 흔들리지 않는다 |
@@ -127,9 +130,9 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 
 ### 4.7 바닥글
 
-`Every note opens on GitHub. Listing as of <목록 기준일>, contributions to these repositories as of <기여 기준일>.`
+`Every note opens on GitHub. Listing as of <목록 기준일>. Contributions to these repositories as of <기여 기준일>.`
 
-기여 데이터를 못 읽으면 `, contributions` 이후를 뺀다.
+데이터를 못 읽으면 그 데이터의 기준일 문장을 뺀다.
 
 ## 5. 디자인
 
@@ -162,15 +165,16 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 
 ## 6. 데이터 규칙
 
-### 6.1 문서 목록
+### 6.1 문서 목록 (`notes.json`)
 
-`index.html` 안의 `DATA`에 들어 있다. 현재 2026-12-29 기준이며 자동으로 갱신되지 않는다.
+매일 자동으로 갱신된다. 폴더 설명만 `index.html`의 `FOLDERS`에 두고 손으로 관리한다.
 
-- 형식: `{repo: {n: {폴더: [파일 수, 설명]}, d: {문서 경로: 제목}}}`
+- 형식: `{asof, repos: {repo: {n: {폴더: 파일 수}, d: {문서 경로: 제목}}}}`
+- 8장에 없는 새 폴더나 8장에 있는데 repo에서 없어진 폴더는 자동 갱신 작업에 경고로 남긴다.
 - 폴더 안에 있는 파일만 대상이다. 이름이 `.`으로 시작하는 최상위 폴더는 뺀다.
-- 문서는 `.md` 파일이다. 제목은 문서의 첫 `#` 제목에서 `*`, 백틱, 그림 문자를 지운 것이며 `$R^2$`는 `R²`로 바꾼다.
+- 문서는 `.md` 파일이다. 제목은 문서의 첫 `#` 제목에서 `*`, 백틱, 그림 문자를 지운 것이며 `$R^2$`는 `R²`로 바꾼다. `#` 제목이 없으면 파일 이름을 쓴다.
 - Snippets는 최상위 폴더 이름만 싣고 파일 수는 0으로 둔다.
-- 다음 문서는 제목을 직접 정한다.
+- 다음 문서는 제목을 직접 정한다. 스크립트의 `TITLES`에 둔다.
 
 | repo | 문서 | 제목 |
 |---|---|---|
@@ -194,7 +198,7 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 - 문서가 있는 repo의 폴더 안 `.md`가 대상이며 `README.md`는 뺀다.
 - 내용이 바뀐 마지막 commit의 시각으로 순서를 정한다. 이름이나 위치만 바뀐 것은 변경으로 보지 않는다.
 - 영어판과 한국어판은 한 문서로 세고, 둘 중 늦게 바뀐 시각을 쓴다. 연결은 영어판을 우선한다.
-- 제목은 6.1의 목록에서 찾고, 없으면 문서의 첫 `#` 제목에서 `*`와 백틱을 지워 쓴다. `#` 제목도 없으면 파일 이름을 쓴다.
+- 제목은 6.1의 목록과 같다.
 - 형식: `[{repo, title, path, date}]`, 10개
 
 ## 7. 자동 갱신
@@ -204,7 +208,7 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 작업 이름 | Update the start page data |
 | 매일 실행 | `17 6 * * *` (00:17 CST, 01:17 CDT). GitHub 사정에 따라 늦게 시작할 수 있다 |
 | 그 밖의 실행 | 수동 실행, 그리고 `index.html`, `scripts/contributions.py`, 작업 파일이 `main`에 올라올 때 |
-| 갱신 대상 | `contributions.json`, `recent.json` |
+| 갱신 대상 | `contributions.json`, `recent.json`, `notes.json` |
 | 게시 | 바뀐 것이 있을 때만 `github-actions[bot]`이 commit하고 Pages 게시를 요청한다. 기여 기준일이 날마다 바뀌므로 매일 한 번은 commit한다 |
 | 실패 처리 | repo별로 5초, 20초, 60초 뒤 다시 시도한다. 그래도 실패하면 원인을 기록하고 파일을 바꾸지 않은 채 끝낸다 |
 | 권한 | 작업에 기본으로 주어지는 `GITHUB_TOKEN`만 쓴다. 별도 키는 없다 |
@@ -308,3 +312,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 5 | `Interactive chart` 버튼 추가 |
 | 6 | `Slides` 버튼, 최근 문서 10개, 흔들림 추가 |
 | 7 | 제목을 yRocket's Posts and Codes로, 최근 문서 구역을 Recent Posts로 변경. 흔들림을 폴더 카드로 이동 |
+| 8 | 폴더별 문서 목록 매일 자동 갱신 |

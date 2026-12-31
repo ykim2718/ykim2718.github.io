@@ -2,6 +2,7 @@
 
 contributions.json: the owner's commits per day. A commit counts when GitHub links its author to USER,
 on the date written in the commit.
+notes.json: the folders and notes of each repository.
 recent.json: the notes changed last. Moving or renaming a file does not count as a change.
 """
 import json, os, re, subprocess, sys, tempfile, time, urllib.request
@@ -12,6 +13,20 @@ from pathlib import Path
 
 USER = 'ykim2718'
 RECENT = 10
+NAMES_ONLY = {'Snippets'}  # listed by folder name, without file counts and notes
+TITLES = {  # notes whose title is set by hand
+    'AIML': {
+        'Metrics/R2/R2-MAPE/r2-vs-mape-ko.md': 'Relationship Between R² and MAPE: Experiment and Derivation',
+        'Prompt-Engineering/ChatGPT-Debugging/chatgpt-debugging-ko.md': 'How to Use ChatGPT for Debugging',
+        'Prompt-Engineering/RM-AI-Prompt/literary-analysis-ko.md': 'RM AI Prompt: Literary Analysis of a Novel',
+        'Prompt-Engineering/RM-AI-Prompt/math-problem-generation-ko.md': 'RM AI Prompt: Math Problem Generation for Middle and High School',
+        'Prompt-Engineering/RM-AI-Prompt/youtube-lecture-extraction-ko.md': 'RM AI Prompt: Extracting Material from English YouTube Lectures',
+    },
+    'MLOps': {
+        'Ubuntu/ubuntu-nomachine-remote-setup-ko.md': 'Ubuntu Remote Access Server Setup with NoMachine',
+        'Workflow/Prefect/sow-ko.md': 'Statement of Work',
+    },
+}
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -34,14 +49,14 @@ def get_json(request):
         return json.load(r)
 
 
-def git(folder, *args):
+def git(folder, *args, text=None):
     return subprocess.run(['git', '-C', folder, '-c', 'core.quotePath=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', *args], check=True, timeout=180,
-                          capture_output=True, encoding='utf-8').stdout
+                          input=text, capture_output=True, encoding='utf-8').stdout
 
 
-def clone(repo, folder, has_notes):
-    """History only; with has_notes also the file names, but no file contents."""
-    subprocess.run(['git', 'clone', '-q', '--bare', '--single-branch', '--filter=' + ('blob:none' if has_notes else 'tree:0'),
+def clone(repo, folder):
+    """History and file names, but no file contents. For NAMES_ONLY history only."""
+    subprocess.run(['git', 'clone', '-q', '--bare', '--single-branch', '--filter=' + ('tree:0' if repo in NAMES_ONLY else 'blob:none'),
                     f'https://github.com/{USER}/{repo}.git', folder], check=True, timeout=180, capture_output=True, text=True)
 
 
@@ -69,10 +84,32 @@ def commit_dates(repo, folder):
     return [dates[h] for h in own]
 
 
+def listing(repo, folder):
+    """Files per top folder, and the title of every note."""
+    if repo in NAMES_ONLY:
+        names = git(folder, 'ls-tree', '-d', '--name-only', 'HEAD').splitlines()
+        return {'n': {f: 0 for f in sorted(names, key=str.casefold) if f[0] != '.'}, 'd': {}}
+    entries = [line.split('\t') for line in git(folder, 'ls-tree', '-r', 'HEAD').splitlines()]
+    blobs = {f: meta.split()[2] for meta, f in entries if '/' in f and f[0] != '.' and meta.split()[1] == 'blob'}
+    count = Counter(f.split('/')[0] for f in blobs)
+    notes = {f: blob for f, blob in blobs.items() if f.endswith('.md')}
+    if notes:  # one request for all the notes, instead of one per note when they are read below
+        git(folder, '-c', 'fetch.negotiationAlgorithm=noop', 'fetch', '-q', '--no-tags', '--no-write-fetch-head',
+            '--filter=blob:none', '--stdin', 'origin', text='\n'.join(sorted(set(notes.values()))) + '\n')
+    return {'n': {f: count[f] for f in sorted(count, key=str.casefold)},
+            'd': {f: TITLES.get(repo, {}).get(f) or title(git(folder, 'cat-file', 'blob', blob), f) for f, blob in notes.items()}}
+
+
+def title(text, path):
+    """The first # heading without marks and pictographs, or the file name when there is none."""
+    head = re.search(r'^# (.+)', text, re.M)
+    words = re.sub(r'[*`\u2600-\u27bf\ufe0f\u200d\U0001f000-\U0001faff]', '', head.group(1).replace('$R^2$', 'R²')) if head else ''
+    return ' '.join(words.split()) or Path(path).stem.replace('-', ' ')
+
+
 def recent_notes(repo, folder, titles):
     """The notes changed last, newest first. The English and Korean files of a note are one note."""
-    files = [f for f in git(folder, 'ls-tree', '-r', '--name-only', 'HEAD').splitlines()
-             if f.endswith('.md') and '/' in f and f[0] != '.' and not f.endswith('README.md')]
+    files = [f for f in titles if not f.endswith('README.md')]
     now_at, changed = {f: f for f in files}, {}  # name at that point of the history -> name today
     for line in git(folder, 'log', '-M100%', '--name-status', '--format=@%at %ad', '--date=short', '--', '*.md').splitlines():
         if line.startswith('@'):
@@ -90,22 +127,17 @@ def recent_notes(repo, folder, titles):
     rows = []
     for versions in sorted(notes.values(), key=max, reverse=True)[:RECENT]:
         f = min((f for _, f in versions), key=lambda f: f.endswith('-ko.md'))
-        title = titles.get(f)
-        if not title:
-            text = git(folder, 'show', 'HEAD:' + f)
-            head = re.search(r'^# (.+)', text, re.M)
-            title = re.sub(r'[*`]', '', head.group(1)).strip() if head else Path(f).stem.replace('-', ' ')
         (time_, day), _ = max(versions)
-        rows.append((time_, {'repo': repo, 'title': title, 'path': f, 'date': day}))
+        rows.append((time_, {'repo': repo, 'title': titles[f], 'path': f, 'date': day}))
     return rows
 
 
 def read_repo(repo):
-    titles = data[repo]['d']
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         folder = os.path.join(tmp, 'repo')
-        clone(repo, folder, bool(titles))
-        return commit_dates(repo, folder), recent_notes(repo, folder, titles) if titles else []
+        clone(repo, folder)
+        listed = listing(repo, folder)
+        return commit_dates(repo, folder), recent_notes(repo, folder, listed['d']) if listed['d'] else [], listed
 
 
 def year_rows(y, per_day):
@@ -119,10 +151,10 @@ def year_rows(y, per_day):
 
 
 page = (ROOT / 'index.html').read_text(encoding='utf-8')
-data = json.loads(re.search(r'DATA=(\{.*\});\n', page).group(1))
+cards = json.loads(re.search(r'const FOLDERS=(\{.*?\});\n', page, re.S).group(1))
 with ThreadPoolExecutor(6) as pool:
-    found = dict(zip(data, pool.map(lambda repo: retry(repo, lambda: read_repo(repo)), data)))
-dates = {r: ds for r, (ds, _) in found.items()}
+    found = dict(zip(cards, pool.map(lambda repo: retry(repo, lambda: read_repo(repo)), cards)))
+dates = {r: ds for r, (ds, _, _) in found.items()}
 per_day = Counter(d for ds in dates.values() for d in ds)
 if not per_day:
     sys.exit('no contributions found')
@@ -131,7 +163,15 @@ years = {str(y): year_rows(y, per_day) for y in sorted({int(d[:4]) for d in per_
 asof = (datetime.now(timezone.utc) - timedelta(hours=6)).strftime('%Y-%m-%d')
 (ROOT / 'contributions.json').write_text(
     json.dumps({'asof': asof, 'years': years}, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
-recent = sorted((row for _, rows in found.values() for row in rows), key=lambda row: row[0], reverse=True)[:RECENT]
+recent = sorted((row for _, rows, _ in found.values() for row in rows), key=lambda row: row[0], reverse=True)[:RECENT]
 (ROOT / 'recent.json').write_text(
     json.dumps([note for _, note in recent], ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+repos = {r: listed for r, (_, _, listed) in found.items()}
+(ROOT / 'notes.json').write_text(
+    json.dumps({'asof': asof, 'repos': repos}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+for r in cards:
+    for f in repos[r]['n'].keys() - cards[r].keys():
+        print(f'::warning::{r}/{f} is a new folder: add its description and picture', flush=True)
+    for f in cards[r].keys() - repos[r]['n'].keys():
+        print(f'::warning::{r}/{f} is gone: remove its description and picture', flush=True)
 print(asof, {r: len(ds) for r, ds in dates.items()}, sorted(Counter(d[:4] for d in per_day.elements()).items()))

@@ -23,11 +23,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add contributions.json recent.json
+          git add contributions.json recent.json notes.json
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update the contribution calendar and recent notes'
+          git commit -m 'Update the contribution calendar, recent notes and note list'
           git pull --rebase
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

@@ -57,8 +57,8 @@ header #ver{font-size:14px;margin-bottom:12px;max-width:none;font-variant-numeri
 .h img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:14px;background:#000}
 .new{display:inline-block;font-size:13px;line-height:1;font-weight:600;background:#dc2626;color:#fff;border-radius:15px;padding:5px 10px}
 .h .new{position:absolute;top:10px;left:10px}
-#new .new{font-size:12px;padding:4px 8px;vertical-align:1px}
-#new .t{margin-right:10px}
+li .new{font-size:12px;padding:4px 8px;vertical-align:1px}
+li .t{margin-right:10px}
 .h b{display:block;font-size:17px;line-height:1.35;font-weight:600;margin-top:11px}
 .h:hover b{color:var(--acc);text-decoration:underline}
 .h p{margin:3px 0 0;font-size:14.5px;line-height:1.45;color:var(--mute)}
@@ -87,7 +87,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <h1>yRocket's Posts and Codes</h1>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 11 | Created 2026-12-30 | Updated 2026-12-31 12:39 PM CST</p>
+<p id="ver">Version 12 | Created 2026-12-30 | Updated 2026-12-31 12:43 PM CST</p>
 <p>Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
@@ -143,7 +143,7 @@ for(const [g,repos] of GROUPS){
   for(const t in n){
    const files=n[t], what=FOLDERS[r][t]||'', L=[...D].filter(([k])=>k.startsWith(t+'/')), c=$('article',{className:'c'});
    const inner=[$('img',{src:`thumbs/${t in FOLDERS[r]?enc(r+'/'+t):'folder'}.svg`,alt:'',width:400,height:400,loading:'lazy'}),$('b',{textContent:nice(t)}),$('p',{textContent:what}),$('small',{textContent:L.length?many(L.length,'note'):files?many(files,'file'):'View on GitHub'})];
-   c.dataset.s=norm(r+' '+t+' '+what);c.dataset.f=r+'/'+t;
+   c.dataset.s=norm(r+' '+t+' '+what);
    if(!L.length) c.append($('a',{className:'h',href:url(r,t,'tree')},...inner));
    else{
     const b=$('button',{className:'h',type:'button'},...inner),u=$('ul');
@@ -155,7 +155,7 @@ for(const [g,repos] of GROUPS){
      const page=PAGES[r]?.[k];
      if(page)l.append($('a',{href:`https://${OWNER}.github.io/${r}/`+enc(page[1]),textContent:page[0],ariaLabel:name+', '+page[0]}));
      const li=$('li',{},$('div',{},$('a',{className:'t',href:url(r,m),textContent:name}),$('code',{textContent:k.split('/').slice(1,-1).join(' / ')})),l);
-     li.dataset.s=norm(r+' '+name+' '+k);u.append(li)}
+     li.dataset.s=norm(r+' '+name+' '+k);li.dataset.k=r+'/'+k;u.append(li)}
     c.append(b,u);toggle(c,false)}
    grid.append(c)}
  }}};
@@ -184,15 +184,19 @@ const listed=fetch('notes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.st
 const new_=document.getElementById('new');
 // A note is new for 14 days after its date, counted in US Central days.
 const NEW_DAYS=14, today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Chicago'});
+// recent.json holds the 10 notes listed below and, after them, every other note that is still new.
 const isNew=n=>(Date.parse(today)-Date.parse(n.date))/864e5<=NEW_DAYS, badge=()=>$('span',{className:'new',textContent:'New'});
 const recent=fetch('recent.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
- new_.querySelector('ol').append(...j.map(n=>$('li',{},$('div',{},$('a',{className:'t',href:url(n.repo,n.path),textContent:n.title}),...isNew(n)?[badge()]:[]),$('small',{},`${n.repo}/${n.path.split('/')[0]} | `,$('span',{textContent:n.date})))));
+ new_.querySelector('ol').append(...j.slice(0,10).map(n=>$('li',{},$('div',{},$('a',{className:'t',href:url(n.repo,n.path),textContent:n.title}),...isNew(n)?[badge()]:[]),$('small',{},`${n.repo}/${n.path.split('/')[0]} | `,$('span',{textContent:n.date})))));
  new_.hidden=!!q.value;
- return new Set(j.filter(isNew).map(n=>n.repo+'/'+n.path.split('/')[0]));
+ return new Set(j.filter(isNew).map(n=>n.repo+'/'+n.path.replace(/(-ko)?\.md$/,'')));
 }).catch(()=>new_.remove());
 // The sections are drawn late, so go to the one in the address once everything above it is in place.
 Promise.all([listed,recent]).then(([,fresh])=>{
- if(fresh instanceof Set)docs.querySelectorAll('.c').forEach(c=>{if(fresh.has(c.dataset.f))c.querySelector('img').after(badge())});
+ if(fresh instanceof Set)docs.querySelectorAll('.c').forEach(c=>{
+  const L=[...c.querySelectorAll('li')].filter(x=>fresh.has(x.dataset.k));
+  L.forEach(x=>x.querySelector('.t').after(badge()));
+  if(L.length)c.querySelector('img').after(badge())});
  if(location.hash)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({behavior:'instant'})});
 const q=document.getElementById('q');
 q.addEventListener('input',()=>{

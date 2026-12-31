@@ -3,7 +3,7 @@
 contributions.json: the owner's commits per day. A commit counts when GitHub links its author to USER,
 on the date written in the commit.
 notes.json: the folders and notes of each repository.
-recent.json: the notes changed last. Moving or renaming a file does not count as a change.
+recent.json: the notes changed last, and every note changed in the last 14 days. Moving or renaming a file does not count as a change.
 """
 import json, os, re, subprocess, sys, tempfile, time, urllib.request
 from collections import Counter
@@ -12,7 +12,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 USER = 'ykim2718'
-RECENT = 10
+RECENT = 10  # at least this many notes in recent.json
+NEW_DAYS = 14  # and every note changed within this many days, as on the page
 NAMES_ONLY = {'Snippets'}  # listed by folder name, without file counts and notes
 TITLES = {  # notes whose title is set by hand
     'AIML': {
@@ -125,7 +126,7 @@ def recent_notes(repo, folder, titles):
     for f, when in changed.items():
         notes.setdefault(re.sub(r'(-ko)?\.md$', '', f), []).append((when, f))
     rows = []
-    for versions in sorted(notes.values(), key=max, reverse=True)[:RECENT]:
+    for versions in sorted(notes.values(), key=max, reverse=True):
         f = min((f for _, f in versions), key=lambda f: f.endswith('-ko.md'))
         (time_, day), _ = max(versions)
         rows.append((time_, {'repo': repo, 'title': titles[f], 'path': f, 'date': day}))
@@ -163,7 +164,9 @@ years = {str(y): year_rows(y, per_day) for y in sorted({int(d[:4]) for d in per_
 asof = (datetime.now(timezone.utc) - timedelta(hours=6)).strftime('%Y-%m-%d')
 (ROOT / 'contributions.json').write_text(
     json.dumps({'asof': asof, 'years': years}, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
-recent = sorted((row for _, rows, _ in found.values() for row in rows), key=lambda row: row[0], reverse=True)[:RECENT]
+since = (date.fromisoformat(asof) - timedelta(NEW_DAYS)).isoformat()
+ranked = sorted((row for _, rows, _ in found.values() for row in rows), key=lambda row: row[0], reverse=True)
+recent = [row for i, row in enumerate(ranked) if i < RECENT or row[1]['date'] >= since]
 (ROOT / 'recent.json').write_text(
     json.dumps([note for _, note in recent], ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 repos = {r: listed for r, (_, _, listed) in found.items()}

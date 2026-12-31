@@ -1,5 +1,11 @@
 [
  {
+  "at": "2026-12-31T22:48:37Z",
+  "kind": "page",
+  "version": 23,
+  "text": "Add a Close button to opened folder cards"
+ },
+ {
   "at": "2026-12-31T22:44:37Z",
   "kind": "push",
   "n": 1,

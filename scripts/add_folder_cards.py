@@ -31,10 +31,10 @@ def contents(repo, folder):
     return '\n\n'.join(parts)
 
 
-def ask(prompt):
+def ask(prompt, schema=SCHEMA, model='opus'):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as empty:
-        done = subprocess.run(['claude', '-p', '--safe-mode', '--tools', '', '--strict-mcp-config', '--no-session-persistence', '--model', 'opus',
-                               '--output-format', 'json', '--json-schema', json.dumps(SCHEMA)],
+        done = subprocess.run(['claude', '-p', '--safe-mode', '--tools', '', '--strict-mcp-config', '--no-session-persistence', '--model', model,
+                               '--output-format', 'json', '--json-schema', json.dumps(schema)],
                               input=prompt, capture_output=True, encoding='utf-8', timeout=400, cwd=empty)
     try:
         answer = json.loads(done.stdout)

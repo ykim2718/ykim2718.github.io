@@ -4,7 +4,7 @@
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 17 |
+| 이 SPEC이 기술하는 페이지 | Version 18 |
 | SPEC 작성일 | 2026-12-31 |
 
 ## 1. 운영 원칙 (SPEC as SOURCE)
@@ -25,9 +25,11 @@ ykim2718.github.io/
 ├─ contributions.json                   기여 달력 데이터 (자동 생성)
 ├─ recent.json                          Recent Posts 데이터 (자동 생성)
 ├─ notes.json                           문서 목록 데이터 (자동 생성)
-├─ scripts/contributions.py             위 세 JSON을 만드는 스크립트
+├─ excerpts.json                        글 요약 데이터 (자동 생성)
+├─ scripts/contributions.py             앞의 세 JSON을 만드는 스크립트
 ├─ scripts/new_folders.py               새 폴더를 찾고 폴더 카드의 규칙을 검사하는 스크립트
 ├─ scripts/add_folder_cards.py          Claude에게 새 폴더의 설명과 그림을 받아 검사하고 추가하는 스크립트
+├─ scripts/add_excerpts.py              Claude에게 글 요약을 받아 검사하고 excerpts.json에 넣는 스크립트
 ├─ .github/workflows/contributions.yml  자동 갱신 작업
 ├─ thumbs/<repo>/<폴더>.svg              폴더 카드 그림
 ├─ thumbs/folder.svg                    그림이 아직 없는 새 폴더의 기본 그림
@@ -53,7 +55,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 �
 | 항목 | 내용 |
 |---|---|
 | 제목 (브라우저 탭 제목도 같음) | yRocket's Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 17 \| Created 2026-12-30 \| Updated 2026-12-31 1:05 PM CST` |
+| 버전 줄 (제목 바로 밑) | `Version 18 \| Created 2026-12-30 \| Updated 2026-12-31 1:22 PM CST` |
 | 소개 | Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
 - Created는 바꾸지 않는다.
@@ -93,6 +95,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 �
 - 한 줄의 왼쪽에 제목, 오른쪽 끝에 `<repo>/<최상위 폴더> | <날짜>`를 표시한다. 예: `Math/Statistical Process Control | 2026-12-30`. 폴더는 한 단계만, 실제 이름 그대로 쓰고 `|` 앞뒤에 빈칸을 하나씩 둔다.
 - 제목을 누르면 GitHub 문서가 열린다.
 - 목록은 새 문서가 더 많아도 10개만 보인다.
+- **`Excerpt` 버튼:** 제목 뒤에 두며, `New` 배지가 있으면 그 뒤에 둔다. 누르면 제목 아래에 영문 요약(6.4)이 펼쳐지고 다시 누르면 접힌다. 처음에는 접혀 있다. 요약이 아직 없는 문서와 `excerpts.json`을 못 읽을 때는 버튼이 없다. 폴더 안의 문서 목록에도 똑같이 둔다.
 - 제목 `Recent Posts` 옆에 작은 글씨로 `Latest 10 | 141 new in the last 14 days`처럼 `New` 배지가 붙는 전체 문서 수를 쓴다. 새 문서가 없으면 `Latest 10`만 쓴다.
 - **`New` 배지:** 최근 14일 이내에 바뀐 문서는 10개가 넘어도 모두 배지를 붙인다. 페이지를 연 날(미국 중부 날짜)에서 문서 날짜를 뺀 값이 14 이하이면 최근이고, 15일째부터 배지가 없어진다. 붙이는 곳은 다음 세 곳이다.
   - Recent Posts: 제목 바로 뒤
@@ -127,6 +130,7 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 - 이름이 같고 `-ko`만 다른 두 파일은 한 문서로 묶는다. `-ko.md`가 한국어, 나머지가 영어다.
 - 제목은 영어판 제목을 쓰고, 없으면 한국어판 제목을 쓴다. 제목을 누르면 영어판이 열리고, 없으면 한국어판이 열린다.
 - 두 언어가 다 있으면 `English`, `Korean` 버튼을 둔다. 한국어판만 있으면 버튼 대신 `Korean` 글자만 표시한다. 영어판만 있으면 언어 표시가 없다.
+- `Excerpt` 버튼은 4.4의 규칙대로 둔다.
 - 연결된 웹 페이지가 있으면 언어 버튼 옆에 `Interactive chart` 또는 `Slides` 버튼을 둔다. 대상은 다음과 같다.
 
 | 버튼 | repo | 문서 (`-ko`와 `.md` 제외) | 웹 페이지 |
@@ -215,6 +219,13 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 - 제목은 6.1의 목록과 같다.
 - 형식: `[{repo, title, path, date}]`, 최신순. 최근 10개와, 그 밖에 14일 이내에 바뀐 문서 전부를 싣는다
 
+### 6.4 글 요약 (`excerpts.json`)
+
+- 6.1의 모든 문서를 영문 약 50단어로 요약한다. 40~60단어를 허용한다. 한국어 문서도 영문으로 요약한다.
+- 영어판을 읽고, 없으면 한국어판을 읽는다. 긴 문서는 앞 8000자까지 읽는다.
+- 형식: `{<repo>/<-ko와 .md를 뺀 문서 경로>: {blob, text}}`. `blob`은 요약한 파일의 내용이 바뀌었는지 알아보는 Git 값이다.
+- 요약할 내용이 없는 문서는 `text`를 비워 둔다.
+
 ## 7. 자동 갱신
 
 ### 7.1 데이터 갱신 (GitHub Actions)
@@ -245,6 +256,16 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 주제를 알 수 없을 때 | 추가하지 않고 작업 기록에 경고로 남긴다 |
 | 없어진 폴더 | 카드를 지우지 않는다. 7.1의 경고로만 남긴다 |
 | 직접 실행할 때의 작업 순서 | `.claude/skills/new-folder-cards/SKILL.md` |
+
+### 7.3 글 요약 (GitHub Actions가 매일 Claude를 실행)
+
+| 항목 | 규칙 |
+|---|---|
+| 실행 | 7.2 다음에 `excerpts` 단계로 실행한다. 요약할 문서가 있을 때만 Claude를 부른다 |
+| 대상 | 요약이 없는 문서와, 요약한 뒤 내용이 바뀐 문서. 없어진 문서의 요약은 지운다 |
+| Claude 로그인과 권한 | 7.2와 같다. 문서를 입력으로 받아 요약을 글로 답하기만 한다 |
+| 규칙에 맞지 않을 때 | 틀린 요약만 한 번 더 받는다. 그래도 틀리거나 Claude를 부르지 못하면 이전 요약을 그대로 두고 작업을 실패로 끝낸다. 완성된 요약은 게시하고, 나머지는 다음 날 다시 시도한다 |
+| 실행 시간 | 시작한 지 20분이 지나면 새 요청을 보내지 않고, 나머지는 다음 날 한다 |
 
 ## 8. 폴더 카드 목록
 
@@ -336,7 +357,7 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 3. 분야 카드 4개의 순서가 4.3과 같다.
 4. Recent Posts에 10개가 보이고 링크가 열린다.
 5. 폴더 카드만 흔들리고, 분야 카드와 펼친 카드는 흔들리지 않는다. `New` 배지가 14일 이내의 모든 문서와 그 문서가 든 폴더에 있고, 다른 곳에는 없다. 폴더 배지의 수가 폴더 안에서 배지가 붙은 문서 수와 같다.
-6. `Interactive chart`와 `Slides` 버튼의 페이지가 모두 열린다.
+6. `Excerpt` 버튼이 Recent Posts와 폴더 안 문서 목록에서 요약을 펼치고 접는다. `Interactive chart`와 `Slides` 버튼의 페이지가 모두 열린다.
 7. 검색하면 4.5의 구역이 숨고, 지우면 다시 보인다.
 8. 폭 1280 px와 375 px, 밝은 화면과 어두운 화면에서 깨지지 않고 브라우저 오류가 없다.
 9. 자동 갱신 작업이 성공으로 끝났다.
@@ -362,3 +383,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 15 | `New` 배지를 빨간 바탕에 노란 글씨로 변경 |
 | 16 | Recent Posts 제목 옆에 새 문서 수 표시 |
 | 17 | 폴더 그림의 `New` 배지에서 숫자만 굵게 표시 |
+| 18 | 모든 글에 영문 요약을 펼치는 `Excerpt` 버튼 추가 |

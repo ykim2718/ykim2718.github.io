@@ -59,7 +59,7 @@ header #ver{font-size:14px;margin-bottom:12px;max-width:none;font-variant-numeri
 .new{display:inline-block;font-size:13px;line-height:1;font-weight:600;background:#c00000;color:#ffdd00;border-radius:15px;padding:5px 10px}
 .h .new{position:absolute;top:10px;left:10px;font-weight:400}
 .h .new span{font-weight:800}
-li .new{font-size:12px;padding:4px 8px;vertical-align:1px}
+li .new{margin-right:8px;font-size:12px;padding:4px 8px;vertical-align:1px}
 li .t{margin-right:10px}
 .h b{display:block;font-size:17px;line-height:1.35;font-weight:600;margin-top:11px}
 .h:hover b{color:var(--acc);text-decoration:underline}
@@ -73,6 +73,9 @@ li{display:flex;gap:16px;align-items:baseline;justify-content:space-between;padd
 li:last-child{border:0}
 li div{min-width:0}
 .t{font-weight:600;text-decoration:none}.t:hover{text-decoration:underline}
+.e{font:inherit;font-size:13px;line-height:1.4;background:none;color:var(--acc);border:1px solid var(--line);border-radius:15px;padding:2px 10px;cursor:pointer}
+.e:hover{border-color:var(--acc)}.e[aria-expanded=true]{background:var(--soft);color:var(--softink)}
+.x{margin:8px 0 4px;max-width:72ch;font-size:15px;color:var(--mute)}
 code{display:block;font:13px/1.5 Consolas,ui-monospace,monospace;color:var(--mute)}
 .l{display:flex;gap:6px;flex:none}
 .l a,.l span{font-size:13px;background:var(--soft);color:var(--softink);border-radius:15px;padding:3px 11px;text-decoration:none}
@@ -89,7 +92,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <h1>yRocket's Posts and Codes</h1>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 17 | Created 2026-12-30 | Updated 2026-12-31 1:05 PM CST</p>
+<p id="ver">Version 18 | Created 2026-12-30 | Updated 2026-12-31 1:22 PM CST</p>
 <p>Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
@@ -188,12 +191,14 @@ const new_=document.getElementById('new');
 const NEW_DAYS=14, today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Chicago'});
 // recent.json holds the 10 notes listed below and, after them, every other note that is still new.
 const isNew=n=>(Date.parse(today)-Date.parse(n.date))/864e5<=NEW_DAYS, badge=n=>$('span',{className:'new'},...n?['New ',$('span',{textContent:n})]:['New']);
+const noteKey=n=>n.repo+'/'+n.path.replace(/(-ko)?\.md$/,'');
+const row=(n,...k)=>{const li=$('li',{},...k);li.dataset.k=noteKey(n);return li};
 const recent=fetch('recent.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
  const fresh=j.filter(isNew);
  new_.querySelector('h2').append($('small',{textContent:'Latest 10'+(fresh.length?` | ${fresh.length} new in the last ${NEW_DAYS} days`:'')}));
- new_.querySelector('ol').append(...j.slice(0,10).map(n=>$('li',{},$('div',{},$('a',{className:'t',href:url(n.repo,n.path),textContent:n.title}),...isNew(n)?[badge()]:[]),$('small',{},`${n.repo}/${n.path.split('/')[0]} | `,$('span',{textContent:n.date})))));
+ new_.querySelector('ol').append(...j.slice(0,10).map(n=>row(n,$('div',{},$('a',{className:'t',href:url(n.repo,n.path),textContent:n.title}),...isNew(n)?[badge()]:[]),$('small',{},`${n.repo}/${n.path.split('/')[0]} | `,$('span',{textContent:n.date})))));
  new_.hidden=!!q.value;
- return new Set(fresh.map(n=>n.repo+'/'+n.path.replace(/(-ko)?\.md$/,'')));
+ return new Set(fresh.map(noteKey));
 }).catch(()=>new_.remove());
 // The sections are drawn late, so go to the one in the address once everything above it is in place.
 Promise.all([listed,recent]).then(([,fresh])=>{
@@ -202,6 +207,14 @@ Promise.all([listed,recent]).then(([,fresh])=>{
   L.forEach(x=>x.querySelector('.t').after(badge()));
   if(L.length)c.querySelector('img').after(badge(L.length))});
  if(location.hash)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({behavior:'instant'})});
+// A button beside each title that shows and hides the note's excerpt.
+const excerpts=fetch('excerpts.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).catch(()=>({}));
+Promise.all([excerpts,listed,recent]).then(([all])=>document.querySelectorAll('li').forEach(li=>{
+ const text=all[li.dataset.k]?.text, box=li.firstChild;
+ if(!text)return;
+ const p=$('p',{className:'x',textContent:text,hidden:true}), b=$('button',{className:'e',type:'button',textContent:'Excerpt',ariaExpanded:'false',ariaLabel:'Excerpt of '+box.querySelector('.t').textContent});
+ b.onclick=()=>{p.hidden=!p.hidden;b.ariaExpanded=String(!p.hidden)};
+ (box.querySelector('.new')||box.querySelector('.t')).after(b);box.append(p)}));
 const q=document.getElementById('q');
 q.addEventListener('input',()=>{
  const w=norm(q.value).split(/\s+/).filter(Boolean),on=w.length>0,has=x=>w.every(s=>x.dataset.s.includes(s));let n=0;

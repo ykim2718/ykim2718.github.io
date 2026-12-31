@@ -72,3 +72,44 @@ jobs:
       - name: Report a failed card
         if: steps.draw.outcome == 'failure'
         run: exit 1
+  excerpts: # a short English excerpt of each new or changed note, made by Claude
+    needs: [update, cards]
+    if: ${{ !cancelled() && needs.update.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Count the notes without an excerpt
+        id: look
+        run: |
+          n=$(python3 scripts/add_excerpts.py --count)
+          echo "$n to do"
+          if [ "$n" != 0 ]; then echo 'found=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Install Claude Code
+        if: steps.look.outputs.found
+        run: npm install -g @anthropic-ai/claude-code@2.1.358
+      - name: Summarize
+        id: write
+        if: steps.look.outputs.found
+        continue-on-error: true # the excerpts that worked are still published
+        run: python3 scripts/add_excerpts.py
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      - name: Commit and publish
+        if: steps.look.outputs.found
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add excerpts.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update the excerpts'
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Report missing excerpts
+        if: steps.write.outcome == 'failure'
+        run: exit 1

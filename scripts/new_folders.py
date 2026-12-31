@@ -9,6 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 COLORS = {'#000', '#000000', '#ffffff', '#7d8aa0', '#1d2430', '#56b4e9', '#ff9f1c', '#1fc18e', '#ece133', '#e08fd0', '#3b86b5'}
 TAGS = {'svg', 'title', 'desc', 'g', 'rect', 'path', 'circle', 'ellipse', 'text'}
+ATTRIBUTES = {'cx', 'cy', 'd', 'fill', 'font-family', 'font-size', 'font-weight', 'height', 'opacity', 'r', 'role', 'rx', 'ry', 'stroke',
+              'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'stroke-width', 'text-anchor', 'transform', 'viewBox', 'width', 'x', 'y',
+              '{http://www.w3.org/XML/1998/namespace}space'}
 
 
 def folders(repo):
@@ -22,15 +25,25 @@ def folders(repo):
 
 
 def faults(repo, folder, what, spec):
-    if not what or len(what) > 60 or what.endswith('.') or not re.search('[A-Za-z]', what):
-        yield 'the description must be English, 60 characters or fewer, without a final period'
+    yield from text_faults(what)
     if f'| {repo} | {folder} | {what} |' not in spec:
         yield 'SPEC.md chapter 8 has no row with this description'
     file = ROOT / 'thumbs' / repo / f'{folder}.svg'
     if not file.exists():
         yield 'the picture is missing'
         return
-    text = file.read_text(encoding='utf-8')
+    yield from picture_faults(file.read_text(encoding='utf-8'), folder, what)
+
+
+def text_faults(what):
+    if not what or len(what) > 60 or what.endswith('.') or not re.search('[A-Za-z]', what) or re.search(r'[<>|"\\`\n]', what):
+        yield 'the description must be English, 60 characters or fewer, without a final period and without < > | " \\ or `'
+
+
+def picture_faults(text, folder, what):
+    if '<!' in text or '<?' in text or len(text) > 20000:
+        yield 'the picture must be plain SVG of at most 20000 characters, without declarations and comments'
+        return
     try:
         root = ET.fromstring(text)
     except ET.ParseError as e:
@@ -40,21 +53,32 @@ def faults(repo, folder, what, spec):
         yield 'the viewBox must be 0 0 400 400'
     if other := {e.tag.split('}')[-1] for e in root.iter()} - TAGS:
         yield f'elements not allowed: {sorted(other)}'
-    if other := {c.lower() for c in re.findall(r'(?:fill|stroke)="(#[^"]*)"', text)} - COLORS:
+    if other := {a for e in root.iter() for a in e.keys()} - ATTRIBUTES:
+        yield f'attributes not allowed: {sorted(other)}'
+    if other := {e.get(a, 'none').lower() for e in root.iter() for a in ('fill', 'stroke')} - COLORS - {'none'}:
         yield f'colors not allowed: {sorted(other)}'
     said = [root.findtext('{http://www.w3.org/2000/svg}' + t) for t in ('title', 'desc')]
     if said != [folder, what]:
         yield f'title and desc must be the folder name and its description, not {said}'
 
 
-page = (ROOT / 'index.html').read_text(encoding='utf-8')
-spec = (ROOT / 'SPEC.md').read_text(encoding='utf-8')
-cards = json.loads(re.search(r'const FOLDERS=(\{.*?\});\n', page, re.S).group(1))
-bad = [f'{r}/{f}: {why}' for r in cards for f, what in cards[r].items() for why in faults(r, f, what, spec)]
-for line in bad:
-    print('BAD', line)
-new = [f'{r}/{f}' for r in cards for f in sorted(folders(r) - cards[r].keys(), key=str.casefold)]
-for line in new:
-    print('NEW', line)
-print(f'{len(new)} new, {len(bad)} bad')
-sys.exit(bool(bad))
+def missing(cards):
+    return [(r, f) for r in cards for f in sorted(folders(r) - cards[r].keys(), key=str.casefold)]
+
+
+def read_cards(page):
+    return json.loads(re.search(r'const FOLDERS=(\{.*?\});\n', page, re.S).group(1))
+
+
+if __name__ == '__main__':
+    page = (ROOT / 'index.html').read_text(encoding='utf-8')
+    spec = (ROOT / 'SPEC.md').read_text(encoding='utf-8')
+    cards = read_cards(page)
+    bad = [f'{r}/{f}: {why}' for r in cards for f, what in cards[r].items() for why in faults(r, f, what, spec)]
+    for line in bad:
+        print('BAD', line)
+    new = [f'{r}/{f}' for r, f in missing(cards)]
+    for line in new:
+        print('NEW', line)
+    print(f'{len(new)} new, {len(bad)} bad')
+    sys.exit(bool(bad))

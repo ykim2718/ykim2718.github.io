@@ -174,7 +174,7 @@ repos = {r: listed for r, (_, _, listed) in found.items()}
     json.dumps({'asof': asof, 'repos': repos}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 for r in cards:
     for f in repos[r]['n'].keys() - cards[r].keys():
-        print(f'::warning::{r}/{f} is a new folder: run /new-folder-cards in Claude to add its description and picture', flush=True)
+        print(f'::warning::{r}/{f} is a new folder without a description and picture yet', flush=True)
     for f in cards[r].keys() - repos[r]['n'].keys():
         print(f'::warning::{r}/{f} is gone: remove its description and picture', flush=True)
 print(asof, {r: len(ds) for r, ds in dates.items()}, sorted(Counter(d[:4] for d in per_day.elements()).items()))

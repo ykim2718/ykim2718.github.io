@@ -32,3 +32,43 @@ jobs:
           git pull --rebase
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+  cards: # a description and picture for each new folder, made by Claude
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Look for new folders
+        id: look
+        run: |
+          python3 scripts/new_folders.py | tee "$RUNNER_TEMP/cards.txt"
+          grep -q ' new, ' "$RUNNER_TEMP/cards.txt"
+          if grep -q '^NEW ' "$RUNNER_TEMP/cards.txt"; then echo 'found=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Install Claude Code
+        if: steps.look.outputs.found
+        run: npm install -g @anthropic-ai/claude-code@2.1.358
+      - name: Describe and draw
+        id: draw
+        if: steps.look.outputs.found
+        continue-on-error: true # the cards that worked are still published
+        run: python3 scripts/add_folder_cards.py
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      - name: Commit and publish
+        if: steps.look.outputs.found
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add index.html SPEC.md thumbs
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Add cards for new folders'
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Report a failed card
+        if: steps.draw.outcome == 'failure'
+        run: exit 1

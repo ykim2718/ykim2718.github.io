@@ -53,8 +53,9 @@ header #ver{font-size:14px;margin-bottom:12px;max-width:none;font-variant-numeri
 .r>h2 a{text-decoration:none}.r>h2 a:hover{text-decoration:underline}
 .r>h2 small{font-size:15px;font-weight:400;color:var(--mute)}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));grid-auto-flow:dense;gap:26px 18px;align-items:start}
-.h{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.h{position:relative;display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
 .h img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:14px;background:#000}
+.h .new{position:absolute;top:10px;left:10px;font-size:13px;line-height:1;font-weight:600;background:#dc2626;color:#fff;border-radius:15px;padding:5px 10px}
 .h b{display:block;font-size:17px;line-height:1.35;font-weight:600;margin-top:11px}
 .h:hover b{color:var(--acc);text-decoration:underline}
 .h p{margin:3px 0 0;font-size:14.5px;line-height:1.45;color:var(--mute)}
@@ -83,7 +84,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <h1>yRocket's Posts and Codes</h1>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 9 | Created 2026-12-30 | Updated 2026-12-31 12:07 PM CST</p>
+<p id="ver">Version 10 | Created 2026-12-30 | Updated 2026-12-31 12:35 PM CST</p>
 <p>Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
@@ -139,7 +140,7 @@ for(const [g,repos] of GROUPS){
   for(const t in n){
    const files=n[t], what=FOLDERS[r][t]||'', L=[...D].filter(([k])=>k.startsWith(t+'/')), c=$('article',{className:'c'});
    const inner=[$('img',{src:`thumbs/${t in FOLDERS[r]?enc(r+'/'+t):'folder'}.svg`,alt:'',width:400,height:400,loading:'lazy'}),$('b',{textContent:nice(t)}),$('p',{textContent:what}),$('small',{textContent:L.length?many(L.length,'note'):files?many(files,'file'):'View on GitHub'})];
-   c.dataset.s=norm(r+' '+t+' '+what);
+   c.dataset.s=norm(r+' '+t+' '+what);c.dataset.f=r+'/'+t;
    if(!L.length) c.append($('a',{className:'h',href:url(r,t,'tree')},...inner));
    else{
     const b=$('button',{className:'h',type:'button'},...inner),u=$('ul');
@@ -181,9 +182,12 @@ const new_=document.getElementById('new');
 const recent=fetch('recent.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
  new_.querySelector('ol').append(...j.map(n=>$('li',{},$('a',{className:'t',href:url(n.repo,n.path),textContent:n.title}),$('small',{},`${n.repo}/${n.path.split('/')[0]} | `,$('span',{textContent:n.date})))));
  new_.hidden=!!q.value;
+ return new Set(j.map(n=>n.repo+'/'+n.path.split('/')[0]));
 }).catch(()=>new_.remove());
 // The sections are drawn late, so go to the one in the address once everything above it is in place.
-Promise.all([listed,recent]).then(()=>{if(location.hash)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({behavior:'instant'})});
+Promise.all([listed,recent]).then(([,fresh])=>{
+ if(fresh instanceof Set)docs.querySelectorAll('.c').forEach(c=>{if(fresh.has(c.dataset.f))c.querySelector('img').after($('span',{className:'new',textContent:'New'}))});
+ if(location.hash)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({behavior:'instant'})});
 const q=document.getElementById('q');
 q.addEventListener('input',()=>{
  const w=norm(q.value).split(/\s+/).filter(Boolean),on=w.length>0,has=x=>w.every(s=>x.dataset.s.includes(s));let n=0;

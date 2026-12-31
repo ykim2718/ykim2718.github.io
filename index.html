@@ -57,7 +57,8 @@ header #ver{font-size:14px;margin-bottom:12px;max-width:none;font-variant-numeri
 .h{position:relative;display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
 .h img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:14px;background:#000}
 .new{display:inline-block;font-size:13px;line-height:1;font-weight:600;background:#c00000;color:#ffdd00;border-radius:15px;padding:5px 10px}
-.h .new{position:absolute;top:10px;left:10px}
+.h .new{position:absolute;top:10px;left:10px;font-weight:400}
+.h .new span{font-weight:800}
 li .new{font-size:12px;padding:4px 8px;vertical-align:1px}
 li .t{margin-right:10px}
 .h b{display:block;font-size:17px;line-height:1.35;font-weight:600;margin-top:11px}
@@ -88,7 +89,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <h1>yRocket's Posts and Codes</h1>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 16 | Created 2026-12-30 | Updated 2026-12-31 1:03 PM CST</p>
+<p id="ver">Version 17 | Created 2026-12-30 | Updated 2026-12-31 1:05 PM CST</p>
 <p>Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
@@ -186,7 +187,7 @@ const new_=document.getElementById('new');
 // A note is new for 14 days after its date, counted in US Central days.
 const NEW_DAYS=14, today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Chicago'});
 // recent.json holds the 10 notes listed below and, after them, every other note that is still new.
-const isNew=n=>(Date.parse(today)-Date.parse(n.date))/864e5<=NEW_DAYS, badge=(n='')=>$('span',{className:'new',textContent:('New '+n).trim()});
+const isNew=n=>(Date.parse(today)-Date.parse(n.date))/864e5<=NEW_DAYS, badge=n=>$('span',{className:'new'},...n?['New ',$('span',{textContent:n})]:['New']);
 const recent=fetch('recent.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
  const fresh=j.filter(isNew);
  new_.querySelector('h2').append($('small',{textContent:'Latest 10'+(fresh.length?` | ${fresh.length} new in the last ${NEW_DAYS} days`:'')}));

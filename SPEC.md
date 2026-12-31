@@ -4,7 +4,7 @@
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 16 |
+| 이 SPEC이 기술하는 페이지 | Version 17 |
 | SPEC 작성일 | 2026-12-31 |
 
 ## 1. 운영 원칙 (SPEC as SOURCE)
@@ -52,7 +52,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 �
 | 항목 | 내용 |
 |---|---|
 | 제목 (브라우저 탭 제목도 같음) | yRocket's Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 16 \| Created 2026-12-30 \| Updated 2026-12-31 1:03 PM CST` |
+| 버전 줄 (제목 바로 밑) | `Version 17 \| Created 2026-12-30 \| Updated 2026-12-31 1:05 PM CST` |
 | 소개 | Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
 - Created는 바꾸지 않는다.
@@ -96,7 +96,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 �
 - **`New` 배지:** 최근 14일 이내에 바뀐 문서는 10개가 넘어도 모두 배지를 붙인다. 페이지를 연 날(미국 중부 날짜)에서 문서 날짜를 뺀 값이 14 이하이면 최근이고, 15일째부터 배지가 없어진다. 붙이는 곳은 다음 세 곳이다.
   - Recent Posts: 제목 바로 뒤
   - 폴더 안의 문서 목록: 제목 바로 뒤
-  - 폴더 카드의 그림: 새 문서가 하나라도 든 폴더의 왼쪽 위. 폴더가 새것으로 보이지 않게 `New 4`처럼 새 문서 수를 함께 쓴다. 영어판과 한국어판은 한 문서로 센다
+  - 폴더 카드의 그림: 새 문서가 하나라도 든 폴더의 왼쪽 위. 폴더가 새것으로 보이지 않게 `New 4`처럼 새 문서 수를 함께 쓰고, 숫자만 굵게 한다. 영어판과 한국어판은 한 문서로 센다
 - 데이터를 못 읽으면 이 구역을 없앤다.
 
 ### 4.5 검색
@@ -357,3 +357,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 14 | `New` 배지를 노란 바탕에 빨간 글씨로 변경 |
 | 15 | `New` 배지를 빨간 바탕에 노란 글씨로 변경 |
 | 16 | Recent Posts 제목 옆에 새 문서 수 표시 |
+| 17 | 폴더 그림의 `New` 배지에서 숫자만 굵게 표시 |

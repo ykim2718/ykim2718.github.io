@@ -115,7 +115,7 @@ def title(text, path):
 def recent_notes(repo, folder, titles):
     """The notes changed last, newest first. The English and Korean files of a note are one note."""
     files = [f for f in titles if not f.endswith('README.md')]
-    now_at, changed = {f: f for f in files}, {}  # name at that point of the history -> name today
+    now_at, changed, added = {f: f for f in files}, {}, {}  # name at that point of the history -> name today
     for line in git(folder, 'log', '-M100%', '--name-status', '--format=@%at %ad', '--date=short', '--', '*.md').splitlines():
         if line.startswith('@'):
             when = line[1:].split()
@@ -126,6 +126,8 @@ def recent_notes(repo, folder, titles):
                 now_at[names[0]] = now_at.pop(names[-1])
             elif today:
                 changed.setdefault(today, (int(when[0]), when[1]))
+                if status == 'A':  # older files of the same name are other notes
+                    added[now_at.pop(names[-1])] = when[1]
     notes = {}
     for f, when in changed.items():
         notes.setdefault(re.sub(r'(-ko)?\.md$', '', f), []).append((when, f))
@@ -133,7 +135,8 @@ def recent_notes(repo, folder, titles):
     for versions in sorted(notes.values(), key=max, reverse=True):
         f = min((f for _, f in versions), key=lambda f: f.endswith('-ko.md'))
         (time_, day), _ = max(versions)
-        rows.append((time_, {'repo': repo, 'title': titles[f], 'path': f, 'date': day}))
+        first = min(added.get(f, when[1]) for when, f in versions)
+        rows.append((time_, {'repo': repo, 'title': titles[f], 'path': f, 'date': day, 'added': first}))
     return rows
 
 

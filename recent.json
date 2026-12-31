@@ -3,852 +3,994 @@
   "repo": "Math",
   "title": "NU Prediction Error Target",
   "path": "Statistical Process Control/NU-Prediction-Error-Target/nu-prediction-error-target-ko.md",
-  "date": "2026-12-30"
+  "date": "2026-12-30",
+  "added": "2026-12-30"
  },
  {
   "repo": "AIML",
   "title": "Time Series Foundation Model Benchmarking Report",
   "path": "Models/Time-Series-Foundation-Model/TSFM-Benchmarking/tsfm-benchmarking-report-ko.md",
-  "date": "2026-12-27"
+  "date": "2026-12-27",
+  "added": "2026-12-27"
  },
  {
   "repo": "AIML",
   "title": "Time Series Foundation Model Benchmarking Specification",
   "path": "Models/Time-Series-Foundation-Model/TSFM-Benchmarking/tsfm-benchmarking-spec-ko.md",
-  "date": "2026-12-27"
+  "date": "2026-12-27",
+  "added": "2026-12-27"
  },
  {
   "repo": "Math",
   "title": "Simplex Representation and Ternary Diagram",
   "path": "Geometry/simplex-representation-and-ternary-diagram-ko.md",
-  "date": "2026-12-27"
+  "date": "2026-12-27",
+  "added": "2026-12-27"
  },
  {
   "repo": "AIML",
   "title": "From Neuron to Perceptron",
   "path": "Models/Neural-Network-Theory/Neuron-to-Perceptron/neuron-to-perceptron-lecture-ko.md",
-  "date": "2026-12-26"
+  "date": "2026-12-26",
+  "added": "2026-12-26"
  },
  {
   "repo": "Math",
   "title": "Sharp Upper Bound",
   "path": "Sharp-Upper-Bound/sharp-upper-bound-lecture-ko.md",
-  "date": "2026-12-25"
+  "date": "2026-12-25",
+  "added": "2026-12-23"
  },
  {
   "repo": "Math",
   "title": "NU Prediction Model Improvement",
   "path": "Statistical Process Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement.md",
-  "date": "2026-12-25"
+  "date": "2026-12-25",
+  "added": "2026-12-19"
  },
  {
   "repo": "Math",
   "title": "Standard Deviation of Standard Deviations",
   "path": "Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-ko.md",
-  "date": "2026-12-24"
+  "date": "2026-12-24",
+  "added": "2026-12-24"
  },
  {
   "repo": "Math",
   "title": "NU Prediction Model Improvement: Case Study of Within-Wafer Improvement",
   "path": "Statistical Process Control/NU-Prediction-Model-Improvement/within-wafer-improvement-case-study.md",
-  "date": "2026-12-24"
+  "date": "2026-12-24",
+  "added": "2026-12-24"
  },
  {
   "repo": "Math",
   "title": "NU Prediction Model Improvement: Case Study of NU Accuracy Improvement",
   "path": "Statistical Process Control/NU-Prediction-Model-Improvement/nu-accuracy-improvement-case-study-ko.md",
-  "date": "2026-12-24"
+  "date": "2026-12-24",
+  "added": "2026-12-24"
  },
  {
   "repo": "Math",
   "title": "R2 in Excel and scikit-learn",
   "path": "R2-Excel-vs-Sklearn/r2-excel-vs-sklearn-ko.md",
-  "date": "2026-12-24"
+  "date": "2026-12-24",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Machine Learning Architecture Taxonomy: Traditional ML, Shallow and Deep Neural Networks",
   "path": "Models/Machine-Learning-Architecture-Taxonomy/machine-learning-architecture-taxonomy-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Feature Spatial Representation for CNN",
   "path": "Feature-Engineering/Feature-Space-Representation/feature-spatial-representation-for-cnn-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "Spec-Driven Development: Types and Reuse",
   "path": "AIOps/Spec-Driven-Development/spec-types-and-reuse-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-15"
  },
  {
   "repo": "AIML",
   "title": "Image Generator for Tabular Data",
   "path": "Feature-Engineering/IGTD/image-generator-for-tabular-data-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Time-Series ML Model Validation Checklist",
   "path": "Models/Validation/time-series-ml-model-validation-checklist-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Overfitting In Wide Data",
   "path": "Models/Overfitting/overfitting-in-wide-data-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Overfitting In Long Data",
   "path": "Models/Overfitting/overfitting-in-long-data-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Time Series Inference Server",
   "path": "Models/Inference-Server/time-series-inference-server-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "CLTS (Continual Learning for Time Series)",
   "path": "Models/Continual-Learning-for-Time-Series/continual-learning-for-time-series-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Relationship Between R² and MAPE: Experiment and Derivation",
   "path": "Metrics/R2/R2-MAPE/r2-vs-mape-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Feature Engineering (FE) — Sequence",
   "path": "Feature-Engineering/fe-sq-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Feature Engineering (FE) — Cross-sectional",
   "path": "Feature-Engineering/fe-cs-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Wide-to-Narrow Practice",
   "path": "Feature-Engineering/Wide-Data/wide-to-narrow-practice-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Semiconductor Sensor Trace Wide-to-Narrow Conversion",
   "path": "Feature-Engineering/Wide-Data/semiconductor-sensor-trace-wide-to-narrow-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Semiconductor Equipment Trace Non-Integral Summary Statistics",
   "path": "Feature-Engineering/Summary-Statistics/semiconductor-equipment-trace-non-integral-summary-statistics-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Semiconductor Equipment Trace Integral Summary Statistics",
   "path": "Feature-Engineering/Summary-Statistics/semiconductor-equipment-trace-integral-summary-statistics-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Structured Data Manifest for Semiconductor Machine Data",
   "path": "EDA/structured-data-manifest-for-semiconductor-machine-data-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Semiconductor Machine Signal Parameterization for ML Modeling: Shape-based Taxonomy",
   "path": "EDA/semiconductor-machine-signal-parameterization-shape-taxonomy-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Noise in LSB",
   "path": "EDA/Noise/noise-in-lsb/noise-in-lsb-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Noise Color Taxonomy",
   "path": "EDA/Noise/noise-color-taxonomy/noise-color-taxonomy-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Wide and Narrow DOE for Semiconductor Process Models",
   "path": "Active-Learning/DOE/wide-and-narrow-doe-for-semiconductor-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Bayesian Optimization for Semiconductor Process Tuning",
   "path": "Active-Learning/Bayesian-Optimization/bayesian-optimization-for-semiconductor-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-22"
  },
  {
   "repo": "AIML",
   "title": "Token in AI",
   "path": "Prompt-Engineering/Token-in-AI/token-in-ai.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "Popular software tools for systematic AI prompt",
   "path": "Prompt-Engineering/Prompt-Tools/prompt-tools.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "System Prompt, User Prompt, and Assistant Prompt",
   "path": "Prompt-Engineering/Prompt-Roles/prompt-roles.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "Modular Prompt Engineering",
   "path": "Prompt-Engineering/Modular-Prompt-Engineering/modular-prompt-engineering.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "Hierarchy of LLM Reasoning Techniques",
   "path": "Prompt-Engineering/LLM-Reasoning-Hierarchy/llm-reasoning-hierarchy.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "Prompting techniques designed to help large language models (LLMs)",
   "path": "Prompt-Engineering/LLM-Prompting-Techniques/llm-prompting-techniques.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "How to Use ChatGPT for Debugging",
   "path": "Prompt-Engineering/ChatGPT-Debugging/chatgpt-debugging-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "Claude’s Guide to Reducing Hallucinations",
   "path": "Prompt-Engineering/Anti-Hallucination/claude-hallucination-guide.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "The 2026 Guide to Anti-Hallucination Prompt Engineering",
   "path": "Prompt-Engineering/Anti-Hallucination/anti-hallucination-2026-guide.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "AI Prompt Framework",
   "path": "Prompt-Engineering/AI-Prompt-Framework/ai-prompt-framework.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "Wafer Profile Model Search",
   "path": "Models/Wafer-Profile-Model-Search/wafer-profile-model-search-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-06"
  },
  {
   "repo": "AIML",
   "title": "Model Validation Considerations",
   "path": "Models/Validation/model-validation-considerations-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-06"
  },
  {
   "repo": "AIML",
   "title": "Predictive Uncertainty",
   "path": "Models/Uncertainty/predictive-uncertainty.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-10"
  },
  {
   "repo": "AIML",
   "title": "Temporal Convolutional Network Quick Start",
   "path": "Models/Temporal-Convolutional-Network/temporal-convolutional-network-quick-start-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-10-24"
  },
  {
   "repo": "AIML",
   "title": "PLS Bootstrap Ensemble",
   "path": "Models/PLS-Bootstrap-Ensemble/pls-bootstrap-ensemble-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-10-19"
  },
  {
   "repo": "AIML",
   "title": "Non-Linear Data Modeling Basics",
   "path": "Models/Modeling-Strategies/Non-Linear-Data-Modeling-Basics/non-linear-data-modeling-basics.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-23"
  },
  {
   "repo": "AIML",
   "title": "Model Deployment Quick Start",
   "path": "Models/Model-Deployment/model-deployment-quick-start-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-10-23"
  },
  {
   "repo": "AIML",
   "title": "Param # of Keras Layers",
   "path": "Models/Layer-Parameter-Count/param-count-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-17"
  },
  {
   "repo": "AIML",
   "title": "Inverse Problem and Model Inversion",
   "path": "Models/Inverse-Problem/inverse-problem.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-10-22"
  },
  {
   "repo": "AIML",
   "title": "Inverse Model Quick Start",
   "path": "Models/Inverse-Problem/inverse-problem-quick-start-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-10-22"
  },
  {
   "repo": "AIML",
   "title": "Single Predicted Value From Two Models",
   "path": "Models/Hybrid/Single-Predicted-Value/single-predicted-value.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-11"
  },
  {
   "repo": "AIML",
   "title": "Graph Attention-Based Virtual Metrology for Film Deposition Processes in Semiconductor Manufacturing",
   "path": "Models/Graph-Attention-Virtual-Metrology/graph-attention-virtual-metrology-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-10-29"
  },
  {
   "repo": "AIML",
   "title": "FinBERT Quick Start",
   "path": "Models/FinBERT/finbert-quick-start-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-10-24"
  },
  {
   "repo": "AIML",
   "title": "Ensemble Learning",
   "path": "Models/Ensemble/Ensemble-Learning/ensemble-learning.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-10"
  },
  {
   "repo": "AIML",
   "title": "Domain-specific Transformer Models Quick Start",
   "path": "Models/Domain-Specific-Transformer-Models/domain-specific-transformer-models-quick-start-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-10-24"
  },
  {
   "repo": "AIML",
   "title": "AI/ML Model Reproducibility Quick Start",
   "path": "Models/AIML-Model-Reproducibility/aiml-model-reproducibility-quick-start-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-13"
  },
  {
   "repo": "AIML",
   "title": "The multioutput Argument of r2_score",
   "path": "Metrics/R2/sklearn_r2/r2-multioutput.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-05"
  },
  {
   "repo": "AIML",
   "title": "Centered R² vs Uncentered R²",
   "path": "Metrics/R2/Uncentered-R2/centered-r2-vs-uncentered-r2.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-05"
  },
  {
   "repo": "AIML",
   "title": "Regression Metrics",
   "path": "Metrics/R2/Regression-Metrics/regression-metrics.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-04"
  },
  {
   "repo": "AIML",
   "title": "Variance Components in R²",
   "path": "Metrics/R2/R2-SStot/variance-components.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-04"
  },
  {
   "repo": "AIML",
   "title": "Referenced R² — Choosing the Baseline in the R² Denominator",
   "path": "Metrics/R2/R2-Denominator/r2-denominator.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-08-16"
  },
  {
   "repo": "AIML",
   "title": "Bayesian R² — Obtaining R² as a Distribution Instead of a Point",
   "path": "Metrics/R2/Bayesian-R2/bayesian-r2.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-04"
  },
  {
   "repo": "AIML",
   "title": "Wide Time Series (WTS) — Capability Map",
   "path": "Feature-Engineering/wts.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-06-27"
  },
  {
   "repo": "AIML",
   "title": "Polynomial Feature Expansion",
   "path": "Feature-Engineering/PFE/polynomial-feature-expansion.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-09"
  },
  {
   "repo": "AIML",
   "title": "PCA Modern Lineage",
   "path": "Feature-Engineering/PCA/pca-modern-lineage.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-08-11"
  },
  {
   "repo": "AIML",
   "title": "PCA Derivation",
   "path": "Feature-Engineering/PCA/pca-derivation.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-08-11"
  },
  {
   "repo": "AIML",
   "title": "PCA Classical Lineage",
   "path": "Feature-Engineering/PCA/pca-classical-lineage.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-08-11"
  },
  {
   "repo": "AIML",
   "title": "PCA Applications",
   "path": "Feature-Engineering/PCA/pca-applications.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-08-11"
  },
  {
   "repo": "AIML",
   "title": "PCA Algorithm",
   "path": "Feature-Engineering/PCA/pca-algorithm.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-08-11"
  },
  {
   "repo": "AIML",
   "title": "FPCA Worked Example",
   "path": "Feature-Engineering/PCA/fpca-worked-example.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-08-14"
  },
  {
   "repo": "AIML",
   "title": "Univariate Feature Selection",
   "path": "Feature-Engineering/Feature-Selection/univariate-feature-selection/univariate-feature-selection-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-12"
  },
  {
   "repo": "AIML",
   "title": "Trace Feature Selection",
   "path": "Feature-Engineering/Feature-Selection/trace-feature-selection/trace-feature-selection.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-12"
  },
  {
   "repo": "AIML",
   "title": "Multivariate Feature Selection",
   "path": "Feature-Engineering/Feature-Selection/multivariate-feature-selection/multivariate-feature-selection.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-12"
  },
  {
   "repo": "AIML",
   "title": "Bayesian Information Criterion",
   "path": "Feature-Engineering/Feature-Selection/BIC/bic.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-20"
  },
  {
   "repo": "AIML",
   "title": "Feature Importance",
   "path": "Feature-Engineering/Feature-Importance/feature-importance.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-08-31"
  },
  {
   "repo": "AIML",
   "title": "Semiconductor Machine Signal Parameterization for ML Modeling: Quantized Signals",
   "path": "EDA/semiconductor-machine-signal-parameterization-quantized.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-08-08"
  },
  {
   "repo": "AIML",
   "title": "Semiconductor Machine Signal Parameterization for ML Modeling: Continuous Signals",
   "path": "EDA/semiconductor-machine-signal-parameterization-continuous.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-08-08"
  },
  {
   "repo": "AIML",
   "title": "Data Modality Taxonomy and Semiconductor Data",
   "path": "EDA/data-modality-taxonomy.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-07-29"
  },
  {
   "repo": "AIML",
   "title": "Within-Wafer and Wafer-to-Wafer Variance Decomposition",
   "path": "EDA/Variability/WiW-W2W/wiw-w2w-anova.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-03"
  },
  {
   "repo": "AIML",
   "title": "Outlier Detection Methods",
   "path": "EDA/Outlier/outlier-detection.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-08-25"
  },
  {
   "repo": "AIML",
   "title": "Hampel Identifier — Flagging Outliers with the Median and the MAD",
   "path": "EDA/Outlier/Hampel/hampel-identifier.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-08-17"
  },
  {
   "repo": "AIML",
   "title": "Generalized ESD — Detecting an Unknown Number of Outliers",
   "path": "EDA/Outlier/GESD/generalized-esd.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-08-17"
  },
  {
   "repo": "AIML",
   "title": "Modeling Elements from Joint Distribution Decomposition for Manufacturing Data",
   "path": "EDA/Modeling-Elements/modeling-elements-from-joint-distribution-decomposition-for-manufacturing-data.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-10-02"
  },
  {
   "repo": "AIML",
   "title": "Medallion architecture in practice: six stages from raw source files to a model-ready dataset",
   "path": "EDA/Medallion-Architecture/medallion-architecture-in-practice.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-08"
  },
  {
   "repo": "AIML",
   "title": "R2 Retention Probability",
   "path": "Deployment/R2-Retention-Probability/r2-retention-probability-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-11-08"
  },
  {
   "repo": "AIML",
   "title": "Post-hoc Prediction Correction: Long-Term Bias & Short-Term Drift",
   "path": "Deployment/Post-hoc-Prediction-Correction/post-hoc-prediction-correction.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "Bayesian Online Change Point Detection (BOCPD)",
   "path": "Deployment/BOCPD/bocpd-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-11-08"
  },
  {
   "repo": "AIML",
   "title": "Taxonomy of Workflow Automation",
   "path": "AIOps/Workflow-Automation-Taxonomy/workflow-automation-taxonomy.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "What is Vibe Coding?",
   "path": "AIOps/Vibe-Coding/vibe-coding.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "Spec-Driven Development (SDD)",
   "path": "AIOps/Spec-Driven-Development/spec-driven-development-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-26"
  },
  {
   "repo": "AIML",
   "title": "Semiconductor Equipment AX Development Stages",
   "path": "AIOps/Semiconductor-Equipment-AX/semiconductor-equipment-ax-stages-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-06"
  },
  {
   "repo": "AIML",
   "title": "Prefect In An AI Agent Backend",
   "path": "AIOps/Prefect-AI-Agent-Backend/prefect-ai-agent-backend.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-27"
  },
  {
   "repo": "AIML",
   "title": "Multi-Agent Debate (MAD) for Model Specification",
   "path": "AIOps/Multi-Agent-Debate/multi-agent-debate-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-11-18"
  },
  {
   "repo": "AIML",
   "title": "Model Developer Agent",
   "path": "AIOps/Model-Developer-Agent/model-developer-agent.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-10-03"
  },
  {
   "repo": "AIML",
   "title": "MCP (Model Context Protocol) Connection Methods to AI Agent",
   "path": "AIOps/MCP-Connection-Methods/mcp-connection-methods.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "Hidden Technical Debt in Machine Learning Systems",
   "path": "AIOps/Hidden-Technical-Debt-in-ML/hidden-technical-debt-in-ml-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-11-01"
  },
  {
   "repo": "AIML",
   "title": "Microservices in Semiconductor Fabrication",
   "path": "AIOps/Fab-Microservices/fab-microservices.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "DevOps in Software Development",
   "path": "AIOps/DevOps/devops.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "Semiconductor Deposition Equipment AI Agent Proposal",
   "path": "AIOps/Deposition-Equipment-Agent/deposition-equipment-agent-proposal.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-10-17"
  },
  {
   "repo": "AIML",
   "title": "Agile Software Development",
   "path": "AIOps/Agile-Software-Development/agile-software-development.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-13"
  },
  {
   "repo": "AIML",
   "title": "What is Agile Development?",
   "path": "AIOps/Agile-Development/agile-development.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "Agile AI/ML Modeling Meeting",
   "path": "AIOps/Agile-AIML-Modeling-Meeting/agile-aiml-modeling-meeting.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-21"
  },
  {
   "repo": "AIML",
   "title": "Agile AI/ML Development",
   "path": "AIOps/Agile-AIML-Development/agile-aiml-development.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-09-13"
  },
  {
   "repo": "AIML",
   "title": "AI/ML Model Development Engineering Workflow",
   "path": "AIOps/AIML-Model-Development-Workflow/aiml-model-development-workflow-ko.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-11-19"
  },
  {
   "repo": "AIML",
   "title": "AI Model Vs AI Agent Vs Model Context Protocol (MCP)",
   "path": "AIOps/AI-Model-Agent-MCP/ai-model-agent-mcp.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "AI Deployment Locations For Semiconductor Equipment",
   "path": "AIOps/AI-Deployment-Locations/ai-deployment-locations.md",
-  "date": "2026-12-22"
+  "date": "2026-12-22",
+  "added": "2026-10-17"
  },
  {
   "repo": "Semiconductor",
   "title": "What is the non-volatile SRAM technology?",
   "path": "nvSRAM/nvsram-technology.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "Semiconductor",
   "title": "Non volatile memory technologies in Infenion",
   "path": "nvSRAM/infineon-nonvolatile-memory.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "Semiconductor",
   "title": "How TSMC applies AI for the advanced technologies of FinFET and GAA transistors?",
   "path": "TSMC-AI-FinFET-GAA/tsmc-ai-finfet-gaa.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "Semiconductor",
   "title": "STDF (Standard Test Data Format) in Semiconductor Industry",
   "path": "STDF/stdf.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "Semiconductor",
   "title": "Comparison of Multi‑Project Chip (MPC) Vs. Multi‑Project Wafer (MPW)",
   "path": "MPC-vs-MPW/mpc-vs-mpw.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "Semiconductor",
   "title": "Which are the top-most leading companies and emerging companies in the AI for Semiconductor Yield Prediction market?",
   "path": "AI-Yield-Prediction-Market/ai-yield-prediction-market.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "Semiconductor",
   "title": "How to use AI for variability modeling in Semiconductor?",
   "path": "AI-Variability-Modeling/ai-variability-modeling.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "Semiconductor",
   "title": "What is the AI-Powered Device Modeling?",
   "path": "AI-Device-Modeling/ai-device-modeling.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "Semiconductor",
   "title": "What is the AI-Powered Device Modeling?",
   "path": "AI-Device-Modeling/ai-device-modeling-v2.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "Semiconductor",
   "title": "What is AI-aided semiconductor design?",
   "path": "AI-Aided-Design/ai-aided-design.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "SandBox4Python",
   "title": "The Zen (禪, 선) of Python",
   "path": "Zen-of-Python/zen-of-python.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "MLOps",
   "title": "Hello World in MASM",
   "path": "Windows/MASM-Hello-World/masm-hello-world.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "MLOps",
   "title": "Kafka vs. Redis Queue Comparison",
   "path": "Data-Infrastructure/Kafka-vs-Redis/kafka-vs-redis.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "MLOps",
   "title": "Database ACID",
   "path": "Data-Infrastructure/Database-ACID/database-acid.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "Math",
   "title": "The notation of | for Conditioning and ; for Parameterization in Statistics",
   "path": "Notation/Conditioning-vs-Parameterization/conditioning-vs-parameterization.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "Math",
   "title": "What is DOE framework?",
   "path": "DOE/DOE-Framework/doe-framework.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "Math",
   "title": "What is DOE?",
   "path": "DOE/DOE-Basics/doe-basics.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "Show the hierarchy and taxonomy of the reasoning techniques.",
   "path": "Prompt-Engineering/Reasoning-Technique-Taxonomy/reasoning-technique-taxonomy.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "RM AI Prompt: Extracting Material from English YouTube Lectures",
   "path": "Prompt-Engineering/RM-AI-Prompt/youtube-lecture-extraction-ko.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "Reusable Markdown AI Prompt: Structure-Preserving Audit",
   "path": "Prompt-Engineering/RM-AI-Prompt/structure-preserving-audit.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "RM AI Prompt: Explain the recent sharp price fluctuations of the U.S. stock IREN.",
   "path": "Prompt-Engineering/RM-AI-Prompt/stock-price-fluctuation-ko.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "RM AI Prompt: Question on a Math Problem",
   "path": "Prompt-Engineering/RM-AI-Prompt/math-problem-question.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "RM AI Prompt: Math Problem Generation for Middle and High School",
   "path": "Prompt-Engineering/RM-AI-Prompt/math-problem-generation-ko.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "RM AI Prompt: Literary Analysis of a Novel",
   "path": "Prompt-Engineering/RM-AI-Prompt/literary-analysis-ko.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "Prompting techniques designed to help large language models (LLMs)",
   "path": "Prompt-Engineering/LLM-Prompting-Techniques/llm-prompting-techniques-v2.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "Holiday on the beach - AI Prompt, Gemini",
   "path": "Prompt-Engineering/Image-Prompt-Holiday-Beach/image-prompt-holiday-beach.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "\"Probabilistic Machine Learning\" - a book series by Kevin Murphy",
   "path": "Models/Probabilistic-ML-Books/probabilistic-ml-books.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "K-Beauty Cosmetics Insight Generator",
   "path": "Marketing/K-Beauty-Insight-Generator/k-beauty-insight-generator.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "What are DX and AX? Are there others?",
   "path": "AIOps/DX-and-AX/dx-and-ax.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "AIML",
   "title": "Cracked Engineer",
   "path": "AIOps/Cracked-Engineer/cracked-engineer.md",
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "added": "2026-12-21"
  },
  {
   "repo": "Math",
   "title": "Shapley Decomposition",
   "path": "Shapley-Decomposition/shapley-decomposition-ko.md",
-  "date": "2026-12-20"
+  "date": "2026-12-20",
+  "added": "2026-12-19"
  },
  {
   "repo": "Math",
   "title": "Bipartite Graph Quick Start",
   "path": "Graph-Theory/Bipartite-Graph/bipartite-graph-quick-start-ko.md",
-  "date": "2026-12-20"
+  "date": "2026-12-20",
+  "added": "2026-10-30"
  },
  {
   "repo": "Math",
   "title": "F1-Score from Recall, False Positive Rate and Anomaly Ratio",
   "path": "F1-Score/f1-score-ko.md",
-  "date": "2026-12-17"
+  "date": "2026-12-17",
+  "added": "2026-12-14"
  }
 ]

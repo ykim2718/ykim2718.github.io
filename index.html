@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="yRocket">
 <meta name="description" content="Notes and code on machine learning, mathematics, semiconductors and programming.">
 <style>
-:root{color-scheme:light dark;--bg:#fff;--card:#f8fafc;--ink:#0f172a;--mute:#526077;--line:#e2e8f0;--acc:#4338ca;--soft:#eef2ff;--softink:#3730a3;--c0:#ebedf0;--c1:#9be9a8;--c2:#40c463;--c3:#30a14e;--c4:#216e39}
+:root{color-scheme:light dark;--bg:#fff;--card:#f8fafc;--ink:#0f172a;--mute:#526077;--line:#e2e8f0;--acc:#4338ca;--soft:#eef2ff;--softink:#3730a3;--upd:#1d4ed8;--c0:#ebedf0;--c1:#9be9a8;--c2:#40c463;--c3:#30a14e;--c4:#216e39}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#182031;--ink:#e8edf6;--mute:#a3b0c5;--line:#2b364b;--acc:#a5b4fc;--soft:#273057;--softink:#d5dcff;--c0:#1d2638;--c1:#1b4a2a;--c2:#2f7a3c;--c3:#46a355;--c4:#6fdc7c}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:92px}
@@ -64,7 +64,9 @@ header #ver{font-size:14px;margin-bottom:12px;max-width:none;font-variant-numeri
 .h{position:relative;display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
 .h img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:14px;background:#000}
 .new{display:inline-block;font-size:13px;line-height:1;font-weight:600;background:#c00000;color:#ffdd00;border-radius:15px;padding:5px 10px}
-.h .new{position:absolute;top:10px;left:10px;font-weight:400}
+.new.up{background:var(--upd);color:#fff}
+.h .bs{position:absolute;top:10px;left:10px;right:6px;display:flex;flex-wrap:wrap;gap:5px}
+.h .new{font-weight:400}
 .h .new span{font-weight:800}
 li .new{margin-right:8px;font-size:12px;padding:4px 8px;vertical-align:1px}
 li .t{margin-right:10px}
@@ -111,7 +113,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <div class="hd"><h1>yRocket's Posts and Codes</h1><button id="logb" type="button" aria-haspopup="dialog">Log</button></div>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 23 | Created 2026-12-30 | Updated 2026-12-31 4:48 PM CST</p>
+<p id="ver">Version 24 | Created 2026-12-30 | Updated 2026-12-31 4:56 PM CST</p>
 <p>Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
@@ -212,25 +214,28 @@ const listed=fetch('notes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.st
  if(q.value)q.dispatchEvent(new Event('input'));
 }).catch(()=>{docs.textContent='Notes could not be loaded.'});
 const new_=document.getElementById('new');
-// A note is new for 14 days after its date, counted in US Central days.
+// A note is new for 14 days after it was added, and otherwise updated for 14 days after its last change, counted in US Central days.
 const NEW_DAYS=14, today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Chicago'});
-// recent.json holds the 10 notes listed below and, after them, every other note that is still new.
-const isNew=n=>(Date.parse(today)-Date.parse(n.date))/864e5<=NEW_DAYS, badge=n=>$('span',{className:'new'},...n?['New ',$('span',{textContent:n})]:['New']);
+// recent.json holds the 10 notes listed below and, after them, every other note that is still new or updated.
+const lately=d=>(Date.parse(today)-Date.parse(d))/864e5<=NEW_DAYS, mark=n=>lately(n.added)?'New':lately(n.date)?'Updated':'';
+const badge=(w,n)=>$('span',{className:w==='New'?'new':'new up'},...n?[w+' ',$('span',{textContent:n})]:[w]);
 const noteKey=n=>n.repo+'/'+n.path.replace(/(-ko)?\.md$/,'');
 const row=(n,...k)=>{const li=$('li',{},...k);li.dataset.k=noteKey(n);return li};
 const recent=fetch('recent.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
- const fresh=j.filter(isNew);
- new_.querySelector('h2').append($('small',{textContent:'Latest 10'+(fresh.length?` | ${fresh.length} new in the last ${NEW_DAYS} days`:'')}));
- new_.querySelector('ol').append(...j.slice(0,10).map(n=>row(n,$('div',{},$('a',{className:'t',href:url(n.repo,n.path),textContent:n.title}),...isNew(n)?[badge()]:[]),$('small',{},`${n.repo}/${n.path.split('/')[0]} | `,$('span',{textContent:n.date})))));
+ const fresh=new Map(j.filter(mark).map(n=>[noteKey(n),mark(n)])), of=w=>[...fresh.values()].filter(x=>x===w).length;
+ const counts=[['new',of('New')],['updated',of('Updated')]].filter(([,n])=>n).map(([w,n])=>`${n} ${w}`).join(' and ');
+ new_.querySelector('h2').append($('small',{textContent:'Latest 10'+(counts?` | ${counts} in the last ${NEW_DAYS} days`:'')}));
+ new_.querySelector('ol').append(...j.slice(0,10).map(n=>row(n,$('div',{},$('a',{className:'t',href:url(n.repo,n.path),textContent:n.title}),...mark(n)?[badge(mark(n))]:[]),$('small',{},`${n.repo}/${n.path.split('/')[0]} | `,$('span',{textContent:n.date})))));
  new_.hidden=!!q.value;
- return new Set(fresh.map(noteKey));
+ return fresh;
 }).catch(()=>new_.remove());
 // The sections are drawn late, so go to the one in the address once everything above it is in place.
 Promise.all([listed,recent]).then(([,fresh])=>{
- if(fresh instanceof Set)docs.querySelectorAll('.c').forEach(c=>{
+ if(fresh)docs.querySelectorAll('.c').forEach(c=>{
   const L=[...c.querySelectorAll('li')].filter(x=>fresh.has(x.dataset.k));
-  L.forEach(x=>x.querySelector('.t').after(badge()));
-  if(L.length)c.querySelector('img').after(badge(L.length))});
+  L.forEach(x=>x.querySelector('.t').after(badge(fresh.get(x.dataset.k))));
+  const by=['New','Updated'].map(w=>[w,L.filter(x=>fresh.get(x.dataset.k)===w).length]).filter(([,n])=>n);
+  if(by.length)c.querySelector('img').after($('span',{className:'bs'},...by.map(([w,n])=>badge(w,n))))});
  if(location.hash&&!kept)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({behavior:'instant'})});
 // A button beside each title that shows and hides the note's excerpt.
 const excerpts=fetch('excerpts.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).catch(()=>({}));

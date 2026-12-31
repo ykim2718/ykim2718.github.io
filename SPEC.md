@@ -4,7 +4,7 @@
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 20 |
+| 이 SPEC이 기술하는 페이지 | Version 21 |
 | SPEC 작성일 | 2026-12-31 |
 
 ## 1. 운영 원칙 (SPEC as SOURCE)
@@ -49,7 +49,7 @@ ykim2718.github.io/
 
 ## 3. 대상 repo
 
-AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 목록, 기여 달력, Recent Posts, 검색이 모두 이 6개만 다룬다.
+AIML, MLOps, Semiconductor, Snippets, MongoDB, SandBox4Python, Math의 7개다. 카드, 문서 목록, 기여 달력, Recent Posts, 검색이 모두 이 7개만 다룬다.
 
 ## 4. 화면
 
@@ -60,7 +60,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 �
 | 항목 | 내용 |
 |---|---|
 | 제목 (브라우저 탭 제목도 같음) | yRocket's Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 20 \| Created 2026-12-30 \| Updated 2026-12-31 3:13 PM CST` |
+| 버전 줄 (제목 바로 밑) | `Version 21 \| Created 2026-12-30 \| Updated 2026-12-31 4:31 PM CST` |
 | `Log` 버튼 | 제목과 같은 줄의 오른쪽 끝. 누르면 업데이트 기록(4.8)이 뜬다 |
 | 소개 | Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
@@ -90,6 +90,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 �
 | Semiconductors | Semiconductor | AI for chip design, devices and yield, plus non-volatile memory and test data |
 | Programming | Snippets | Example code by language, from Python and C++ to Fortran and shell |
 | Programming | MongoDB | Scripts to install, back up and restore MongoDB on Windows, and a REST API |
+| Programming | SandBox4Python | Python practice code by topic, with deep learning courses on CNN and YOLO |
 | Mathematics | Math | Linear algebra, statistics, process control and design of experiments, with worked examples |
 
 - repo마다 이름, 설명, 문서 수를 표시한다. 문서가 없는 repo는 폴더 수를 표시한다.
@@ -224,6 +225,7 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | AIML | `Prompt-Engineering/RM-AI-Prompt/youtube-lecture-extraction-ko.md` | RM AI Prompt: Extracting Material from English YouTube Lectures |
 | MLOps | `Ubuntu/ubuntu-nomachine-remote-setup-ko.md` | Ubuntu Remote Access Server Setup with NoMachine |
 | MLOps | `Workflow/Prefect/sow-ko.md` | Statement of Work |
+| SandBox4Python | `yPython on Deep Learning/YOLO-Carparts/README.md` | YOLO Training Material: 10 Tasks on Carparts-seg |
 
 ### 6.2 기여 달력 (`contributions.json`)
 
@@ -372,6 +374,10 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | MongoDB | service | Windows service and port watchdog |
 | MongoDB | setup | First connection and path setup |
 | MongoDB | sharding | Sharded cluster scripts |
+| SandBox4Python | Inbox | Python scripts by topic, waiting to be sorted |
+| SandBox4Python | yPython on Deep Learning | CNN basics, YOLO tasks and datasets |
+| SandBox4Python | yPython on Machine Learning | A place for machine learning code |
+| SandBox4Python | Zen-of-Python | The guiding principles of Python |
 | Math | Bayesian | Prior, posterior and marginal likelihood |
 | Math | Distributions | The chi-squared distribution |
 | Math | DOE | Design of experiments |
@@ -432,3 +438,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 18 | 모든 글에 영문 요약을 펼치는 `Excerpt` 버튼 추가 |
 | 19 | 휴대폰 홈 화면 아이콘과 브라우저 탭 아이콘 추가 |
 | 20 | 업데이트 기록을 보는 `Log` 버튼 추가. 긴 글도 끝까지 읽고 요약 |
+| 21 | SandBox4Python repo 추가 |

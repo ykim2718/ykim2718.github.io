@@ -27,6 +27,9 @@ TITLES = {  # notes whose title is set by hand
         'Ubuntu/ubuntu-nomachine-remote-setup-ko.md': 'Ubuntu Remote Access Server Setup with NoMachine',
         'Workflow/Prefect/sow-ko.md': 'Statement of Work',
     },
+    'SandBox4Python': {
+        'yPython on Deep Learning/YOLO-Carparts/README.md': 'YOLO Training Material: 10 Tasks on Carparts-seg',
+    },
 }
 ROOT = Path(__file__).resolve().parent.parent
 

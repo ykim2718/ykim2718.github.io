@@ -714,6 +714,12 @@
   "date": "2026-12-21"
  },
  {
+  "repo": "SandBox4Python",
+  "title": "The Zen (禪, 선) of Python",
+  "path": "Zen-of-Python/zen-of-python.md",
+  "date": "2026-12-21"
+ },
+ {
   "repo": "MLOps",
   "title": "Hello World in MASM",
   "path": "Windows/MASM-Hello-World/masm-hello-world.md",

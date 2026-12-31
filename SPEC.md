@@ -4,7 +4,7 @@
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 8 |
+| 이 SPEC이 기술하는 페이지 | Version 9 |
 | SPEC 작성일 | 2026-12-31 |
 
 ## 1. 운영 원칙 (SPEC as SOURCE)
@@ -52,7 +52,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 �
 | 항목 | 내용 |
 |---|---|
 | 제목 (브라우저 탭 제목도 같음) | yRocket's Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 8 \| Created 2026-12-30 \| Updated 2026-12-31 11:44 AM CST` |
+| 버전 줄 (제목 바로 밑) | `Version 9 \| Created 2026-12-30 \| Updated 2026-12-31 12:07 PM CST` |
 | 소개 | Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
 - Created는 바꾸지 않는다.
@@ -89,7 +89,8 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 �
 ### 4.4 Recent Posts
 
 - 카드 밑에 가장 최근에 바뀐 문서 10개를 최신순으로 보인다.
-- 한 줄에 제목, repo 이름, 날짜를 표시하고, 제목을 누르면 GitHub 문서가 열린다.
+- 한 줄의 왼쪽에 제목, 오른쪽 끝에 `<repo>/<최상위 폴더> | <날짜>`를 표시한다. 예: `Math/Statistical Process Control | 2026-12-30`. 폴더는 한 단계만, 실제 이름 그대로 쓰고 `|` 앞뒤에 빈칸을 하나씩 둔다.
+- 제목을 누르면 GitHub 문서가 열린다.
 - 데이터를 못 읽으면 이 구역을 없앤다.
 
 ### 4.5 검색
@@ -160,7 +161,7 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 화면 폭 | 분야 카드 | 그 밖의 변화 |
 |---|---|---|
 | 1000 px 초과 | 한 줄에 4개 | 본문 최대 폭 1160 px |
-| 601~1000 px | 한 줄에 2개 | |
+| 601~1000 px | 한 줄에 2개 | Recent Posts의 폴더와 날짜는 제목 아래로 이동 (600 px 이하도 같음) |
 | 600 px 이하 | 한 줄에 1개 | 폴더 카드는 한 줄에 2개, 연도 선택은 달력 위로 이동 |
 
 - 글꼴은 Inter, Segoe UI, Arial 순서다.
@@ -340,3 +341,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 6 | `Slides` 버튼, 최근 문서 10개, 흔들림 추가 |
 | 7 | 제목을 yRocket's Posts and Codes로, 최근 문서 구역을 Recent Posts로 변경. 흔들림을 폴더 카드로 이동 |
 | 8 | 폴더별 문서 목록 매일 자동 갱신 |
+| 9 | Recent Posts에 문서의 최상위 폴더 표시 |

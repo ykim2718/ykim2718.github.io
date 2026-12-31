@@ -36,6 +36,7 @@ header #ver{font-size:14px;margin-bottom:12px;max-width:none;font-variant-numeri
 #new h2{font-size:21px;line-height:1.3;margin:0 0 12px}
 #new ol{list-style:none;margin:0;padding:0}
 #new li{align-items:baseline;border:0;border-top:1px solid var(--line)}
+#new small span{white-space:nowrap}
 #new small{flex:none;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
 #top h2{font-size:21px;line-height:1.3;margin:0 0 12px}
 #top a{display:block;text-decoration:none;border-top:1px solid var(--line);padding:14px 0}
@@ -73,7 +74,7 @@ code{display:block;font:13px/1.5 Consolas,ui-monospace,monospace;color:var(--mut
 .l a:hover{text-decoration:underline}
 footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;border-top:1px solid var(--line)}
 [hidden]{display:none!important}
-@media(max-width:1000px){#top{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){#top{grid-template-columns:repeat(2,minmax(0,1fr))}#new li{flex-direction:column;gap:6px}}
 @media(max-width:600px){#top{grid-template-columns:1fr}#cal{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}#yr{display:flex;align-items:center;gap:14px}#sum{margin:0}.sc{padding-bottom:12px}main,header{padding-left:16px;padding-right:16px}header{padding-top:32px}h1{font-size:34px}.g{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.c.o{grid-template-columns:1fr;gap:12px;padding:14px}.c.o .h img{width:130px}li{flex-direction:column;gap:6px}.l span{padding-left:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.c:not(.o):hover{animation:none}}
 </style>
@@ -82,7 +83,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <h1>yRocket's Posts and Codes</h1>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 8 | Created 2026-12-30 | Updated 2026-12-31 11:44 AM CST</p>
+<p id="ver">Version 9 | Created 2026-12-30 | Updated 2026-12-31 12:07 PM CST</p>
 <p>Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
@@ -178,7 +179,7 @@ const listed=fetch('notes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.st
 }).catch(()=>{docs.textContent='Notes could not be loaded.'});
 const new_=document.getElementById('new');
 const recent=fetch('recent.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
- new_.querySelector('ol').append(...j.map(n=>$('li',{},$('a',{className:'t',href:url(n.repo,n.path),textContent:n.title}),$('small',{textContent:n.repo+' | '+n.date}))));
+ new_.querySelector('ol').append(...j.map(n=>$('li',{},$('a',{className:'t',href:url(n.repo,n.path),textContent:n.title}),$('small',{},`${n.repo}/${n.path.split('/')[0]} | `,$('span',{textContent:n.date})))));
  new_.hidden=!!q.value;
 }).catch(()=>new_.remove());
 // The sections are drawn late, so go to the one in the address once everything above it is in place.

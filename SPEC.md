@@ -1,0 +1,309 @@
+# SPEC: yRocket's Posts and Codes 홈페이지
+
+| 항목 | 값 |
+|---|---|
+| 대상 | https://ykim2718.github.io/ |
+| 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
+| 이 SPEC이 기술하는 페이지 | Version 7 |
+| SPEC 작성일 | 2026-12-31 |
+
+## 1. 운영 원칙 (SPEC as SOURCE)
+
+1. 이 문서가 원본이고, 코드는 이 문서를 구현한 결과다.
+2. 변경은 SPEC을 먼저 고친 뒤 코드에 반영하고, 둘을 같은 commit에 넣는다.
+3. SPEC과 코드가 다르면 SPEC이 맞다. 코드를 SPEC에 맞춘다.
+4. 페이지를 고칠 때마다 Version을 1 올리고 Updated 시각을 바꾼다. 매일 자동 갱신되는 데이터는 여기에 해당하지 않는다.
+5. 반영 후 9장의 확인 항목을 모두 통과해야 완료다.
+
+## 2. 파일 구성
+
+```
+ykim2718.github.io/
+├─ SPEC.md                              이 문서
+├─ index.html                           페이지 전체 (CSS, JavaScript 포함)
+├─ contributions.json                   기여 달력 데이터 (자동 생성)
+├─ recent.json                          Recent Posts 데이터 (자동 생성)
+├─ scripts/contributions.py             위 두 JSON을 만드는 스크립트
+├─ .github/workflows/contributions.yml  자동 갱신 작업
+├─ thumbs/<repo>/<폴더>.svg              폴더 카드 그림
+└─ .claude/skills/spec-driven-operation/SKILL.md  SPEC대로 코드를 맞추는 작업 순서
+```
+
+- 외부 라이브러리와 빌드 과정 없이 `index.html` 하나로 동작한다.
+- GitHub Pages가 `main` branch를 그대로 게시한다.
+- 자동 생성 파일은 손으로 고치지 않는다.
+
+## 3. 대상 repo
+
+AIML, MLOps, Semiconductor, Snippets, MongoDB, Math의 6개다. 카드, 문서 목록, 기여 달력, Recent Posts, 검색이 모두 이 6개만 다룬다.
+
+## 4. 화면
+
+위에서 아래로 4.1부터 4.7의 순서로 놓는다. 화면 문구는 영어로 쓴다.
+
+### 4.1 머리말
+
+| 항목 | 내용 |
+|---|---|
+| 제목 (브라우저 탭 제목도 같음) | yRocket's Posts and Codes |
+| 버전 줄 (제목 바로 밑) | `Version 7 \| Created 2026-12-30 \| Updated 2026-12-30 1:12 AM CST` |
+| 소개 | Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
+
+- Created는 바꾸지 않는다.
+- Updated는 미국 중부 시각이다. 겨울은 CST, 여름은 CDT로 쓴다.
+
+### 4.2 기여 달력
+
+| 항목 | 규칙 |
+|---|---|
+| 위치 | 카드 위 |
+| 왼쪽 | 연도 선택 목록과 그해 기여 합계. 최신 연도가 맨 위이며 기본 선택 |
+| 오른쪽 | 하루 한 칸의 1년 달력. 위에 월 이름, 왼쪽에 요일 이름 |
+| 요일 | Sun, Mon, Tue, Wed, Thu, Fri, Sat 7개를 모두 표시. 가로로 밀어도 고정 |
+| 칸 색 | 기여 없음 1단계와 기여 있음 4단계 |
+| 칸에 마우스를 올릴 때 | `3 contributions on December 30, 2026` 형식. 없으면 `No contributions on …` |
+| 데이터를 못 읽을 때 | `Contributions could not be loaded.` |
+
+### 4.3 분야 카드
+
+카드 4개를 아래 순서로 놓는다. 이 카드는 흔들리지 않는다.
+
+| 카드 | repo | repo 설명 |
+|---|---|---|
+| AI and ML | AIML | Data analysis, features, models, metrics and deployment, with Python scripts |
+| AI and ML | MLOps | Running models with Docker, Prefect and GitHub Actions |
+| Semiconductors | Semiconductor | AI for chip design, devices and yield, plus non-volatile memory and test data |
+| Programming | Snippets | Example code by language, from Python and C++ to Fortran and shell |
+| Programming | MongoDB | Scripts to install, back up and restore MongoDB on Windows, and a REST API |
+| Mathematics | Math | Linear algebra, statistics, process control and design of experiments, with worked examples |
+
+- repo마다 이름, 설명, 문서 수를 표시한다. 문서가 없는 repo는 폴더 수를 표시한다.
+- 누르면 같은 페이지의 해당 repo 구역으로 이동한다.
+
+### 4.4 Recent Posts
+
+- 카드 밑에 가장 최근에 바뀐 문서 10개를 최신순으로 보인다.
+- 한 줄에 제목, repo 이름, 날짜를 표시하고, 제목을 누르면 GitHub 문서가 열린다.
+- 데이터를 못 읽으면 이 구역을 없앤다.
+
+### 4.5 검색
+
+- 입력란 문구는 `Search titles and folders`이며, 페이지를 내려도 화면 위에 고정한다.
+- 대소문자를 구분하지 않고 `-`와 `_`는 빈칸으로 본다.
+- 여러 단어를 넣으면 모두 들어 있는 항목만 보인다.
+- 폴더는 repo 이름, 폴더 이름, 폴더 설명에서 찾는다. 맞으면 그 안의 문서를 모두 보이고 폴더를 펼친다.
+- 문서는 repo 이름, 제목, 경로에서 찾는다. 맞은 문서만 보이고 폴더를 펼친다.
+- 검색 중에는 기여 달력, 분야 카드, Recent Posts를 숨기고 결과 수를 표시한다. 없으면 `No results`다.
+
+### 4.6 폴더 카드와 문서 목록
+
+repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는다. 구역은 4.3의 카드 순서를 따른다.
+
+| 항목 | 규칙 |
+|---|---|
+| 카드 내용 | 정사각형 그림, 폴더 이름, 설명, 문서 수 (문서가 없으면 파일 수, 파일 수도 없으면 `View on GitHub`) |
+| 문서가 있는 폴더 | 누르면 그 자리에서 펼쳐 문서 목록을 보인다. 다시 누르면 접힌다 |
+| 문서가 없는 폴더 | 누르면 GitHub의 그 폴더가 열린다 |
+| 흔들림 | 마우스를 올린 동안 0.3초 주기로 흔들린다. 펼친 카드, 마우스가 없는 기기, 움직임 줄이기를 켠 기기에서는 흔들리지 않는다 |
+
+문서 한 줄의 규칙은 다음과 같다.
+
+- 이름이 같고 `-ko`만 다른 두 파일은 한 문서로 묶는다. `-ko.md`가 한국어, 나머지가 영어다.
+- 제목은 영어판 제목을 쓰고, 없으면 한국어판 제목을 쓴다. 제목을 누르면 영어판이 열리고, 없으면 한국어판이 열린다.
+- 두 언어가 다 있으면 `English`, `Korean` 버튼을 둔다. 한국어판만 있으면 버튼 대신 `Korean` 글자만 표시한다. 영어판만 있으면 언어 표시가 없다.
+- 연결된 웹 페이지가 있으면 언어 버튼 옆에 `Interactive chart` 또는 `Slides` 버튼을 둔다. 대상은 다음과 같다.
+
+| 버튼 | repo | 문서 (`-ko`와 `.md` 제외) | 웹 페이지 |
+|---|---|---|---|
+| Slides | AIML | `Feature-Engineering/IGTD/image-generator-for-tabular-data` | `Feature-Engineering/IGTD/IGTD_Lecture_Slides.html` |
+| Interactive chart | Math | `F1-Score/f1-score` | `F1-Score/f1-score.html` |
+| Interactive chart | Math | `Geometry/simplex-representation-and-ternary-diagram` | `Geometry/simplex-representation-and-ternary-diagram-interactive-ko.html` |
+| Interactive chart | Math | `Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations` | `Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-interactive-ko.html` |
+| Slides | Math | `Statistical Process Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement` | `Statistical Process Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html` |
+| Interactive chart | Math | `Statistical Process Control/NU-Prediction-Model-Improvement/within-wafer-improvement-case-study` | `Statistical Process Control/NU-Prediction-Model-Improvement/within-wafer-improvement-case-study.html` |
+
+주소는 `https://ykim2718.github.io/<repo>/<웹 페이지>`다.
+
+### 4.7 바닥글
+
+`Every note opens on GitHub. Listing as of <목록 기준일>, contributions to these repositories as of <기여 기준일>.`
+
+기여 데이터를 못 읽으면 `, contributions` 이후를 뺀다.
+
+## 5. 디자인
+
+기기 설정에 따라 밝은 화면과 어두운 화면을 자동으로 쓴다.
+
+| 용도 | 밝은 화면 | 어두운 화면 |
+|---|---|---|
+| 바탕 | `#fff` | `#0f1420` |
+| 카드 바탕 | `#f8fafc` | `#182031` |
+| 본문 글자 | `#0f172a` | `#e8edf6` |
+| 보조 글자 | `#526077` | `#a3b0c5` |
+| 구분선 | `#e2e8f0` | `#2b364b` |
+| 강조 | `#4338ca` | `#a5b4fc` |
+| 버튼 바탕 | `#eef2ff` | `#273057` |
+| 버튼 글자 | `#3730a3` | `#d5dcff` |
+| 달력: 기여 없음 | `#ebedf0` | `#1d2638` |
+| 달력 1단계 | `#9be9a8` | `#1b4a2a` |
+| 달력 2단계 | `#40c463` | `#2f7a3c` |
+| 달력 3단계 | `#30a14e` | `#46a355` |
+| 달력 4단계 | `#216e39` | `#6fdc7c` |
+
+| 화면 폭 | 분야 카드 | 그 밖의 변화 |
+|---|---|---|
+| 1000 px 초과 | 한 줄에 4개 | 본문 최대 폭 1160 px |
+| 601~1000 px | 한 줄에 2개 | |
+| 600 px 이하 | 한 줄에 1개 | 폴더 카드는 한 줄에 2개, 연도 선택은 달력 위로 이동 |
+
+- 글꼴은 Inter, Segoe UI, Arial 순서다.
+- 폴더 그림은 400×400 SVG이고 검은 바탕에 선과 도형으로 폴더 주제를 나타낸다. 파일 이름은 폴더 이름과 같다.
+
+## 6. 데이터 규칙
+
+### 6.1 문서 목록
+
+`index.html` 안의 `DATA`에 들어 있다. 현재 2026-12-29 기준이며 자동으로 갱신되지 않는다.
+
+- 형식: `{repo: {n: {폴더: [파일 수, 설명]}, d: {문서 경로: 제목}}}`
+- 폴더 안에 있는 파일만 대상이다. 이름이 `.`으로 시작하는 최상위 폴더는 뺀다.
+- 문서는 `.md` 파일이다. 제목은 문서의 첫 `#` 제목에서 `*`, 백틱, 그림 문자를 지운 것이며 `$R^2$`는 `R²`로 바꾼다.
+- Snippets는 최상위 폴더 이름만 싣고 파일 수는 0으로 둔다.
+- 다음 문서는 제목을 직접 정한다.
+
+| repo | 문서 | 제목 |
+|---|---|---|
+| AIML | `Metrics/R2/R2-MAPE/r2-vs-mape-ko.md` | Relationship Between R² and MAPE: Experiment and Derivation |
+| AIML | `Prompt-Engineering/ChatGPT-Debugging/chatgpt-debugging-ko.md` | How to Use ChatGPT for Debugging |
+| AIML | `Prompt-Engineering/RM-AI-Prompt/literary-analysis-ko.md` | RM AI Prompt: Literary Analysis of a Novel |
+| AIML | `Prompt-Engineering/RM-AI-Prompt/math-problem-generation-ko.md` | RM AI Prompt: Math Problem Generation for Middle and High School |
+| AIML | `Prompt-Engineering/RM-AI-Prompt/youtube-lecture-extraction-ko.md` | RM AI Prompt: Extracting Material from English YouTube Lectures |
+| MLOps | `Ubuntu/ubuntu-nomachine-remote-setup-ko.md` | Ubuntu Remote Access Server Setup with NoMachine |
+| MLOps | `Workflow/Prefect/sow-ko.md` | Statement of Work |
+
+### 6.2 기여 달력 (`contributions.json`)
+
+- 기여 1건은 대상 repo의 기본 branch에 있는 commit 중 GitHub가 작성자를 `ykim2718`로 연결한 것 1개다. Claude가 작성자인 commit, issue, PR은 세지 않는다.
+- 날짜는 commit에 적힌 현지 날짜다.
+- 색 4단계는 그해 기여가 있는 날들의 기여 수를 4등분하는 세 값으로 나눈다. 세 값 중 그날의 기여 수보다 작은 값의 개수에 1을 더한 것이 단계다. 그래서 기여 수가 고르지 않은 해에는 쓰이지 않는 단계가 있다.
+- 형식: `{asof, years: {연도: [날마다의 색 단계 0~4, 날마다의 기여 수]}}`
+
+### 6.3 Recent Posts (`recent.json`)
+
+- 문서가 있는 repo의 폴더 안 `.md`가 대상이며 `README.md`는 뺀다.
+- 내용이 바뀐 마지막 commit의 시각으로 순서를 정한다. 이름이나 위치만 바뀐 것은 변경으로 보지 않는다.
+- 영어판과 한국어판은 한 문서로 세고, 둘 중 늦게 바뀐 시각을 쓴다. 연결은 영어판을 우선한다.
+- 제목은 6.1의 목록에서 찾고, 없으면 문서의 첫 `#` 제목에서 `*`와 백틱을 지워 쓴다. `#` 제목도 없으면 파일 이름을 쓴다.
+- 형식: `[{repo, title, path, date}]`, 10개
+
+## 7. 자동 갱신
+
+| 항목 | 규칙 |
+|---|---|
+| 작업 이름 | Update the start page data |
+| 매일 실행 | `17 6 * * *` (00:17 CST, 01:17 CDT). GitHub 사정에 따라 늦게 시작할 수 있다 |
+| 그 밖의 실행 | 수동 실행, 그리고 `index.html`, `scripts/contributions.py`, 작업 파일이 `main`에 올라올 때 |
+| 갱신 대상 | `contributions.json`, `recent.json` |
+| 게시 | 바뀐 것이 있을 때만 `github-actions[bot]`이 commit하고 Pages 게시를 요청한다. 기여 기준일이 날마다 바뀌므로 매일 한 번은 commit한다 |
+| 실패 처리 | repo별로 5초, 20초, 60초 뒤 다시 시도한다. 그래도 실패하면 원인을 기록하고 파일을 바꾸지 않은 채 끝낸다 |
+| 권한 | 작업에 기본으로 주어지는 `GITHUB_TOKEN`만 쓴다. 별도 키는 없다 |
+| 동시 실행 | 한 번에 하나만 실행한다. 제한 시간은 10분이다 |
+
+## 8. 폴더 카드 목록
+
+그림은 `thumbs/<repo>/<폴더>.svg`다. 설명과 그림은 직접 만든다.
+
+| repo | 폴더 | 설명 |
+|---|---|---|
+| AIML | Active-Learning | Choosing the next experiment |
+| AIML | AI Assistant | How Claude Code loads its rules |
+| AIML | AIOps | Running the work around a model |
+| AIML | Deployment | Drift detection and correction after deployment |
+| AIML | EDA | Data types, outliers, noise and variability |
+| AIML | Feature-Engineering | From raw traces to features |
+| AIML | Marketing | Marketing work that uses AI |
+| AIML | Metrics | Agreement between prediction and measurement |
+| AIML | Models | Neural networks, regression, validation and uncertainty |
+| AIML | Prompt-Engineering | Writing prompts and reducing hallucination |
+| MLOps | Data-Infrastructure | Databases, queues and streams |
+| MLOps | Docker | Containers for the MLOps stack |
+| MLOps | GitHub | Git and GitHub Actions |
+| MLOps | Ubuntu | Ubuntu command line and remote access |
+| MLOps | VS-Code | VS Code with Docker Desktop |
+| MLOps | Windows | Windows, SSH and network drives |
+| MLOps | Workflow | Prefect workflows for AI/ML |
+| Semiconductor | AI-Aided-Design | AI-aided semiconductor design |
+| Semiconductor | AI-Device-Modeling | AI-powered device modeling |
+| Semiconductor | AI-Variability-Modeling | Variability modeling with AI |
+| Semiconductor | AI-Yield-Prediction-Market | Companies in AI yield prediction |
+| Semiconductor | MPC-vs-MPW | Multi-project chip and multi-project wafer |
+| Semiconductor | nvSRAM | Non-volatile SRAM technology |
+| Semiconductor | STDF | Standard Test Data Format |
+| Semiconductor | TSMC-AI-FinFET-GAA | FinFET and gate-all-around transistors |
+| Snippets | Awk | Column extraction scripts |
+| Snippets | Bash | Shell script |
+| Snippets | Bootstrap | Web page layout examples |
+| Snippets | C++ | Windows desktop programs in C++ |
+| Snippets | CShell | C shell script |
+| Snippets | Excel | VBA macros and ribbon |
+| Snippets | Fortran | Fortran, also called from Python |
+| Snippets | HTML | Network diagram page |
+| Snippets | Javascript | JavaScript and a REST API |
+| Snippets | KShell | Korn shell scripts |
+| Snippets | Node.js | Server-side JavaScript |
+| Snippets | Perl | Text processing scripts |
+| Snippets | Powershell | Windows automation scripts |
+| Snippets | Python | Python grammar, modules and GUI |
+| Snippets | React.js | Component-based web pages |
+| MongoDB | backup | Dump and restore scripts |
+| MongoDB | data-ops | Field and collection edits |
+| MongoDB | Mongo_REST_API | Read-only REST API |
+| MongoDB | service | Windows service and port watchdog |
+| MongoDB | setup | First connection and path setup |
+| MongoDB | sharding | Sharded cluster scripts |
+| Math | Bayesian | Prior, posterior and marginal likelihood |
+| Math | Distributions | The chi-squared distribution |
+| Math | DOE | Design of experiments |
+| Math | F1-Score | F1 from recall and false positive rate |
+| Math | Geometry | Simplex and ternary diagram |
+| Math | Graph-Theory | Bipartite graphs |
+| Math | Hypothesis-Testing | Chi-squared test in SciPy |
+| Math | Linear-Algebra | Vectors, rank, null space and SVD |
+| Math | Notation | Conditioning and parameterization symbols |
+| Math | Numerics | Area under a curve and log spacing |
+| Math | Optimization | Lagrange multipliers |
+| Math | R2-Aggregation | R² by aggregation level |
+| Math | R2-Between-Within-Wafer | Between-wafer and within-wafer R² |
+| Math | R2-Excel-vs-Sklearn | Why Excel and scikit-learn differ on R² |
+| Math | Regression | OLS, PLS and regularization |
+| Math | Relative-Error-Band | Relative error band on the 1:1 line |
+| Math | Shapley-Decomposition | Splitting a total into fair shares |
+| Math | Sharp-Upper-Bound | A bound that is attained |
+| Math | Standard-Deviation-of-Standard-Deviations | How much a standard deviation varies |
+| Math | Statistical Process Control | Control charts, capability and uniformity |
+| Math | Time-Series | Stationary and non-stationary series |
+| Math | ZScore | z-scores and standard error |
+
+## 9. 완료 확인 항목
+
+1. 제목, 탭 제목, 버전 줄이 4.1과 같다. 페이지를 고쳤으면 Version과 Updated가 바뀌었다.
+2. 달력에 7요일이 모두 보이고, 연도를 바꾸면 달력과 합계가 바뀐다.
+3. 분야 카드 4개의 순서가 4.3과 같다.
+4. Recent Posts에 10개가 보이고 링크가 열린다.
+5. 폴더 카드만 흔들리고, 분야 카드와 펼친 카드는 흔들리지 않는다.
+6. `Interactive chart`와 `Slides` 버튼의 페이지가 모두 열린다.
+7. 검색하면 4.5의 구역이 숨고, 지우면 다시 보인다.
+8. 폭 1280 px와 375 px, 밝은 화면과 어두운 화면에서 깨지지 않고 브라우저 오류가 없다.
+9. 자동 갱신 작업이 성공으로 끝났다.
+
+## 10. 변경 기록
+
+| Version | 내용 |
+|---|---|
+| 1 | 기여 달력과 버전 줄 추가. Mathematics와 Semiconductors를 다른 카드로 분리 |
+| 2 | 기여 달력 매일 자동 갱신. 7요일 모두 표시 |
+| 3 | 기여 달력에 6개 repo의 기여만 표시 |
+| 4 | 카드 이름을 AI and ML로 변경하고 카드 순서 변경 |
+| 5 | `Interactive chart` 버튼 추가 |
+| 6 | `Slides` 버튼, 최근 문서 10개, 흔들림 추가 |
+| 7 | 제목을 yRocket's Posts and Codes로, 최근 문서 구역을 Recent Posts로 변경. 흔들림을 폴더 카드로 이동 |

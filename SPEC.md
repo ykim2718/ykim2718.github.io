@@ -20,7 +20,7 @@
 ```
 ykim2718.github.io/
 ├─ SPEC.md                              이 문서
-├─ CLAUDE.md                            Git 작업 규칙 (항상 main에 push)
+├─ CLAUDE.md                            작업 규칙 (SPEC 먼저 수정, 항상 main에 push)
 ├─ index.html                           페이지 전체 (CSS, JavaScript 포함)
 ├─ manifest.json                        휴대폰 홈 화면에 추가할 때의 이름과 아이콘
 ├─ apple-touch-icon.png                 아이폰 홈 화면 아이콘 (180×180)

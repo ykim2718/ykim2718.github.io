@@ -110,7 +110,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <div class="hd"><h1>yRocket's Posts and Codes</h1><button id="logb" type="button" aria-haspopup="dialog">Log</button></div>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 21 | Created 2026-12-30 | Updated 2026-12-31 4:31 PM CST</p>
+<p id="ver">Version 22 | Created 2026-12-30 | Updated 2026-12-31 4:43 PM CST</p>
 <p>Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
@@ -156,6 +156,8 @@ const url=(r,p,k='blob')=>`https://github.com/${OWNER}/${r}`+(p?`/${k}/main/`+en
 const nice=s=>s.replace(/[-_]/g,' '), norm=s=>nice(s).toLowerCase(), many=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const top_=document.getElementById('top'), docs=document.getElementById('docs');
 const toggle=(c,on)=>{c.classList.toggle('o',on);c.firstChild.setAttribute('aria-expanded',on)};
+// What this page looked like when the reader left it, or null on a new visit. spot() names a row, as a note can be in both lists.
+const kept=history.state, spot=li=>(docs.contains(li)?'folder:':'recent:')+li.dataset.k;
 const draw=DATA=>{
 for(const [g,repos] of GROUPS){
  const box=$('section',{},$('h2',{textContent:g})); top_.append(box);
@@ -168,7 +170,7 @@ for(const [g,repos] of GROUPS){
   for(const t in n){
    const files=n[t], what=FOLDERS[r][t]||'', L=[...D].filter(([k])=>k.startsWith(t+'/')), c=$('article',{className:'c'});
    const inner=[$('img',{src:`thumbs/${t in FOLDERS[r]?enc(r+'/'+t):'folder'}.svg`,alt:'',width:400,height:400,loading:'lazy'}),$('b',{textContent:nice(t)}),$('p',{textContent:what}),$('small',{textContent:L.length?many(L.length,'note'):files?many(files,'file'):'View on GitHub'})];
-   c.dataset.s=norm(r+' '+t+' '+what);
+   c.dataset.s=norm(r+' '+t+' '+what);c.dataset.f=r+'/'+t;
    if(!L.length) c.append($('a',{className:'h',href:url(r,t,'tree')},...inner));
    else{
     const b=$('button',{className:'h',type:'button'},...inner),u=$('ul');
@@ -181,7 +183,7 @@ for(const [g,repos] of GROUPS){
      if(page)l.append($('a',{href:`https://${OWNER}.github.io/${r}/`+enc(page[1]),textContent:page[0],ariaLabel:name+', '+page[0]}));
      const li=$('li',{},$('div',{},$('a',{className:'t',href:url(r,m),textContent:name}),$('code',{textContent:k.split('/').slice(1,-1).join(' / ')})),l);
      li.dataset.s=norm(r+' '+name+' '+k);li.dataset.k=r+'/'+k;u.append(li)}
-    c.append(b,u);toggle(c,false)}
+    c.append(b,u);toggle(c,!!kept?.cards.includes(c.dataset.f))}
    grid.append(c)}
  }}};
 const year=document.getElementById('year'), days=document.getElementById('days');
@@ -226,7 +228,7 @@ Promise.all([listed,recent]).then(([,fresh])=>{
   const L=[...c.querySelectorAll('li')].filter(x=>fresh.has(x.dataset.k));
   L.forEach(x=>x.querySelector('.t').after(badge()));
   if(L.length)c.querySelector('img').after(badge(L.length))});
- if(location.hash)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({behavior:'instant'})});
+ if(location.hash&&!kept)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({behavior:'instant'})});
 // A button beside each title that shows and hides the note's excerpt.
 const excerpts=fetch('excerpts.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).catch(()=>({}));
 Promise.all([excerpts,listed,recent]).then(([all])=>document.querySelectorAll('li').forEach(li=>{
@@ -234,7 +236,12 @@ Promise.all([excerpts,listed,recent]).then(([all])=>document.querySelectorAll('l
  if(!text)return;
  const p=$('p',{className:'x',textContent:text,hidden:true}), b=$('button',{className:'e',type:'button',textContent:'Excerpt',ariaExpanded:'false',ariaLabel:'Excerpt of '+box.querySelector('.t').textContent});
  b.onclick=()=>{p.hidden=!p.hidden;b.ariaExpanded=String(!p.hidden)};
- (box.querySelector('.new')||box.querySelector('.t')).after(b);box.append(p)}));
+ (box.querySelector('.new')||box.querySelector('.t')).after(b);box.append(p);
+  if(kept?.excerpts.includes(spot(li)))b.click()})).then(()=>{if(kept)scrollTo({top:kept.y,behavior:'instant'})});
+// Leaving the page keeps the open cards, the open excerpts and the position in this history entry, for the way back.
+const keep=()=>{if(docs.firstChild)history.replaceState({y:scrollY,cards:[...docs.querySelectorAll('.c.o')].map(c=>c.dataset.f),excerpts:[...document.querySelectorAll('.e[aria-expanded=true]')].map(b=>spot(b.closest('li')))},'')};
+addEventListener('pagehide',keep);
+document.addEventListener('click',e=>{if(e.target.closest('a'))keep()});
 // The Log button opens log.json: the runs that update the data, and the versions of this page.
 const log=document.getElementById('log'), KIND={scheduled:'Scheduled',manual:'Manual',push:'After page update',page:'Page update'};
 const when=t=>{const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).formatToParts(new Date(t)).forEach(x=>p[x.type]=x.value);return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} ${p.dayPeriod} ${p.timeZoneName}`};

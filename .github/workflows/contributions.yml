@@ -72,14 +72,3 @@ jobs:
       - name: Report a failed card
         if: steps.draw.outcome == 'failure'
         run: exit 1
-  trial: # temporary: checks the Claude sign-in with a folder that has a card, stores nothing
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v5
-      - run: npm install -g @anthropic-ai/claude-code@2.1.358
-      - run: python3 scripts/add_folder_cards.py AIML/Deployment
-        env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

@@ -79,6 +79,10 @@
   "blob": "b28ba5ebde402a10800857691dfd673166bc7912",
   "text": "Spec-Driven Development has humans specify scope, data schemas, behavior and acceptance criteria, then AI agents plan, implement and self-verify while reviewers gate plans and tests and inspect results. It covers requirement notation, spec persistence models and review decisions, concluding that SDD controls scope and quality but demands writing and reviewing effort."
  },
+ "AIML/AIOps/Spec-Driven-Development/spec-driven-operations": {
+  "blob": "44ba6a25bf45c7401e7becedff84b6c74fea0dd9",
+  "text": "Spec-Driven Operations (SDO), a self-proposed methodology, governs deployment, monitoring and maintenance through operations specs with four components, complementing Spec-Driven Development. Agents run a read, observe, compare, act, record control loop on GitOps principles, handling drift through retraining, revalidation and rollback. Combined, they form Spec-Driven Engineering, resembling DevOps but centred on agent execution."
+ },
  "AIML/AIOps/Spec-Driven-Development/spec-types-and-reuse": {
   "blob": "65e7977cad1b0670eadd6c9aff91b008a9679631",
   "text": "GitHub Spec Kit uses constitution, spec, plan and tasks Markdown files. SDD types are spec-first, spec-anchored and spec-as-source. A spec.md defines what to build, while SKILL.md defines how to perform repeated work. Refining an existing result into a spec, then regenerating from spec edits alone, amounts to spec-as-source."

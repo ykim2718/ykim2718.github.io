@@ -20,6 +20,7 @@
 ```
 ykim2718.github.io/
 ├─ SPEC.md                              이 문서
+├─ CLAUDE.md                            Git 작업 규칙 (항상 main에 push)
 ├─ index.html                           페이지 전체 (CSS, JavaScript 포함)
 ├─ contributions.json                   기여 달력 데이터 (자동 생성)
 ├─ recent.json                          Recent Posts 데이터 (자동 생성)

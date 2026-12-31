@@ -1,5 +1,11 @@
 [
  {
+  "repo": "Math",
+  "title": "NU Prediction Error Target",
+  "path": "Statistical Process Control/NU-Prediction-Error-Target/nu-prediction-error-target-ko.md",
+  "date": "2026-12-30"
+ },
+ {
   "repo": "AIML",
   "title": "Time Series Foundation Model Benchmarking Report",
   "path": "Models/Time-Series-Foundation-Model/TSFM-Benchmarking/tsfm-benchmarking-report-ko.md",
@@ -51,12 +57,6 @@
   "repo": "Math",
   "title": "NU Prediction Model Improvement: Case Study of NU Accuracy Improvement",
   "path": "Statistical Process Control/NU-Prediction-Model-Improvement/nu-accuracy-improvement-case-study-ko.md",
-  "date": "2026-12-24"
- },
- {
-  "repo": "Math",
-  "title": "R2 in Excel and scikit-learn",
-  "path": "R2-Excel-vs-Sklearn/r2-excel-vs-sklearn-ko.md",
   "date": "2026-12-24"
  }
 ]

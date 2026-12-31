@@ -887,10 +887,6 @@
   "blob": "f512c7ef18b554f244efb9a132a656cdc0955549",
   "text": "Five CPU-run TensorFlow notebooks, sharing a helper module, teach CNN basics: Dense versus Conv2D (305,290 versus 26,250 parameters), AlexNet-style and VGG-11 models (0.951 and 0.944 accuracy), Dropout and normalization, learning-rate schedules (step decay lowers loss from 0.454 to 0.364), and filter and VGG16 feature-map visualization."
  },
- "SandBox4Python/yPython on Deep Learning/CNN Basic 2023/cnn-basic": {
-  "blob": "38628ccb1d506c2973fb51075fb5d190f800cbc5",
-  "text": "A CNN practice course runs five notebooks in order, covering Conv2D parameter counts and output shapes, AlexNet-style and VGG-11 models, Dropout and normalization, learning-rate schedules, and filter and feature-map visualization. Conv2D uses over tenfold fewer parameters than Dense on MNIST. Outputs were saved from CPU runs using TensorFlow 2.17."
- },
  "SandBox4Python/yPython on Deep Learning/YOLO Datasets/yolo-datasets": {
   "blob": "a04829dabb477c80463b80448f6c074236154c51",
   "text": "Public YOLO training datasets, excluding PCB, are compared by images, download size, classes and tasks. Five are recommended, totaling about 6.2 GB: Carparts-seg, DOTA v1.5, GC10-DET, Severstal and VisDrone. Carparts-seg is the single best choice at 142 MB with 22 classes; some tasks require label conversion or additional data."

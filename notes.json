@@ -651,21 +651,19 @@
   "SandBox4Python": {
    "n": {
     "Inbox": 74,
-    "yPython on Deep Learning": 47,
+    "yPython on Deep Learning": 46,
     "yPython on Machine Learning": 1,
     "Zen-of-Python": 1
    },
    "d": {
     "Zen-of-Python/zen-of-python.md": "The Zen (禪, 선) of Python",
     "yPython on Deep Learning/CNN Basic 2023/README.md": "CNN Basic 2023",
-    "yPython on Deep Learning/CNN Basic 2023/cnn-basic-ko.md": "CNN Basic 2023",
     "yPython on Deep Learning/YOLO Datasets/yolo-datasets-ko.md": "YOLO Datasets for Training",
     "yPython on Deep Learning/YOLO-Carparts/README.md": "YOLO Training Material: 10 Tasks on Carparts-seg"
    },
    "b": [
     "cd22c73dc2",
-    "f512c7ef18",
-    "38628ccb1d",
+    "ffa973837a",
     "a04829dabb",
     "2bc5b687ba"
    ]

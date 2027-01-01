@@ -2,7 +2,7 @@
 
 contributions.json: the owner's commits per day. A commit counts when GitHub links its author to USER,
 on the date written in the commit.
-notes.json: the folders and notes of each repository.
+notes.json: the folders and notes of each repository, and the totals under the calendar.
 recent.json: the notes changed last, and every note changed in the last 14 days. Moving or renaming a file does not count as a change.
 """
 import json, os, re, subprocess, sys, tempfile, time, urllib.request
@@ -15,6 +15,9 @@ USER = 'ykim2718'
 RECENT = 10  # at least this many notes in recent.json
 NEW_DAYS = 14  # and every note changed within this many days, as on the page
 NAMES_ONLY = {'Snippets'}  # listed by folder name, without file counts and notes
+CODE = set('.py .ipynb .js .ts .java .c .cpp .h .hpp .cs .f .f90 .for .pl .r .m .sql .sh .bash .ps1 .bat .cmd'.split())
+FIGURES = set('.png .jpg .jpeg .svg .gif .webp'.split())
+NOT_OWN = {'node_modules', 'packages', 'build', 'dist'}  # folders of downloaded libraries and generated files
 TITLES = {  # notes whose title is set by hand
     'AIML': {
         'Metrics/R2/R2-MAPE/r2-vs-mape-ko.md': 'Relationship Between R² and MAPE: Experiment and Derivation',
@@ -58,9 +61,9 @@ def git(folder, *args, text=None):
                           input=text and text.encode(), capture_output=True).stdout.decode('utf-8')  # bytes, so Windows keeps the line ends
 
 
-def clone(repo, folder):
+def clone(repo, folder, *how):
     """History and file names, but no file contents. For NAMES_ONLY history only."""
-    subprocess.run(['git', 'clone', '-q', '--bare', '--single-branch', '--filter=' + ('tree:0' if repo in NAMES_ONLY else 'blob:none'),
+    subprocess.run(['git', 'clone', '-q', '--bare', '--single-branch', *(how or ['--filter=' + ('tree:0' if repo in NAMES_ONLY else 'blob:none')]),
                     f'https://github.com/{USER}/{repo}.git', folder], check=True, timeout=180, capture_output=True, text=True)
 
 
@@ -105,6 +108,15 @@ def listing(repo, folder):
             'b': [blob[:10] for blob in notes.values()]}  # shows update_log.py which notes changed
 
 
+def files_by_kind(repo, folder):
+    """How many code files and figures the folders hold."""
+    if repo in NAMES_ONLY:  # its clone has no file lists, and asking for them one by one is slow
+        clone(repo, folder := folder + '-files', '--depth=1', '--filter=blob:none')
+    names = [f for f in git(folder, 'ls-tree', '-r', '--name-only', 'HEAD').splitlines() if '/' in f and f[0] != '.']
+    kinds = Counter(Path(f).suffix.lower() for f in names if not NOT_OWN & set(f.split('/')[:-1]))
+    return {'code': sum(kinds[k] for k in CODE), 'figures': 0 if repo in NAMES_ONLY else sum(kinds[k] for k in FIGURES)}
+
+
 def title(text, path):
     """The first # heading without marks and pictographs, or the file name when there is none."""
     head = re.search(r'^# (.+)', text, re.M)
@@ -146,7 +158,7 @@ def read_repo(repo):
         folder = os.path.join(tmp, 'repo')
         clone(repo, folder)
         listed = listing(repo, folder)
-        return commit_dates(repo, folder), recent_notes(repo, folder, listed['d']) if listed['d'] else [], listed
+        return commit_dates(repo, folder), recent_notes(repo, folder, listed['d']) if listed['d'] else [], listed, files_by_kind(repo, folder)
 
 
 def year_rows(y, per_day):
@@ -163,7 +175,7 @@ page = (ROOT / 'index.html').read_text(encoding='utf-8')
 cards = json.loads(re.search(r'const FOLDERS=(\{.*?\});\n', page, re.S).group(1))
 with ThreadPoolExecutor(6) as pool:
     found = dict(zip(cards, pool.map(lambda repo: retry(repo, lambda: read_repo(repo)), cards)))
-dates = {r: ds for r, (ds, _, _) in found.items()}
+dates = {r: ds for r, (ds, *_) in found.items()}
 per_day = Counter(d for ds in dates.values() for d in ds)
 if not per_day:
     sys.exit('no contributions found')
@@ -173,16 +185,18 @@ asof = (datetime.now(timezone.utc) - timedelta(hours=6)).strftime('%Y-%m-%d')
 (ROOT / 'contributions.json').write_text(
     json.dumps({'asof': asof, 'years': years}, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
 since = (date.fromisoformat(asof) - timedelta(NEW_DAYS)).isoformat()
-ranked = sorted((row for _, rows, _ in found.values() for row in rows), key=lambda row: row[0], reverse=True)
+ranked = sorted((row for _, rows, *_ in found.values() for row in rows), key=lambda row: row[0], reverse=True)
 recent = [row for i, row in enumerate(ranked) if i < RECENT or row[1]['date'] >= since]
 (ROOT / 'recent.json').write_text(
     json.dumps([note for _, note in recent], ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
-repos = {r: listed for r, (_, _, listed) in found.items()}
+repos = {r: listed for r, (_, _, listed, _) in found.items()}
+total = {'posts': sum(len({re.sub(r'(-ko)?\.md$', '', f) for f in listed['d']}) for listed in repos.values()),
+         **{k: sum(files[k] for *_, files in found.values()) for k in ('code', 'figures')}}
 (ROOT / 'notes.json').write_text(
-    json.dumps({'asof': asof, 'repos': repos}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+    json.dumps({'asof': asof, 'total': total, 'repos': repos}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 for r in cards:
     for f in repos[r]['n'].keys() - cards[r].keys():
         print(f'::warning::{r}/{f} is a new folder without a description and picture yet', flush=True)
     for f in cards[r].keys() - repos[r]['n'].keys():
         print(f'::warning::{r}/{f} is gone: remove its description and picture', flush=True)
-print(asof, {r: len(ds) for r, ds in dates.items()}, sorted(Counter(d[:4] for d in per_day.elements()).items()))
+print(asof, total, {r: len(ds) for r, ds in dates.items()}, sorted(Counter(d[:4] for d in per_day.elements()).items()))

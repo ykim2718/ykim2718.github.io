@@ -1,8 +1,6 @@
 name: Update the start page data
 on:
-  schedule:
-    - cron: '0 4 * * *' # every day, 4:00 AM in Austin, summer and winter
-      timezone: 'America/Chicago'
+  workflow_call: # every day at 4:00 AM in Austin, from daily.yml
   workflow_dispatch:
   push:
     branches: [main]

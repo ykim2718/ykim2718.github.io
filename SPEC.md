@@ -4,7 +4,7 @@
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 26 |
+| 이 SPEC이 기술하는 페이지 | Version 27 |
 | SPEC 작성일 | 2026-12-31 |
 
 ## 1. 운영 원칙 (SPEC as SOURCE)
@@ -31,10 +31,12 @@ ykim2718.github.io/
 ├─ excerpts.json                        글 요약 데이터 (자동 생성)
 ├─ log.json                             업데이트 기록 (자동 생성)
 ├─ scripts/contributions.py             앞의 세 JSON을 만드는 스크립트
+├─ scripts/daily.py                     매일 갱신을 시작할 시각인지 정하는 스크립트
 ├─ scripts/new_folders.py               새 폴더를 찾고 폴더 카드의 규칙을 검사하는 스크립트
 ├─ scripts/add_folder_cards.py          Claude에게 새 폴더의 설명과 그림을 받아 검사하고 추가하는 스크립트
 ├─ scripts/add_excerpts.py              Claude에게 글 요약을 받아 검사하고 excerpts.json에 넣는 스크립트
 ├─ scripts/update_log.py                무엇이 바뀌었는지 세어 log.json에 적는 스크립트
+├─ .github/workflows/daily.yml          매일 04:00에 아래 작업을 시작하는 예약
 ├─ .github/workflows/contributions.yml  자동 갱신 작업
 ├─ thumbs/<repo>/<폴더>.svg              폴더 카드 그림
 ├─ thumbs/folder.svg                    그림이 아직 없는 새 폴더의 기본 그림
@@ -60,7 +62,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, SandBox4Python, Math의 7개다. 
 | 항목 | 내용 |
 |---|---|
 | 제목 (브라우저 탭 제목도 같음) | yRocket's Engineering Praxis: Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 26 \| Created 2026-12-30 \| Updated 2027-01-01 11:22 AM CST` |
+| 버전 줄 (제목 바로 밑) | `Version 27 \| Created 2026-12-30 \| Updated 2027-01-01 11:32 AM CST` |
 | `Log` 버튼 | 제목과 같은 줄의 오른쪽 끝. 누르면 업데이트 기록(4.8)이 뜬다 |
 | 소개 | Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
@@ -77,6 +79,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, SandBox4Python, Math의 7개다. 
 | 요일 | Sun, Mon, Tue, Wed, Thu, Fri, Sat 7개를 모두 표시. 가로로 밀어도 고정 |
 | 칸 색 | 기여 없음 1단계와 기여 있음 4단계 |
 | 칸에 마우스를 올릴 때 | `3 contributions on December 30, 2026` 형식. 없으면 `No contributions on …` |
+| 달력 밑의 전체 통계 | 한 줄. `235 posts \| 2,775 code files \| 206 figures` 형식. 연도를 바꿔도 그대로다. 세는 기준은 6.1. 데이터를 못 읽으면 표시하지 않는다 |
 | 데이터를 못 읽을 때 | `Contributions could not be loaded.` |
 
 ### 4.3 분야 카드
@@ -220,11 +223,19 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 
 매일 자동으로 갱신된다. 폴더 설명은 `index.html`의 `FOLDERS`에 두며, 새 폴더의 설명은 7.2의 작업이 추가한다.
 
-- 형식: `{asof, repos: {repo: {n: {폴더: 파일 수}, d: {문서 경로: 제목}, b: [문서의 Git 값]}}}`. `b`는 `d`와 같은 순서이며 내용이 바뀐 문서를 셀 때(6.5) 쓴다
+- 형식: `{asof, total: {posts, code, figures}, repos: {repo: {n: {폴더: 파일 수}, d: {문서 경로: 제목}, b: [문서의 Git 값]}}}`. `b`는 `d`와 같은 순서이며 내용이 바뀐 문서를 셀 때(6.5) 쓴다
 - 8장에 없는 새 폴더나 8장에 있는데 repo에서 없어진 폴더는 자동 갱신 작업에 경고로 남긴다.
 - 폴더 안에 있는 파일만 대상이다. 이름이 `.`으로 시작하는 최상위 폴더는 뺀다.
 - 문서는 `.md` 파일이다. 제목은 문서의 첫 `#` 제목에서 `*`, 백틱, 그림 문자를 지운 것이며 `$R^2$`는 `R²`로 바꾼다. `#` 제목이 없으면 파일 이름을 쓴다.
 - Snippets는 최상위 폴더 이름만 싣고 파일 수는 0으로 둔다.
+- `total`은 달력 밑의 전체 통계다. 이름이 `.`으로 시작하는 최상위 폴더는 뺀다.
+
+| 항목 | 세는 것 |
+|---|---|
+| posts | 모든 카드의 문서. 영어판과 한국어판은 한 문서로 센다 |
+| code | 폴더 안의 코드 파일. Snippets도 센다. 종류는 스크립트의 `CODE`에 둔다. 내려받은 라이브러리와 자동으로 만든 파일이 든 폴더(`node_modules`, `packages`, `build`, `dist`)는 뺀다 |
+| figures | 폴더 안의 그림 파일 (`.png`, `.jpg`, `.jpeg`, `.svg`, `.gif`, `.webp`). Snippets의 그림은 예제 프로그램의 부품이므로 뺀다 |
+
 - 다음 문서는 제목을 직접 정한다. 스크립트의 `TITLES`에 둔다.
 
 | repo | 문서 | 제목 |
@@ -284,8 +295,8 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 항목 | 규칙 |
 |---|---|
 | 작업 이름 | Update the start page data |
-| 매일 실행 | Austin 시각 04:00 (`0 4 * * *`, `timezone: America/Chicago`). 여름과 겨울 모두 같은 시각이다. GitHub 사정에 따라 늦게 시작할 수 있다 |
-| 그 밖의 실행 | 수동 실행, 그리고 `index.html`, `scripts/contributions.py`, 작업 파일이 `main`에 올라올 때 |
+| 매일 실행 | Austin 시각 04:00. 여름과 겨울 모두 같은 시각이다. GitHub의 예약은 몇 시간씩 늦거나 빠지므로 `daily.yml`이 매시 37분에 깨어나 `scripts/daily.py`로 정한다. 04:00까지 1시간이 안 남았으면 기다렸다가 04:00에 시작한다. 04:00이 지났는데 그날 예약 갱신이 `log.json`에 없거나 데이터 갱신에 실패했으면 바로 시작한다. 나머지는 아무것도 하지 않고 끝낸다 |
+| 그 밖의 실행 | 수동 실행, 그리고 `index.html`, `scripts/contributions.py`, `scripts/daily.py`, 작업 파일이 `main`에 올라올 때 |
 | 갱신 대상 | `contributions.json`, `recent.json`, `notes.json` |
 | 게시 | 바뀐 것이 있을 때만 `github-actions[bot]`이 commit하고 Pages 게시를 요청한다. 기여 기준일이 날마다 바뀌므로 매일 한 번은 commit한다 |
 | 실패 처리 | repo별로 5초, 20초, 60초 뒤 다시 시도한다. 그래도 실패하면 원인을 기록하고 파일을 바꾸지 않은 채 끝낸다 |
@@ -416,7 +427,7 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 ## 9. 완료 확인 항목
 
 1. 제목, 탭 제목, 버전 줄이 4.1과 같다. 페이지를 고쳤으면 Version과 Updated가 바뀌었다.
-2. 달력에 7요일이 모두 보이고, 연도를 바꾸면 달력과 합계가 바뀐다.
+2. 달력에 7요일이 모두 보이고, 연도를 바꾸면 달력과 합계가 바뀐다. 달력 밑에 전체 통계 한 줄이 있다.
 3. 분야 카드 4개의 순서가 4.3과 같다.
 4. Recent Posts에 10개가 보이고 링크가 열린다.
 5. 폴더 카드만 흔들리고, 분야 카드와 펼친 카드는 흔들리지 않는다. `New`와 `Updated` 배지가 4.4의 기준에 맞는 모든 문서와 그 문서가 든 폴더에 있고, 다른 곳에는 없다. 펼친 카드의 `Close` 버튼을 누르면 원래 카드로 접힌다. 펼친 카드의 링크를 열었다가 뒤로 돌아오면 카드가 펼쳐져 있다. 폴더 배지의 수가 폴더 안에서 배지가 붙은 문서 수와 같다.
@@ -456,3 +467,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 24 | 새로 올라온 글은 `New`, 고친 글은 `Updated` 배지로 구분 |
 | 25 | `New` 배지를 주황 바탕에 흰 글씨로 변경 |
 | 26 | 제목을 yRocket's Engineering Praxis: Posts and Codes로 변경 |
+| 27 | 달력 밑에 전체 통계 한 줄 추가. 매일 갱신을 04:00에 맞춰 시작 |

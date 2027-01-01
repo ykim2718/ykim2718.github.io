@@ -1,0 +1,34 @@
+name: Start the daily update
+# GitHub starts scheduled runs hours late or not at all. So this wakes every hour, and scripts/daily.py decides:
+# wait for 4:00 AM in Austin, catch up when that was missed, or do nothing.
+on:
+  schedule:
+    - cron: '37 * * * *'
+  push:
+    branches: [main]
+    paths: [.github/workflows/daily.yml, scripts/daily.py]
+permissions:
+  contents: write
+  pages: write
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    concurrency: # one waiting run is enough
+      group: daily-wait
+      cancel-in-progress: true
+    outputs:
+      due: ${{ steps.decide.outputs.due }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - id: decide
+        run: python3 scripts/daily.py
+        env:
+          EVENT: ${{ github.event_name }}
+  refresh:
+    needs: wait
+    if: needs.wait.outputs.due == 'yes'
+    uses: ./.github/workflows/contributions.yml
+    secrets: inherit

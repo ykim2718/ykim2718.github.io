@@ -29,6 +29,7 @@ header #ver{font-size:14px;margin-bottom:12px;max-width:none;font-variant-numeri
 #cal select{font:inherit;font-size:17px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer}
 #sum{margin:8px 0 0;font-size:14px;line-height:1.35;color:var(--mute)}
 #sum b{display:block;font-size:21px;color:var(--ink);font-variant-numeric:tabular-nums}
+#tot{grid-column:1/-1;margin:0;border-top:1px solid var(--line);padding-top:12px;font-size:15px;line-height:1.5;color:var(--mute)}#tot b{color:var(--ink);font-variant-numeric:tabular-nums}
 .sc{overflow:auto hidden;padding-bottom:3px}
 #days{display:grid;grid-template-rows:20px;gap:3px;font-size:12.5px;line-height:1;color:var(--mute)}
 #days span{white-space:nowrap}
@@ -113,13 +114,14 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <div class="hd"><h1>yRocket's Engineering Praxis: Posts and Codes</h1><button id="logb" type="button" aria-haspopup="dialog">Log</button></div>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 26 | Created 2026-12-30 | Updated 2027-01-01 11:22 AM CST</p>
+<p id="ver">Version 27 | Created 2026-12-30 | Updated 2027-01-01 11:32 AM CST</p>
 <p>Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
 <section id="cal" aria-label="Contributions to these repositories by day">
 <div id="yr"><select id="year" aria-label="Year"></select><p id="sum" role="status"></p></div>
 <div class="sc" tabindex="0" role="group" aria-label="Contribution calendar"><div id="days"></div></div>
+<p id="tot" hidden></p>
 </section>
 <div id="top"></div>
 <section id="new" hidden><h2>Recent Posts</h2><ol></ol></section>
@@ -210,7 +212,7 @@ fetch('contributions.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;
  document.getElementById('asof').textContent=` Contributions to these repositories as of ${j.asof}.`;
 }).catch(()=>{document.getElementById('sum').textContent='Contributions could not be loaded.'});
 const listed=fetch('notes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
- draw(j.repos);document.getElementById('listed').textContent=` Listing as of ${j.asof}.`;
+ draw(j.repos);if(j.total){const t=document.getElementById('tot');[['posts','post'],['code','code file'],['figures','figure']].forEach(([k,w],i)=>{const n=j.total[k];t.append(i?' | ':'',$('b',{textContent:n.toLocaleString('en-US')}),` ${w}${n===1?'':'s'}`)});t.hidden=false}document.getElementById('listed').textContent=` Listing as of ${j.asof}.`;
  if(q.value)q.dispatchEvent(new Event('input'));
 }).catch(()=>{docs.textContent='Notes could not be loaded.'});
 const new_=document.getElementById('new');

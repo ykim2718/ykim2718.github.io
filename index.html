@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="apple-mobile-web-app-title" content="yRocket">
-<meta name="description" content="Notes and code on machine learning, mathematics, semiconductors and programming.">
+<meta name="description" content="Posts and code on machine learning, mathematics, semiconductors and programming.">
 <style>
 :root{color-scheme:light dark;--bg:#fff;--card:#f8fafc;--ink:#0f172a;--mute:#526077;--line:#e2e8f0;--acc:#4338ca;--soft:#eef2ff;--softink:#3730a3;--upd:#1d4ed8;--c0:#ebedf0;--c1:#9be9a8;--c2:#40c463;--c3:#30a14e;--c4:#216e39}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#182031;--ink:#e8edf6;--mute:#a3b0c5;--line:#2b364b;--acc:#a5b4fc;--soft:#273057;--softink:#d5dcff;--c0:#1d2638;--c1:#1b4a2a;--c2:#2f7a3c;--c3:#46a355;--c4:#6fdc7c}}
@@ -114,8 +114,8 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <div class="hd"><h1>yRocket's Engineering Praxis: Posts and Codes</h1><button id="logb" type="button" aria-haspopup="dialog">Log</button></div>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 29 | Created 2026-12-30 | Updated 2027-01-01 11:46 AM CST</p>
-<p>Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
+<p id="ver">Version 30 | Created 2026-12-30 | Updated 2027-01-01 11:50 AM CST</p>
+<p>Posts and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
 <section id="cal" aria-label="Contributions to these repositories by day">
@@ -127,7 +127,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <section id="new" hidden><h2>Recent Posts</h2><ol></ol></section>
 <div class="find"><input id="q" type="search" placeholder="Search titles and folders" aria-label="Search titles and folders"><span id="hit" role="status"></span></div>
 <div id="docs"></div>
-<footer>Every note opens on GitHub.<span id="listed"></span><span id="asof"></span></footer>
+<footer>Every post opens on GitHub.<span id="listed"></span><span id="asof"></span></footer>
 </main>
 <dialog id="log" aria-labelledby="logt"><div class="hd"><div><h2 id="logt">Update log</h2><p>Scheduled runs start every day at 4:00 AM in Austin.</p></div><button type="button">Close</button></div><ol></ol></dialog>
 <script>
@@ -146,7 +146,7 @@ const GROUPS=[
  ['Semiconductors',[['Semiconductor','AI for chip design, devices and yield, plus non-volatile memory and test data']]],
  ['Programming',[['Snippets','Example code by language, from Python and C++ to Fortran and shell'],['MongoDB','Scripts to install, back up and restore MongoDB on Windows, and a REST API'],['SandBox4Python','Python practice code by topic, with deep learning courses on CNN and YOLO']]],
  ['Mathematics',[['Math','Linear algebra, statistics, process control and design of experiments, with worked examples']]]];
-// Pages on GitHub Pages that belong to a note, by repository and note (the note's path without -ko and .md).
+// Pages on GitHub Pages that belong to a post, by repository and post (the post's path without -ko and .md).
 const PAGES={AIML:{
  'Feature-Engineering/IGTD/image-generator-for-tabular-data':['Slides','Feature-Engineering/IGTD/IGTD_Lecture_Slides.html']},
 Math:{
@@ -161,7 +161,7 @@ const url=(r,p,k='blob')=>`https://github.com/${OWNER}/${r}`+(p?`/${k}/main/`+en
 const nice=s=>s.replace(/[-_]/g,' '), norm=s=>nice(s).toLowerCase(), many=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const top_=document.getElementById('top'), docs=document.getElementById('docs');
 const toggle=(c,on)=>{c.classList.toggle('o',on);c.firstChild.setAttribute('aria-expanded',on)};
-// What this page looked like when the reader left it, or null on a new visit. spot() names a row, as a note can be in both lists.
+// What this page looked like when the reader left it, or null on a new visit. spot() names a row, as a post can be in both lists.
 const kept=history.state, spot=li=>(docs.contains(li)?'folder:':'recent:')+li.dataset.k;
 const draw=DATA=>{
 for(const [g,repos] of GROUPS){
@@ -169,12 +169,12 @@ for(const [g,repos] of GROUPS){
  for(const [r,desc] of repos){
   const {n,d}=DATA[r], D=new Map();
   for(const p in d){const k=p.replace(/(-ko)?\.md$/,'');D.has(k)||D.set(k,{});D.get(k)[/-ko\.md$/.test(p)?'ko':'en']=p}
-  const cnt=D.size?many(D.size,'note'):many(Object.keys(n).length,'folder'), grid=$('div',{className:'g'});
+  const cnt=D.size?many(D.size,'post'):many(Object.keys(n).length,'folder'), grid=$('div',{className:'g'});
   box.append($('a',{href:'#'+r},$('b',{textContent:r}),$('p',{textContent:desc}),$('small',{textContent:cnt})));
   docs.append($('section',{className:'r',id:r},$('h2',{},$('a',{href:url(r),textContent:r}),$('small',{textContent:cnt})),grid));
   for(const t in n){
    const files=n[t], what=FOLDERS[r][t]||'', L=[...D].filter(([k])=>k.startsWith(t+'/')), c=$('article',{className:'c'});
-   const inner=[$('img',{src:`thumbs/${t in FOLDERS[r]?enc(r+'/'+t):'folder'}.svg`,alt:'',width:400,height:400,loading:'lazy'}),$('b',{textContent:nice(t)}),$('p',{textContent:what}),$('small',{textContent:L.length?many(L.length,'note'):files?many(files,'file'):'View on GitHub'})];
+   const inner=[$('img',{src:`thumbs/${t in FOLDERS[r]?enc(r+'/'+t):'folder'}.svg`,alt:'',width:400,height:400,loading:'lazy'}),$('b',{textContent:nice(t)}),$('p',{textContent:what}),$('small',{textContent:L.length?many(L.length,'post'):files?many(files,'file'):'View on GitHub'})];
    c.dataset.s=norm(r+' '+t+' '+what);c.dataset.f=r+'/'+t;
    if(!L.length) c.append($('a',{className:'h',href:url(r,t,'tree')},...inner));
    else{
@@ -214,11 +214,11 @@ fetch('contributions.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;
 const listed=fetch('notes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
  draw(j.repos);if(j.total){const t=document.getElementById('tot');[['posts','post'],['code','code file'],['charts','interactive chart'],['slides','slide deck']].forEach(([k,w],i)=>{const n=j.total[k]??0;t.append(i?' | ':'',$('b',{textContent:n.toLocaleString('en-US')}),` ${w}${n===1?'':'s'}`)});t.hidden=false}document.getElementById('listed').textContent=` Listing as of ${j.asof}.`;
  if(q.value)q.dispatchEvent(new Event('input'));
-}).catch(()=>{docs.textContent='Notes could not be loaded.'});
+}).catch(()=>{docs.textContent='Posts could not be loaded.'});
 const new_=document.getElementById('new');
-// A note is new for 14 days after it was added, and otherwise updated for 14 days after its last change, counted in US Central days.
+// A post is new for 14 days after it was added, and otherwise updated for 14 days after its last change, counted in US Central days.
 const NEW_DAYS=14, today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Chicago'});
-// recent.json holds the 10 notes listed below and, after them, every other note that is still new or updated.
+// recent.json holds the 10 posts listed below and, after them, every other post that is still new or updated.
 const lately=d=>(Date.parse(today)-Date.parse(d))/864e5<=NEW_DAYS, mark=n=>lately(n.added)?'New':lately(n.date)?'Updated':'';
 const badge=(w,n)=>$('span',{className:w==='New'?'new':'new up'},...n?[w+' ',$('span',{textContent:n})]:[w]);
 const noteKey=n=>n.repo+'/'+n.path.replace(/(-ko)?\.md$/,'');
@@ -239,7 +239,7 @@ Promise.all([listed,recent]).then(([,fresh])=>{
   const by=['New','Updated'].map(w=>[w,L.filter(x=>fresh.get(x.dataset.k)===w).length]).filter(([,n])=>n);
   if(by.length)c.querySelector('img').after($('span',{className:'bs'},...by.map(([w,n])=>badge(w,n))))});
  if(location.hash&&!kept)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({behavior:'instant'})});
-// A button beside each title that shows and hides the note's excerpt.
+// A button beside each title that shows and hides the post's excerpt.
 const excerpts=fetch('excerpts.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).catch(()=>({}));
 Promise.all([excerpts,listed,recent]).then(([all])=>document.querySelectorAll('li').forEach(li=>{
  const text=all[li.dataset.k]?.text, box=li.firstChild;

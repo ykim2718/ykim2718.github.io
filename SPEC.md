@@ -4,7 +4,7 @@
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 29 |
+| 이 SPEC이 기술하는 페이지 | Version 30 |
 | SPEC 작성일 | 2026-12-31 |
 
 ## 1. 운영 원칙 (SPEC as SOURCE)
@@ -62,9 +62,9 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, SandBox4Python, Math의 7개다. 
 | 항목 | 내용 |
 |---|---|
 | 제목 (브라우저 탭 제목도 같음) | yRocket's Engineering Praxis: Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 29 \| Created 2026-12-30 \| Updated 2027-01-01 11:46 AM CST` |
+| 버전 줄 (제목 바로 밑) | `Version 30 \| Created 2026-12-30 \| Updated 2027-01-01 11:50 AM CST` |
 | `Log` 버튼 | 제목과 같은 줄의 오른쪽 끝. 누르면 업데이트 기록(4.8)이 뜬다 |
-| 소개 | Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
+| 소개 | Posts and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
 - Created는 바꾸지 않는다.
 - Updated는 미국 중부 시각이다. 겨울은 CST, 여름은 CDT로 쓴다.
@@ -131,7 +131,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, SandBox4Python, Math의 7개다. 
 
 ### 4.6 폴더 카드와 문서 목록
 
-repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는다. 구역은 4.3의 카드 순서를, 폴더는 대소문자를 구분하지 않은 이름 순서를 따른다. 문서 목록 데이터를 못 읽으면 4.3의 카드와 폴더 카드를 그리지 않고 `Notes could not be loaded.`를 표시한다.
+repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는다. 구역은 4.3의 카드 순서를, 폴더는 대소문자를 구분하지 않은 이름 순서를 따른다. 문서 목록 데이터를 못 읽으면 4.3의 카드와 폴더 카드를 그리지 않고 `Posts could not be loaded.`를 표시한다.
 
 | 항목 | 규칙 |
 |---|---|
@@ -165,7 +165,7 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 
 ### 4.7 바닥글
 
-`Every note opens on GitHub. Listing as of <목록 기준일>. Contributions to these repositories as of <기여 기준일>.`
+`Every post opens on GitHub. Listing as of <목록 기준일>. Contributions to these repositories as of <기여 기준일>.`
 
 데이터를 못 읽으면 그 데이터의 기준일 문장을 뺀다.
 
@@ -471,3 +471,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 27 | 달력 밑에 전체 통계 한 줄 추가. 매일 갱신을 04:00에 맞춰 시작 |
 | 28 | 전체 통계의 그림 수를 interactive chart 수로 변경 |
 | 29 | 전체 통계에 슬라이드 수 추가 |
+| 30 | 화면의 `note`를 모두 `post`로 변경 |

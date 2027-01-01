@@ -159,7 +159,7 @@
   "at": "2026-12-31T21:14:07Z",
   "kind": "page",
   "version": 20,
-  "text": "Add a Log button for the update log and base excerpts on whole notes"
+  "text": "Add a Log button for the update log and base excerpts on whole posts"
  },
  {
   "at": "2026-12-31T20:12:47Z",
@@ -182,7 +182,7 @@
   "at": "2026-12-31T19:23:18Z",
   "kind": "page",
   "version": 18,
-  "text": "Add an Excerpt button with a 50-word summary to every note"
+  "text": "Add an Excerpt button with a 50-word summary to every post"
  },
  {
   "at": "2026-12-31T19:06:00Z",
@@ -194,7 +194,7 @@
   "at": "2026-12-31T19:04:01Z",
   "kind": "page",
   "version": 16,
-  "text": "Show the number of new notes beside Recent Posts"
+  "text": "Show the number of new posts beside Recent Posts"
  },
  {
   "at": "2026-12-31T18:56:20Z",
@@ -212,13 +212,13 @@
   "at": "2026-12-31T18:53:13Z",
   "kind": "page",
   "version": 13,
-  "text": "Show the number of new notes on the folder badge"
+  "text": "Show the number of new posts on the folder badge"
  },
  {
   "at": "2026-12-31T18:43:21Z",
   "kind": "page",
   "version": 12,
-  "text": "Give every note changed in the last 14 days a New badge"
+  "text": "Give every post changed in the last 14 days a New badge"
  },
  {
   "at": "2026-12-31T18:39:37Z",
@@ -236,13 +236,13 @@
   "at": "2026-12-31T18:07:59Z",
   "kind": "page",
   "version": 9,
-  "text": "Show the top folder of each note in Recent Posts"
+  "text": "Show the top folder of each post in Recent Posts"
  },
  {
   "at": "2026-12-31T17:45:28Z",
   "kind": "page",
   "version": 8,
-  "text": "Refresh the note list every day"
+  "text": "Refresh the post list every day"
  },
  {
   "at": "2026-12-31T14:26:40Z",
@@ -276,7 +276,7 @@
   "at": "2026-12-30T07:08:39Z",
   "kind": "page",
   "version": 6,
-  "text": "Add recent notes, slides buttons and the card wiggle"
+  "text": "Add recent posts, slides buttons and the card wiggle"
  },
  {
   "at": "2026-12-30T06:43:33Z",

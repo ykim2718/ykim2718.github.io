@@ -1,11 +1,11 @@
 {
- "asof": "2026-12-31",
+ "asof": "2027-01-01",
  "repos": {
   "AIML": {
    "n": {
     "Active-Learning": 9,
     "AI Assistant": 1,
-    "AIOps": 39,
+    "AIOps": 40,
     "Deployment": 8,
     "EDA": 69,
     "Feature-Engineering": 69,
@@ -201,7 +201,7 @@
     "82de2fe417",
     "565f6e4978",
     "b28ba5ebde",
-    "44ba6a25bf",
+    "1259b89565",
     "65e7977cad",
     "4fce5413fe",
     "ec6b8c7676",

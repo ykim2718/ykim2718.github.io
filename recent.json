@@ -3,7 +3,7 @@
   "repo": "AIML",
   "title": "Spec-Driven Operations (SDO)",
   "path": "AIOps/Spec-Driven-Development/spec-driven-operations-ko.md",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "added": "2026-12-31"
  },
  {
@@ -782,12 +782,5 @@
   "path": "Graph-Theory/Bipartite-Graph/bipartite-graph-quick-start-ko.md",
   "date": "2026-12-20",
   "added": "2026-10-30"
- },
- {
-  "repo": "Math",
-  "title": "F1-Score from Recall, False Positive Rate and Anomaly Ratio",
-  "path": "F1-Score/f1-score-ko.md",
-  "date": "2026-12-17",
-  "added": "2026-12-14"
  }
 ]

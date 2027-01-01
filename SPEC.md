@@ -1,10 +1,10 @@
-# SPEC: yRocket's Posts and Codes 홈페이지
+# SPEC: yRocket's Engineering Praxis: Posts and Codes 홈페이지
 
 | 항목 | 값 |
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 25 |
+| 이 SPEC이 기술하는 페이지 | Version 26 |
 | SPEC 작성일 | 2026-12-31 |
 
 ## 1. 운영 원칙 (SPEC as SOURCE)
@@ -59,8 +59,8 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, SandBox4Python, Math의 7개다. 
 
 | 항목 | 내용 |
 |---|---|
-| 제목 (브라우저 탭 제목도 같음) | yRocket's Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 25 \| Created 2026-12-30 \| Updated 2026-12-31 5:05 PM CST` |
+| 제목 (브라우저 탭 제목도 같음) | yRocket's Engineering Praxis: Posts and Codes |
+| 버전 줄 (제목 바로 밑) | `Version 26 \| Created 2026-12-30 \| Updated 2027-01-01 11:22 AM CST` |
 | `Log` 버튼 | 제목과 같은 줄의 오른쪽 끝. 누르면 업데이트 기록(4.8)이 뜬다 |
 | 소개 | Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
@@ -455,3 +455,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 23 | 펼친 카드에 접는 `Close` 버튼 추가 |
 | 24 | 새로 올라온 글은 `New`, 고친 글은 `Updated` 배지로 구분 |
 | 25 | `New` 배지를 주황 바탕에 흰 글씨로 변경 |
+| 26 | 제목을 yRocket's Engineering Praxis: Posts and Codes로 변경 |

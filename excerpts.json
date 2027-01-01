@@ -80,8 +80,8 @@
   "text": "Spec-Driven Development has humans specify scope, data schemas, behavior and acceptance criteria, then AI agents plan, implement and self-verify while reviewers gate plans and tests and inspect results. It covers requirement notation, spec persistence models and review decisions, concluding that SDD controls scope and quality but demands writing and reviewing effort."
  },
  "AIML/AIOps/Spec-Driven-Development/spec-driven-operations": {
-  "blob": "44ba6a25bf45c7401e7becedff84b6c74fea0dd9",
-  "text": "Spec-Driven Operations (SDO), a self-proposed methodology, governs deployment, monitoring and maintenance through operations specs with four components, complementing Spec-Driven Development. Agents run a read, observe, compare, act, record control loop on GitOps principles, handling drift through retraining, revalidation and rollback. Combined, they form Spec-Driven Engineering, resembling DevOps but centred on agent execution."
+  "blob": "1259b89565540be847bf68035d0ca2990b3339e6",
+  "text": "Spec-Driven Operations (SDO) is proposed as an operations methodology where AI agents deploy, run, monitor and maintain systems under executable operations specs linked to development specs, with continuous verification. It details an operations cycle, skills and three autonomy levels. No benchmarked case has all five traits; SDO is seen as spec-based AgenticOps."
  },
  "AIML/AIOps/Spec-Driven-Development/spec-types-and-reuse": {
   "blob": "65e7977cad1b0670eadd6c9aff91b008a9679631",

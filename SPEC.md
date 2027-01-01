@@ -4,7 +4,7 @@
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 27 |
+| 이 SPEC이 기술하는 페이지 | Version 28 |
 | SPEC 작성일 | 2026-12-31 |
 
 ## 1. 운영 원칙 (SPEC as SOURCE)
@@ -62,7 +62,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, SandBox4Python, Math의 7개다. 
 | 항목 | 내용 |
 |---|---|
 | 제목 (브라우저 탭 제목도 같음) | yRocket's Engineering Praxis: Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 27 \| Created 2026-12-30 \| Updated 2027-01-01 11:32 AM CST` |
+| 버전 줄 (제목 바로 밑) | `Version 28 \| Created 2026-12-30 \| Updated 2027-01-01 11:41 AM CST` |
 | `Log` 버튼 | 제목과 같은 줄의 오른쪽 끝. 누르면 업데이트 기록(4.8)이 뜬다 |
 | 소개 | Notes and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
@@ -79,7 +79,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, SandBox4Python, Math의 7개다. 
 | 요일 | Sun, Mon, Tue, Wed, Thu, Fri, Sat 7개를 모두 표시. 가로로 밀어도 고정 |
 | 칸 색 | 기여 없음 1단계와 기여 있음 4단계 |
 | 칸에 마우스를 올릴 때 | `3 contributions on December 30, 2026` 형식. 없으면 `No contributions on …` |
-| 달력 밑의 전체 통계 | 한 줄. `235 posts \| 2,775 code files \| 206 figures` 형식. 연도를 바꿔도 그대로다. 세는 기준은 6.1. 데이터를 못 읽으면 표시하지 않는다 |
+| 달력 밑의 전체 통계 | 한 줄. `235 posts \| 2,775 code files \| 5 interactive charts` 형식. 연도를 바꿔도 그대로다. 세는 기준은 6.1. 데이터를 못 읽으면 표시하지 않는다 |
 | 데이터를 못 읽을 때 | `Contributions could not be loaded.` |
 
 ### 4.3 분야 카드
@@ -223,7 +223,7 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 
 매일 자동으로 갱신된다. 폴더 설명은 `index.html`의 `FOLDERS`에 두며, 새 폴더의 설명은 7.2의 작업이 추가한다.
 
-- 형식: `{asof, total: {posts, code, figures}, repos: {repo: {n: {폴더: 파일 수}, d: {문서 경로: 제목}, b: [문서의 Git 값]}}}`. `b`는 `d`와 같은 순서이며 내용이 바뀐 문서를 셀 때(6.5) 쓴다
+- 형식: `{asof, total: {posts, code, charts}, repos: {repo: {n: {폴더: 파일 수}, d: {문서 경로: 제목}, b: [문서의 Git 값]}}}`. `b`는 `d`와 같은 순서이며 내용이 바뀐 문서를 셀 때(6.5) 쓴다
 - 8장에 없는 새 폴더나 8장에 있는데 repo에서 없어진 폴더는 자동 갱신 작업에 경고로 남긴다.
 - 폴더 안에 있는 파일만 대상이다. 이름이 `.`으로 시작하는 최상위 폴더는 뺀다.
 - 문서는 `.md` 파일이다. 제목은 문서의 첫 `#` 제목에서 `*`, 백틱, 그림 문자를 지운 것이며 `$R^2$`는 `R²`로 바꾼다. `#` 제목이 없으면 파일 이름을 쓴다.
@@ -234,7 +234,7 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 |---|---|
 | posts | 모든 카드의 문서. 영어판과 한국어판은 한 문서로 센다 |
 | code | 폴더 안의 코드 파일. Snippets도 센다. 종류는 스크립트의 `CODE`에 둔다. 내려받은 라이브러리와 자동으로 만든 파일이 든 폴더(`node_modules`, `packages`, `build`, `dist`)는 뺀다 |
-| figures | 폴더 안의 그림 파일 (`.png`, `.jpg`, `.jpeg`, `.svg`, `.gif`, `.webp`). Snippets의 그림은 예제 프로그램의 부품이므로 뺀다 |
+| charts | 폴더 안의 HTML 파일 중 움직여 볼 수 있는 그래프. Plotly나 Bokeh로 그렸거나, SVG 그림과 값을 바꾸는 막대(`type="range"`)가 함께 있는 파일이다. 파일 이름에 `slides`가 있는 강의 슬라이드와 Snippets는 뺀다 |
 
 - 다음 문서는 제목을 직접 정한다. 스크립트의 `TITLES`에 둔다.
 
@@ -468,3 +468,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 25 | `New` 배지를 주황 바탕에 흰 글씨로 변경 |
 | 26 | 제목을 yRocket's Engineering Praxis: Posts and Codes로 변경 |
 | 27 | 달력 밑에 전체 통계 한 줄 추가. 매일 갱신을 04:00에 맞춰 시작 |
+| 28 | 전체 통계의 그림 수를 interactive chart 수로 변경 |

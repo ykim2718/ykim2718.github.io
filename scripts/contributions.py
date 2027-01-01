@@ -16,7 +16,6 @@ RECENT = 10  # at least this many notes in recent.json
 NEW_DAYS = 14  # and every note changed within this many days, as on the page
 NAMES_ONLY = {'Snippets'}  # listed by folder name, without file counts and notes
 CODE = set('.py .ipynb .js .ts .java .c .cpp .h .hpp .cs .f .f90 .for .pl .r .m .sql .sh .bash .ps1 .bat .cmd'.split())
-FIGURES = set('.png .jpg .jpeg .svg .gif .webp'.split())
 NOT_OWN = {'node_modules', 'packages', 'build', 'dist'}  # folders of downloaded libraries and generated files
 TITLES = {  # notes whose title is set by hand
     'AIML': {
@@ -58,7 +57,7 @@ def get_json(request):
 
 def git(folder, *args, text=None):
     return subprocess.run(['git', '-C', folder, '-c', 'core.quotePath=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', *args], check=True, timeout=180,
-                          input=text and text.encode(), capture_output=True).stdout.decode('utf-8')  # bytes, so Windows keeps the line ends
+                          input=text and text.encode(), capture_output=True).stdout.decode('utf-8', 'replace')  # bytes, so Windows keeps the line ends
 
 
 def clone(repo, folder, *how):
@@ -109,12 +108,19 @@ def listing(repo, folder):
 
 
 def files_by_kind(repo, folder):
-    """How many code files and figures the folders hold."""
+    """How many code files and interactive charts the folders hold."""
     if repo in NAMES_ONLY:  # its clone has no file lists, and asking for them one by one is slow
         clone(repo, folder := folder + '-files', '--depth=1', '--filter=blob:none')
     names = [f for f in git(folder, 'ls-tree', '-r', '--name-only', 'HEAD').splitlines() if '/' in f and f[0] != '.']
-    kinds = Counter(Path(f).suffix.lower() for f in names if not NOT_OWN & set(f.split('/')[:-1]))
-    return {'code': sum(kinds[k] for k in CODE), 'figures': 0 if repo in NAMES_ONLY else sum(kinds[k] for k in FIGURES)}
+    names = [f for f in names if not NOT_OWN & set(f.split('/')[:-1])]
+    pages = [] if repo in NAMES_ONLY else [f for f in names if re.search(r'\.html?$', f, re.I) and 'slides' not in f.split('/')[-1].lower()]
+    return {'code': sum(Path(f).suffix.lower() in CODE for f in names),
+            'charts': sum(is_chart(git(folder, 'cat-file', 'blob', 'HEAD:' + f)) for f in pages)}
+
+
+def is_chart(html):
+    """Whether the page draws a chart that the reader can move."""
+    return bool(re.search('plotly|bokeh', html, re.I) or '<svg' in html and re.search(r'type="?range', html))
 
 
 def title(text, path):
@@ -191,7 +197,7 @@ recent = [row for i, row in enumerate(ranked) if i < RECENT or row[1]['date'] >=
     json.dumps([note for _, note in recent], ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 repos = {r: listed for r, (_, _, listed, _) in found.items()}
 total = {'posts': sum(len({re.sub(r'(-ko)?\.md$', '', f) for f in listed['d']}) for listed in repos.values()),
-         **{k: sum(files[k] for *_, files in found.values()) for k in ('code', 'figures')}}
+         **{k: sum(files[k] for *_, files in found.values()) for k in ('code', 'charts')}}
 (ROOT / 'notes.json').write_text(
     json.dumps({'asof': asof, 'total': total, 'repos': repos}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 for r in cards:

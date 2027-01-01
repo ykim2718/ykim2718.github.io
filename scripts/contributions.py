@@ -108,14 +108,16 @@ def listing(repo, folder):
 
 
 def files_by_kind(repo, folder):
-    """How many code files and interactive charts the folders hold."""
+    """How many code files, interactive charts and slide decks the folders hold."""
     if repo in NAMES_ONLY:  # its clone has no file lists, and asking for them one by one is slow
         clone(repo, folder := folder + '-files', '--depth=1', '--filter=blob:none')
     names = [f for f in git(folder, 'ls-tree', '-r', '--name-only', 'HEAD').splitlines() if '/' in f and f[0] != '.']
     names = [f for f in names if not NOT_OWN & set(f.split('/')[:-1])]
-    pages = [] if repo in NAMES_ONLY else [f for f in names if re.search(r'\.html?$', f, re.I) and 'slides' not in f.split('/')[-1].lower()]
+    own = [] if repo in NAMES_ONLY else names
+    slides = [f for f in own if re.search(r'\.pptx?$|slides[^/]*\.html?$', f, re.I)]
+    pages = [f for f in own if re.search(r'\.html?$', f, re.I) and f not in slides]
     return {'code': sum(Path(f).suffix.lower() in CODE for f in names),
-            'charts': sum(is_chart(git(folder, 'cat-file', 'blob', 'HEAD:' + f)) for f in pages)}
+            'charts': sum(is_chart(git(folder, 'cat-file', 'blob', 'HEAD:' + f)) for f in pages), 'slides': len(slides)}
 
 
 def is_chart(html):
@@ -197,7 +199,7 @@ recent = [row for i, row in enumerate(ranked) if i < RECENT or row[1]['date'] >=
     json.dumps([note for _, note in recent], ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 repos = {r: listed for r, (_, _, listed, _) in found.items()}
 total = {'posts': sum(len({re.sub(r'(-ko)?\.md$', '', f) for f in listed['d']}) for listed in repos.values()),
-         **{k: sum(files[k] for *_, files in found.values()) for k in ('code', 'charts')}}
+         **{k: sum(files[k] for *_, files in found.values()) for k in ('code', 'charts', 'slides')}}
 (ROOT / 'notes.json').write_text(
     json.dumps({'asof': asof, 'total': total, 'repos': repos}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 for r in cards:

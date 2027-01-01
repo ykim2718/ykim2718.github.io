@@ -4,7 +4,7 @@
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 30 |
+| 이 SPEC이 기술하는 페이지 | Version 31 |
 | SPEC 작성일 | 2026-12-31 |
 
 ## 1. 운영 원칙 (SPEC as SOURCE)
@@ -62,7 +62,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, SandBox4Python, Math의 7개다. 
 | 항목 | 내용 |
 |---|---|
 | 제목 (브라우저 탭 제목도 같음) | yRocket's Engineering Praxis: Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 30 \| Created 2026-12-30 \| Updated 2027-01-01 11:50 AM CST` |
+| 버전 줄 (제목 바로 밑) | `Version 31 \| Created 2026-12-30 \| Updated 2027-01-01 11:52 AM CST` |
 | `Log` 버튼 | 제목과 같은 줄의 오른쪽 끝. 누르면 업데이트 기록(4.8)이 뜬다 |
 | 소개 | Posts and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
@@ -74,7 +74,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, SandBox4Python, Math의 7개다. 
 | 항목 | 규칙 |
 |---|---|
 | 위치 | 카드 위 |
-| 왼쪽 | 연도 선택 목록과 그해 기여 합계. 최신 연도가 맨 위이며 기본 선택 |
+| 왼쪽 | 연도 선택 목록과 그해 기여 합계. 최신 연도가 맨 위이며 기본 선택. 연도 상자, 합계 숫자, `contributions`는 가운데를 맞춘다. 좁은 화면에서는 상자 옆에 놓인 숫자와 `contributions`끼리 맞춘다 |
 | 오른쪽 | 하루 한 칸의 1년 달력. 위에 월 이름, 왼쪽에 요일 이름 |
 | 요일 | Sun, Mon, Tue, Wed, Thu, Fri, Sat 7개를 모두 표시. 가로로 밀어도 고정 |
 | 칸 색 | 기여 없음 1단계와 기여 있음 4단계 |
@@ -472,3 +472,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 28 | 전체 통계의 그림 수를 interactive chart 수로 변경 |
 | 29 | 전체 통계에 슬라이드 수 추가 |
 | 30 | 화면의 `note`를 모두 `post`로 변경 |
+| 31 | 기여 합계 숫자를 연도 상자와 `contributions`의 가운데에 맞춤 |

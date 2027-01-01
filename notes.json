@@ -1,5 +1,10 @@
 {
  "asof": "2027-01-01",
+ "total": {
+  "posts": 235,
+  "code": 2775,
+  "figures": 206
+ },
  "repos": {
   "AIML": {
    "n": {

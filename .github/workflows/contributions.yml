@@ -4,11 +4,12 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [index.html, OPERATIONS-SPEC.md, scripts/contributions.py, scripts/check_operations.py, .github/workflows/contributions.yml]
+    paths: [index.html, OPERATIONS-SPEC.md, scripts/contributions.py, scripts/check_operations.py, scripts/diagnose_operations.py, .github/workflows/contributions.yml]
 permissions:
   contents: write
   pages: write
   issues: write
+  actions: read # the logs of failed steps
 concurrency: contributions
 jobs:
   update:
@@ -162,12 +163,17 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    outputs:
+      record: ${{ steps.check.outputs.record }}
+      changed: ${{ steps.check.outputs.changed }}
+      diagnose: ${{ steps.check.outputs.diagnose }}
     steps:
       - uses: actions/checkout@v5
         with:
           ref: main
           fetch-depth: 0
-      - run: |
+      - id: check
+        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python3 scripts/check_operations.py after
@@ -178,3 +184,46 @@ jobs:
           CARDS: ${{ needs.cards.result }}
           EXCERPTS: ${{ needs.excerpts.result }}
           LOG: ${{ needs.log.result }}
+  feedback: # the cause of new failures, from Claude, and the record of the checks
+    needs: [update, verify]
+    if: ${{ !cancelled() && needs.verify.outputs.record }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RECORD: ${{ needs.verify.outputs.record }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Install Claude Code
+        if: needs.verify.outputs.diagnose == 'yes'
+        continue-on-error: true
+        run: npm install -g @anthropic-ai/claude-code@2.1.358
+      - name: Find the cause
+        id: cause
+        if: needs.verify.outputs.diagnose == 'yes'
+        continue-on-error: true # the record is stored without a cause
+        run: python3 scripts/diagnose_operations.py
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+      - name: Store the record
+        run: python3 scripts/update_log.py --check
+        env:
+          AT: ${{ needs.update.outputs.at }}
+          EVENT: ${{ github.event_name }}
+          CAUSE: ${{ steps.cause.outputs.cause }}
+          CHANGED: ${{ needs.verify.outputs.changed }}
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add log.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Record the operations checks'
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

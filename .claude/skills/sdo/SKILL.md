@@ -1,7 +1,7 @@
 ---
 name: sdo
 description: spec-driven-operation의 짧은 이름. 사용자가 /sdo를 입력했을 때만 사용한다.
-argument-hint: "[점검 | 바꿀 내용]"
+argument-hint: "[점검 | issue <번호> 승인 | 바꿀 내용]"
 disable-model-invocation: true
 ---
 

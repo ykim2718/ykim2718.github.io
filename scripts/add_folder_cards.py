@@ -47,7 +47,7 @@ def ask(prompt, schema=SCHEMA, model='opus'):
 
 def draw(repo, folder, cards, spec):
     """(description, svg), or None when the subject is not clear."""
-    rules = re.search(r'^## 8\..*?(?=^\| repo \|)', spec, re.M | re.S).group(0)
+    rules = re.search(r'^### 2\.6 .*?(?=^\| repo \|)', spec, re.M | re.S).group(0)
     pictures = sorted((p for p in (ROOT / 'thumbs' / repo).glob('*.svg')), key=lambda p: p.stat().st_size)
     pictures = pictures[len(pictures) // 3:][:4]
     prompt = '\n\n'.join([
@@ -72,7 +72,7 @@ def draw(repo, folder, cards, spec):
 
 
 def store(repo, folder, what, svg):
-    """Put the card in index.html, chapter 8 of SPEC.md and thumbs/, in name order."""
+    """Put the card in index.html, 2.6 of SPEC.md and thumbs/, in name order."""
     path = ROOT / 'index.html'
     page = path.read_text(encoding='utf-8')
     row = dict(sorted({**read_cards(page)[repo], folder: what}.items(), key=lambda kv: kv[0].casefold()))
@@ -81,7 +81,7 @@ def store(repo, folder, what, svg):
     assert n == 1 and read_cards(page)[repo] == row
     spec_path = ROOT / 'SPEC.md'
     lines = spec_path.read_text(encoding='utf-8').split('\n')
-    start = next(i for i, l in enumerate(lines) if l.startswith('## 8.'))
+    start = next(i for i, l in enumerate(lines) if l.startswith('### 2.6 '))
     rows = [i for i, l in enumerate(lines) if i > start and l.startswith(f'| {repo} | ')]
     at = next((i for i in rows if lines[i].split(' | ')[1].casefold() > folder.casefold()), rows[-1] + 1)
     lines.insert(at, f'| {repo} | {folder} | {what} |')

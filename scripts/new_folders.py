@@ -1,4 +1,4 @@
-"""List the folders that have no card yet, and check the cards that exist (SPEC.md 8 and OPERATIONS-SPEC.md 3.2).
+"""List the folders that have no card yet, and check the cards that exist (SPEC.md 2.6 and OPERATIONS-SPEC.md 3.2).
 
 Uses git only, so it runs without a key. Exits with 1 when a card breaks a rule.
 """
@@ -27,7 +27,7 @@ def folders(repo):
 def faults(repo, folder, what, spec):
     yield from text_faults(what)
     if f'| {repo} | {folder} | {what} |' not in spec:
-        yield 'SPEC.md chapter 8 has no row with this description'
+        yield 'SPEC.md 2.6 has no row with this description'
     file = ROOT / 'thumbs' / repo / f'{folder}.svg'
     if not file.exists():
         yield 'the picture is missing'

@@ -2,6 +2,7 @@
 
 before: judge the new data before it is committed (3.5), and drop it when too many posts are gone.
 after: judge the published page (3.6), put the last good version back when it is broken (3.7), and report in an issue (3.8).
+It hands the result to the next step, which looks for the cause (3.9) and stores the record (3.10).
 """
 import json, os, re, shutil, subprocess, sys, tempfile, time, urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -16,6 +17,8 @@ DATA = ['contributions.json', 'recent.json', 'notes.json', 'excerpts.json']
 RESTORED = ['SPEC.md', 'index.html', 'manifest.json', 'thumbs', *DATA, 'scripts/contributions.py']
 GOOD = 'passed'  # the tag on the last commit that passed C4 and C9
 LABEL = 'operations'
+NAMES = {'C1': 'daily update time', 'C2': 'age of the data', 'C3': 'response time', 'C4': 'publishing time', 'C5': 'loss of posts',
+         'C6': 'posts without an excerpt', 'C7': 'folders without a card', 'C8': 'Claude token expiry', 'C9': 'drawn page', 'C10': 'failed steps'}
 PAUSE = int(os.environ.get('PAUSE', 20))  # seconds between two looks
 
 
@@ -38,6 +41,17 @@ def read_spec():
     if list(limits) != [f'C{i}' for i in range(1, 11)]:
         raise RuntimeError('OPERATIONS-SPEC.md chapter 4 must list C1 to C10')
     return limits, date.fromisoformat(re.search(r'^\| Claude 토큰 만료일 \| (\S+) \|$', text, re.M)[1])
+
+
+def level(task):
+    """How far the task may go on its own: L1, L2 or L3 (3.11)."""
+    return re.search(rf'^\| {task} \| (L[123]) \|', (ROOT / 'OPERATIONS-SPEC.md').read_text(encoding='utf-8'), re.M)[1]
+
+
+def versions():
+    """The Version of SPEC.md and that of OPERATIONS-SPEC.md."""
+    return (int(re.search(r'페이지 \| Version (\d+) \|', (ROOT / 'SPEC.md').read_text(encoding='utf-8'))[1]),
+            int(re.search(r'운영 SPEC Version \| (\d+) \|', (ROOT / 'OPERATIONS-SPEC.md').read_text(encoding='utf-8'))[1]))
 
 
 def posts(data):
@@ -203,24 +217,26 @@ def judge(limits, expires):
 
 
 def roll_back(limits):
-    """Put the page of the last good commit back in a new commit. Returns what was done."""
+    """Put the page of the last good commit back in a new commit. Returns what was done, in Korean and English, and whether the page then passed."""
+    if level('되돌리기') == 'L3':
+        return '승인이 필요해 되돌리지 않음', 'not put back: needs approval', None
     tested = git('rev-parse', 'HEAD')
     git('fetch', '-q', 'origin', 'main', '--tags', '--force')
     if not git('tag', '-l', GOOD):
-        return '되돌릴 commit이 없어 되돌리지 않음'
+        return '되돌릴 commit이 없어 되돌리지 않음', 'not put back: no good version yet', None
     if git('diff', '--name-only', tested, 'origin/main', '--', *RESTORED):
-        return '검사하는 사이에 새 내용이 올라와 되돌리지 않음'
+        return '검사하는 사이에 새 내용이 올라와 되돌리지 않음', 'not put back: newer content arrived', None
     if not git('diff', '--name-only', GOOD, tested, '--', *RESTORED):
-        return '마지막 합격 상태와 내용이 같아 되돌리지 않음'
+        return '마지막 합격 상태와 내용이 같아 되돌리지 않음', 'not put back: same as the last good version', None
     git('merge', '-q', '--ff-only', 'origin/main')
     git('checkout', GOOD, '--', *RESTORED)
     good = git('rev-parse', '--short', GOOD)
     git('commit', '-q', '-m', f'Put back the last page that passed the checks ({good})')
     git('push', '-q', 'origin', 'HEAD:main')
     run('gh', 'api', '-X', 'POST', f'repos/{REPO}/pages/builds')
-    if wait_published(limits['C4'][2][0]) is not None and (again := check_drawing(limits['C9'][2]))[0]:
-        return f'{good}의 내용으로 되돌렸고, 다시 검사해 합격함'
-    return f'{good}의 내용으로 되돌렸지만 아직 불합격임. 직접 확인해야 함'
+    if wait_published(limits['C4'][2][0]) is not None and check_drawing(limits['C9'][2])[0]:
+        return f'{good}의 내용으로 되돌렸고, 다시 검사해 합격함', f'put back {good}, which passed again', True
+    return f'{good}의 내용으로 되돌렸지만 아직 불합격임. 직접 확인해야 함', f'put back {good}, still broken', False
 
 
 def mark_good():
@@ -245,7 +261,7 @@ def report(limits, result, done):
     table = ['| # | 지표 | 한계값 | 측정값 | 대응 |', '|---|---|---|---|---|']
     table += [f'| {c} | {limits[c][0]} | {limits[c][1]} | {result[c][1].replace("|", "/")} | {limits[c][3]} |' for c in bad]
     text = '\n'.join(table + ([f'\n되돌리기: {done}'] if done else [])
-                     + [f'\n[실행 기록]({link}) · [합격 기준](https://github.com/{REPO}/blob/main/OPERATIONS-SPEC.md#4-합격-기준)'])
+                     + [f'\n[실행 기록]({link}) · [합격 기준](https://github.com/{REPO}/blob/main/OPERATIONS-SPEC.md#4-acceptance-criteria-합격-기준)'])
     if not found:
         gh('label', 'create', LABEL, '--force', '--color', 'c6613f', '--description', 'Failed operations checks')
         gh('issue', 'create', '--title', title, '--body', text, '--label', LABEL, '--assignee', OWNER)
@@ -256,19 +272,39 @@ def report(limits, result, done):
 
 def after(limits, expires):
     result = judge(limits, expires)
-    done = ''
+    done, response, verified = '', '', None
     if result['C4'][0]:
         if result['C9'][0]:
             mark_good()
         elif '되돌리기' in limits['C9'][3]:
             try:
-                done = roll_back(limits)
+                done, response, verified = roll_back(limits)
             except Exception as e:
-                done = f'되돌리지 못함 ({e})'
+                done, response = f'되돌리지 못함 ({e})', 'could not put the last good version back'
     for c, (good, seen) in result.items():
         print('ok  ' if good else 'FAIL', c, limits[c][0], '|', limits[c][1], '|', seen)
     print(done)
     report(limits, result, done)
+    hand_over(result, response, verified)
+
+
+def hand_over(result, response, verified):
+    """Give the record of this check to the next step, and say whether anything is new since the last record."""
+    log = json.loads((ROOT / 'log.json').read_text(encoding='utf-8'))
+    last = next((e['check'] for e in log if 'check' in e), {'failed': []})
+    bad = [{'id': c, 'name': NAMES[c], 'seen': result[c][1]} for c in result if not result[c][0]]
+    spec, operations = versions()
+    record = {'at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'spec': spec, 'operations': operations,
+              'passed': len(result) - len(bad), 'failed': bad}
+    if response:
+        record['response'] = response
+    if verified is not None:
+        record['verified'] = verified
+    changed = bool(response) or {f['id'] for f in bad} != {f['id'] for f in last['failed']}
+    if out := os.environ.get('GITHUB_OUTPUT'):
+        with open(out, 'a', encoding='utf-8') as file:
+            file.write(f"record={json.dumps(record, ensure_ascii=False)}\nchanged={'yes' if changed else 'no'}\n"
+                       f"diagnose={'yes' if changed and bad else 'no'}\n")
 
 
 if __name__ == '__main__':

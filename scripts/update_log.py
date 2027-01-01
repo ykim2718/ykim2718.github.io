@@ -1,8 +1,9 @@
-"""Add this run of the workflow, and the new versions of the page, to log.json (SPEC.md 6.5 and OPERATIONS-SPEC.md 3.4).
+"""Add this run of the workflow, and the new versions of the page, to log.json (SPEC.md 2.5 and OPERATIONS-SPEC.md 3.4).
 
 What a run changed is the difference between the data at BASE, where the run started, and the data now.
+With --check it adds the result of the operations checks to the entry of the run instead (3.10).
 """
-import json, os, re, subprocess
+import json, os, re, subprocess, sys
 from datetime import datetime, timezone
 
 from new_folders import ROOT, read_cards
@@ -85,15 +86,33 @@ def new_versions(after):
     return list(found.values())
 
 
-def store(entries):
-    log = json.loads(FILE.read_text(encoding='utf-8')) if FILE.exists() else []
-    log += entries + new_versions(max((e['version'] for e in log if e['kind'] == 'page'), default=0))
+def add_check(log, at, event, record, cause, changed):
+    """Put the record in the entry of this run. A run without an entry gets one only when the record says something new."""
+    if cause:
+        record = {**record, 'cause': cause}
+    entry = next((e for e in log if e['at'] == at and e['kind'] == KINDS[event]), None)
+    if entry:
+        entry['check'] = record
+    elif changed:
+        log.append({'at': at or record['at'], 'kind': KINDS[event], 'n': 0, 'changes': [], 'check': record})
+
+
+def read():
+    return json.loads(FILE.read_text(encoding='utf-8')) if FILE.exists() else []
+
+
+def store(log):
+    log += new_versions(max((e['version'] for e in log if e['kind'] == 'page'), default=0))
     log.sort(key=lambda e: e['at'], reverse=True)
     FILE.write_text(json.dumps(log[:KEEP], ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and '--check' in sys.argv:
+    log = read()
+    add_check(log, os.environ['AT'], os.environ['EVENT'], json.loads(os.environ['RECORD']), os.environ.get('CAUSE'), os.environ['CHANGED'] == 'yes')
+    store(log)
+elif __name__ == '__main__':
     failed = [name for step, name in STEPS.items() if os.environ[step] == 'failure']
     entry = run_entry(os.environ['AT'], os.environ['EVENT'], os.environ['BASE'], 'HEAD', failed)
     print(entry or 'nothing changed')
-    store([entry] if entry else [])
+    store(read() + ([entry] if entry else []))

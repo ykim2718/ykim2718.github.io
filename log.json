@@ -1,5 +1,11 @@
 [
  {
+  "at": "2027-01-01T17:42:28Z",
+  "kind": "page",
+  "version": 28,
+  "text": "Count interactive charts instead of figures under the calendar"
+ },
+ {
   "at": "2027-01-01T17:33:48Z",
   "kind": "page",
   "version": 27,

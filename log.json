@@ -1,5 +1,32 @@
 [
  {
+  "at": "2027-01-01T17:22:53Z",
+  "kind": "push",
+  "n": 22,
+  "changes": [
+   {
+    "text": "1 post changed",
+    "names": [
+     "Spec-Driven Operations (SDO)"
+    ]
+   },
+   {
+    "text": "1 excerpt written",
+    "names": []
+   },
+   {
+    "text": "20 contributions added",
+    "names": []
+   }
+  ]
+ },
+ {
+  "at": "2027-01-01T17:22:44Z",
+  "kind": "page",
+  "version": 26,
+  "text": "Change the title to yRocket's Engineering Praxis: Posts and Codes"
+ },
+ {
   "at": "2026-12-31T23:26:45Z",
   "kind": "push",
   "n": 9,

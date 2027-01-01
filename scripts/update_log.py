@@ -1,4 +1,4 @@
-"""Add this run of the workflow, and the new versions of the page, to log.json (SPEC.md 6.5 and 7.4).
+"""Add this run of the workflow, and the new versions of the page, to log.json (SPEC.md 6.5 and OPERATIONS-SPEC.md 3.4).
 
 What a run changed is the difference between the data at BASE, where the run started, and the data now.
 """

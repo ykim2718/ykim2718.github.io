@@ -6,7 +6,8 @@
 
 - `SPEC.md` 가 원본이고 코드는 그 결과다. 요청에 SPEC 이라는 말이 없어도 이 규칙을 따른다.
 - 순서: `SPEC.md` 를 읽는다 → 바뀔 내용을 `SPEC.md` 에 쓴다 → 코드를 `SPEC.md` 에 맞춘다 → `SPEC.md` 9장의 항목을 확인한다.
-- `SPEC.md` 와 코드를 같은 commit 에 넣는다.
+- 자동 갱신, 검사, 되돌리기, 알림을 바꿀 때는 `OPERATIONS-SPEC.md` 를 먼저 고친다.
+- SPEC 과 코드를 같은 commit 에 넣는다.
 - `index.html` 을 고치면 Version 을 1 올리고 Updated 시각을 바꾼다. 예외는 `SPEC.md` 1장을 따른다.
 - 자세한 작업 순서는 `.claude/skills/spec-driven-operation/SKILL.md` 에 있다.
 

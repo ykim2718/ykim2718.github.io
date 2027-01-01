@@ -4,10 +4,11 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [index.html, scripts/contributions.py, .github/workflows/contributions.yml]
+    paths: [index.html, OPERATIONS-SPEC.md, scripts/contributions.py, scripts/check_operations.py, .github/workflows/contributions.yml]
 permissions:
   contents: write
   pages: write
+  issues: write
 concurrency: contributions
 jobs:
   update:
@@ -16,6 +17,7 @@ jobs:
     outputs: # where the run started, for the log
       base: ${{ steps.start.outputs.base }}
       at: ${{ steps.start.outputs.at }}
+      held: ${{ steps.before.outputs.held }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -27,6 +29,11 @@ jobs:
       - run: python3 scripts/contributions.py
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Check before publishing
+        id: before
+        run: python3 scripts/check_operations.py before
+        env:
+          EVENT: ${{ github.event_name }}
       - name: Commit and publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -150,3 +157,24 @@ jobs:
           git pull --rebase
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+  verify: # check the published page against OPERATIONS-SPEC.md, put back the last good one when it is broken, and report
+    needs: [update, cards, excerpts, log]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 scripts/check_operations.py after
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HELD: ${{ needs.update.outputs.held }}
+          UPDATE: ${{ needs.update.result }}
+          CARDS: ${{ needs.cards.result }}
+          EXCERPTS: ${{ needs.excerpts.result }}
+          LOG: ${{ needs.log.result }}

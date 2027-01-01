@@ -1,4 +1,4 @@
-"""Add a card for each new folder (SPEC.md 7.2): Claude writes the description and draws the picture, this script checks and stores them.
+"""Add a card for each new folder (OPERATIONS-SPEC.md 3.2): Claude writes the description and draws the picture, this script checks and stores them.
 
 Claude gets no tools. It sees only the text sent to it and answers with text, so a note cannot make it run or read anything.
 With an argument such as AIML/EDA it tries that folder and shows the result without storing it.

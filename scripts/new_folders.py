@@ -1,4 +1,4 @@
-"""List the folders that have no card yet, and check the cards that exist (SPEC.md 7.2 and 8).
+"""List the folders that have no card yet, and check the cards that exist (SPEC.md 8 and OPERATIONS-SPEC.md 3.2).
 
 Uses git only, so it runs without a key. Exits with 1 when a card breaks a rule.
 """

@@ -1,4 +1,4 @@
-"""Decide whether the daily update starts now (SPEC.md 7.1). daily.yml runs this every hour."""
+"""Decide whether the daily update starts now (OPERATIONS-SPEC.md 3.1). daily.yml runs this every hour."""
 import json, os, time
 from datetime import datetime, timezone
 from pathlib import Path

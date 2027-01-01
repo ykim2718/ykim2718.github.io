@@ -1,4 +1,4 @@
-"""Keep excerpts.json up to date: an English excerpt of about 50 words for every note (SPEC.md 6.4 and 7.3).
+"""Keep excerpts.json up to date: an English excerpt of about 50 words for every note (SPEC.md 6.4 and OPERATIONS-SPEC.md 3.3).
 
 Claude gets no tools. It sees only the notes sent to it and answers with text, so a note cannot make it run or read anything.
 With --count it only prints how many notes need an excerpt.

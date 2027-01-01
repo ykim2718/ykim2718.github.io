@@ -1,5 +1,11 @@
 [
  {
+  "at": "2027-01-01T18:26:51Z",
+  "kind": "page",
+  "version": 33,
+  "text": "Show the operations checks, their causes and responses in the Log window"
+ },
+ {
   "at": "2027-01-01T18:00:11Z",
   "kind": "page",
   "version": 32,

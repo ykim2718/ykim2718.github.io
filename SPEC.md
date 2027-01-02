@@ -4,7 +4,7 @@
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 35 |
+| 이 SPEC이 기술하는 페이지 | Version 36 |
 | SPEC 작성일 | 2026-12-31 |
 
 이 문서는 spec의 네 요소로 구성한다.
@@ -240,7 +240,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, SandBox4Python, Math의 7개다. 
 | 항목 | 내용 |
 |---|---|
 | 제목 (브라우저 탭 제목도 같음) | yRocket's Engineering Praxis: Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 35 \| Created 2026-12-30 \| Updated 2027-01-02 12:54 AM CST` |
+| 버전 줄 (제목 바로 밑) | `Version 36 \| Created 2026-12-30 \| Updated 2027-01-02 1:09 AM CST` |
 | `Log` 버튼 | 제목과 같은 줄의 오른쪽 끝. 누르면 업데이트 기록(3.1.8)이 뜬다 |
 | 소개 | Posts and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
@@ -357,11 +357,11 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 실행 현황 | 기록보다 위에 `Runs in the last 3 days` 구역을 둔다. 오늘부터 3일을 하루씩, 작업별로 실행됐는지와 안 됐는지를 보인다. 창을 열 때 GitHub의 공개 실행 목록을 직접 읽으므로, 작업이 아예 실행되지 않은 것도 나온다. 못 읽으면 `The runs could not be loaded from GitHub.` |
 | 실행 현황: `Hourly Check` | 지난 정각마다 그 시각부터 1시간 안에 시작한 예약 실행이 있으면 실행된 것으로 센다. 예: `2 of 9 ran`, `Did not run: 1 AM to 3 AM, 5 AM`. 진행 중인 시간은 실행된 경우에만 센다. 이 작업이 생긴 2027-01-01 12 PM부터 센다 |
 | 실행 현황: `Homepage Update` | 그날 예약 갱신을 `ran at 4:00 AM`, `did not run`, 아직이면 `due at 4:00 AM`으로 쓴다. 4:30 AM 뒤에 시작했으면 `late`, 실패했으면 실패한 단계를 붙인다. 그 밖의 실행은 수와 마지막 시각, 실패한 수를 쓴다 |
-| 종류 | `Scheduled` 매일 정해진 시각의 예약 작업, `Manual` 손으로 실행한 작업, `After page update` 페이지를 고쳐 올린 직후의 자동 작업, `Page update` 페이지 자체의 새 버전. `Scheduled`만 색을 채워 구별한다 |
+| 이름표 | `Homepage Update (daily)` 매일 정해진 시각의 예약 작업, `Homepage Update (after new version)` 페이지를 고쳐 올린 직후의 자동 작업, `Homepage Update (manual)` 손으로 실행한 작업, `New version` 페이지 자체의 새 버전. `Homepage Update (daily)`만 색을 채워 구별한다 |
 | 시각 | 미국 중부 시각. 예: `2026-12-31 4:00 AM CST` |
-| 항목 수 | `Page update`가 아닌 기록에 `7 items`처럼 바뀐 항목의 합계를 쓴다. 없으면 `No changes` |
-| 내용 | 종류별 수와 이름. 예: `2 posts changed: <제목>, <제목>`. 이름은 10개까지 쓰고 나머지는 `and 3 more`로 쓴다. `Page update`는 `Version 20: <바뀐 내용>`이다 |
-| 갱신 결과 | `Page update`가 아닌 기록에 쓴다. 모든 단계가 끝났으면 `Update succeeded`, 아니면 실패한 단계를 `Failed: excerpts`처럼 쓴다. 운영 검사의 합격 여부와는 별개다 |
+| 항목 수 | `New version`이 아닌 기록에 `7 items`처럼 바뀐 항목의 합계를 쓴다. 없으면 `No changes` |
+| 내용 | 종류별 수와 이름. 예: `2 posts changed: <제목>, <제목>`. 이름은 10개까지 쓰고 나머지는 `and 3 more`로 쓴다. `New version`은 `Version 20: <바뀐 내용>`이다 |
+| 갱신 결과 | `New version`이 아닌 기록에 쓴다. 모든 단계가 끝났으면 `Update succeeded`, 아니면 실패한 단계를 `Failed: excerpts`처럼 쓴다. 운영 검사의 합격 여부와는 별개다 |
 | 운영 검사 | 검사 결과가 있는 기록에 `Checks: 9 of 10 passed \| SPEC 33, operations SPEC 2`를 쓴다. 불합격은 실패와 같은 색으로 쓴다. 매일 갱신의 완료 시각은 `Late: daily update finished at 16:53, due by 04:30`, 아직 안 끝났으면 `Late: daily update not finished, due by 04:30`이다. 나머지는 `Failed checks: response time`처럼 이름을 쓴다. `C1` 같은 기준 번호는 쓰지 않는다. 그 밑에 `Cause:`와 `Response:`를 있는 것만 쓴다 |
 | 데이터를 못 읽을 때 | `The log could not be loaded.` |
 
@@ -455,3 +455,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 33 | `Log` 창에 운영 검사의 결과, 원인, 대응 표시. 이 문서를 spec의 네 요소로 다시 구성 |
 | 34 | `Log` 창에 `Hourly Check`와 `Homepage Update`가 실행됐는지 표시. 갱신 결과와 검사 측정값 표시 |
 | 35 | `Log` 창에서 검사 번호를 빼고, 늦은 갱신을 끝난 시각과 기한으로 표시 |
+| 36 | `Log` 창의 이름표를 `Homepage Update (daily)`, `(after new version)`, `(manual)`과 `New version`으로 변경 |

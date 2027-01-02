@@ -115,7 +115,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <div class="hd"><h1>yRocket's Engineering Praxis: Posts and Codes</h1><button id="logb" type="button" aria-haspopup="dialog">Log</button></div>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 35 | Created 2026-12-30 | Updated 2027-01-02 12:54 AM CST</p>
+<p id="ver">Version 36 | Created 2026-12-30 | Updated 2027-01-02 1:09 AM CST</p>
 <p>Posts and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
@@ -254,7 +254,7 @@ const keep=()=>{if(docs.firstChild)history.replaceState({y:scrollY,cards:[...doc
 addEventListener('pagehide',keep);
 document.addEventListener('click',e=>{if(e.target.closest('a'))keep()});
 // The Log button opens log.json: the runs that update the data, and the versions of this page.
-const log=document.getElementById('log'), KIND={scheduled:'Scheduled',manual:'Manual',push:'After page update',page:'Page update'};
+const log=document.getElementById('log'), KIND={scheduled:'Homepage Update (daily)',manual:'Homepage Update (manual)',push:'Homepage Update (after new version)',page:'New version'};
 const when=t=>{const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).formatToParts(new Date(t)).forEach(x=>p[x.type]=x.value);return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} ${p.dayPeriod} ${p.timeZoneName}`};
 // The result of the operations checks of a run.
 const late=f=>f.id==='C1', due=f=>`Late: daily update ${/^\d/.test(f.seen)?'finished at '+f.seen:'not finished'}, due by ${f.due||'04:30'}`;

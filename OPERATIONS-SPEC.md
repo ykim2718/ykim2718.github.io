@@ -4,7 +4,7 @@
 |---|---|
 | 운영 대상 | https://ykim2718.github.io/ |
 | 개발 SPEC | `SPEC.md`. 대상 Version은 `SPEC.md` 머리 표의 Version이며, 게시된 페이지와 같은지 C4로 검사한다 |
-| 운영 SPEC Version | 3 |
+| 운영 SPEC Version | 4 |
 | 작성일 | 2027-01-01 |
 | Claude 토큰 만료일 | 2027-12-30 |
 | 근거 | [Spec-Driven Operations (SDO)](https://github.com/ykim2718/AIML/blob/main/AIOps/Spec-Driven-Development/spec-driven-operations-ko.md) |
@@ -56,7 +56,7 @@
 
 | 항목 | 규칙 |
 |---|---|
-| 작업 이름 | Update the start page data |
+| 작업 이름 | `Homepage Update` (`contributions.yml`). 매시 정각에 시작할 때인지 확인하는 작업은 `Hourly Check` (`daily.yml`) |
 | 매일 실행 | Austin 시각 04:00. 여름과 겨울 모두 같은 시각이다. GitHub의 예약은 몇 시간씩 늦거나 빠지므로 `daily.yml`이 매시 정각(하루 24번)에 깨어나 `scripts/daily.py`로 정한다. 04:00까지 1시간이 안 남았으면 기다렸다가 04:00에 시작한다. 04:00이 지났는데 그날 예약 갱신이 `log.json`에 없거나 데이터 갱신에 실패했으면 바로 시작한다. 이때 먼저 시작한 갱신이 아직 진행 중이면 시작하지 않는다. 나머지는 아무것도 하지 않고 끝낸다 |
 | 그 밖의 실행 | 수동 실행, 그리고 `index.html`, `OPERATIONS-SPEC.md`, `scripts/contributions.py`, `scripts/check_operations.py`, `scripts/diagnose_operations.py`, `scripts/daily.py`, 작업 파일이 `main`에 올라올 때 |
 | 갱신 대상 | `contributions.json`, `recent.json`, `notes.json`. 게시하기 전에 3.5의 검사를 한다 |
@@ -106,7 +106,7 @@
 | 실행 | 3.1에서 데이터를 만든 뒤, commit하기 전 |
 | 검사 | C5 |
 | 불합격일 때 | 새 데이터를 버리고 기존 데이터를 그대로 둔다. 나머지 단계는 계속한다 |
-| 승인 | 글을 일부러 많이 지웠으면 담당자가 GitHub의 Actions 화면에서 `Update the start page data`를 수동으로 실행한다. 수동 실행은 승인으로 보고 C5를 적용하지 않는다 |
+| 승인 | 글을 일부러 많이 지웠으면 담당자가 GitHub의 Actions 화면에서 `Homepage Update`를 수동으로 실행한다. 수동 실행은 승인으로 보고 C5를 적용하지 않는다 |
 
 ### 3.6 게시 후 검사
 
@@ -201,3 +201,4 @@ L1은 정해진 대응을 코드로 실행한다. L2는 정해진 범위에서 C
 | 1 | `SPEC.md` 7장에서 운영 절차를 옮기고, 합격 기준, 게시 전후 검사, 되돌리기, 알림을 추가 |
 | 2 | 운영 기록, 작업별 자율 수준, Claude의 원인 분석과 SPEC 수정 제안을 추가. 이 문서를 spec의 네 요소로 다시 구성 |
 | 3 | 매일 갱신을 확인하는 시각을 매시 37분에서 매시 정각으로 변경. 진행 중인 갱신이 있으면 다시 시작하지 않음 |
+| 4 | 작업 이름을 `Hourly Check`와 `Homepage Update`로 변경 |

@@ -1,4 +1,4 @@
-name: Update the start page data
+name: Homepage Update
 on:
   workflow_call: # every day at 4:00 AM in Austin, from daily.yml
   workflow_dispatch:

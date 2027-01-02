@@ -1,4 +1,4 @@
-name: Start the daily update
+name: Hourly Check
 # GitHub starts scheduled runs hours late or not at all. So this wakes every hour, and scripts/daily.py decides:
 # wait for 4:00 AM in Austin, catch up when that was missed, or do nothing.
 on:

@@ -4,7 +4,7 @@
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 36 |
+| 이 SPEC이 기술하는 페이지 | Version 37 |
 | SPEC 작성일 | 2026-12-31 |
 
 이 문서는 spec의 네 요소로 구성한다.
@@ -139,7 +139,8 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, SandBox4Python, Math의 7개다. 
 - 최신 300건만 둔다.
 - 운영 검사의 결과는 그 실행의 기록에 `check`로 넣는다. `OPERATIONS-SPEC.md` 3.10을 따른다.
 - `check`의 형식: `{at, spec, operations, passed, failed: [{id, name, seen, due}], cause, response, verified}`. `name`, `cause`, `response`는 영어다. `due`는 `OPERATIONS-SPEC.md` 4장 C1의 한계 시각이며 C1에만 있다. 없는 옛 기록은 `04:30`으로 본다. `verified`는 되돌린 뒤의 검사에 합격했는지이며, 되돌리지 않았으면 없다
-- 형식: `[{at, kind, n, changes: [{text, names}], failed, check}]`, 최신순. 새 버전은 `{at, kind: "page", version, text}`
+- `by`는 매일 갱신을 시작시킨 쪽이다: `claude`, `github`, `person`. `kind`가 `scheduled`인 기록에만 있고, 없는 옛 기록은 `github`로 본다
+- 형식: `[{at, kind, by, n, changes: [{text, names}], failed, check}]`, 최신순. 새 버전은 `{at, kind: "page", version, text}`
 
 ### 2.6 폴더 카드 목록
 
@@ -240,7 +241,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, SandBox4Python, Math의 7개다. 
 | 항목 | 내용 |
 |---|---|
 | 제목 (브라우저 탭 제목도 같음) | yRocket's Engineering Praxis: Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 36 \| Created 2026-12-30 \| Updated 2027-01-02 1:09 AM CST` |
+| 버전 줄 (제목 바로 밑) | `Version 37 \| Created 2026-12-30 \| Updated 2027-01-02 1:21 AM CST` |
 | `Log` 버튼 | 제목과 같은 줄의 오른쪽 끝. 누르면 업데이트 기록(3.1.8)이 뜬다 |
 | 소개 | Posts and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
@@ -355,9 +356,10 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 |---|---|
 | 창 제목 | `Update log`. 그 밑에 `Scheduled runs start every day at 4:00 AM in Austin.` |
 | 실행 현황 | 기록보다 위에 `Runs in the last 3 days` 구역을 둔다. 오늘부터 3일을 하루씩, 작업별로 실행됐는지와 안 됐는지를 보인다. 창을 열 때 GitHub의 공개 실행 목록을 직접 읽으므로, 작업이 아예 실행되지 않은 것도 나온다. 못 읽으면 `The runs could not be loaded from GitHub.` |
-| 실행 현황: `Hourly Check` | 지난 정각마다 그 시각부터 1시간 안에 시작한 예약 실행이 있으면 실행된 것으로 센다. 예: `2 of 9 ran`, `Did not run: 1 AM to 3 AM, 5 AM`. 진행 중인 시간은 실행된 경우에만 센다. 이 작업이 생긴 2027-01-01 12 PM부터 센다 |
+| 실행 현황: `Hourly Check by GitHub` | 지난 정각마다 그 시각부터 1시간 안에 시작한 예약 실행이 있으면 실행된 것으로 센다. 예: `2 of 9 ran`, `Did not run: 1 AM to 3 AM, 5 AM`. 진행 중인 시간은 실행된 경우에만 센다. 이 작업이 생긴 2027-01-01 12 PM부터 센다 |
+| 실행 현황: `Hourly Check by Claude` | Claude 예약 작업이 시작시킨 그날 3 AM 이후의 첫 실행. `ran at 3:50 AM`에 결과를 붙인다. 이 실행이 그날 갱신을 시작했으면 `started the update`, 다른 실행이 이미 했으면 `already updated, nothing to do`, 진행 중이면 `in progress`, 끝났는데 그날 갱신이 없으면 `no update recorded`. 아직이면 `due at 4:00 AM`, 4:30 AM이 지나도 없으면 `Did not run`. 2027-01-02부터 보인다 |
 | 실행 현황: `Homepage Update` | 그날 예약 갱신을 `ran at 4:00 AM`, `did not run`, 아직이면 `due at 4:00 AM`으로 쓴다. 4:30 AM 뒤에 시작했으면 `late`, 실패했으면 실패한 단계를 붙인다. 그 밖의 실행은 수와 마지막 시각, 실패한 수를 쓴다 |
-| 이름표 | `Homepage Update (daily)` 매일 정해진 시각의 예약 작업, `Homepage Update (after new version)` 페이지를 고쳐 올린 직후의 자동 작업, `Homepage Update (manual)` 손으로 실행한 작업, `New version` 페이지 자체의 새 버전. `Homepage Update (daily)`만 색을 채워 구별한다 |
+| 이름표 | `Homepage Update (daily, by Claude)`와 `Homepage Update (daily, by GitHub)` 매일 정해진 시각의 갱신과 이를 시작시킨 쪽(사람이 `Hourly Check`를 실행했으면 `daily, by hand`), `Homepage Update (after new version)` 페이지를 고쳐 올린 직후의 자동 작업, `Homepage Update (manual)` 손으로 실행한 작업, `New version` 페이지 자체의 새 버전. 매일 갱신만 색을 채워 구별한다 |
 | 시각 | 미국 중부 시각. 예: `2026-12-31 4:00 AM CST` |
 | 항목 수 | `New version`이 아닌 기록에 `7 items`처럼 바뀐 항목의 합계를 쓴다. 없으면 `No changes` |
 | 내용 | 종류별 수와 이름. 예: `2 posts changed: <제목>, <제목>`. 이름은 10개까지 쓰고 나머지는 `and 3 more`로 쓴다. `New version`은 `Version 20: <바뀐 내용>`이다 |
@@ -456,3 +458,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 34 | `Log` 창에 `Hourly Check`와 `Homepage Update`가 실행됐는지 표시. 갱신 결과와 검사 측정값 표시 |
 | 35 | `Log` 창에서 검사 번호를 빼고, 늦은 갱신을 끝난 시각과 기한으로 표시 |
 | 36 | `Log` 창의 이름표를 `Homepage Update (daily)`, `(after new version)`, `(manual)`과 `New version`으로 변경 |
+| 37 | 매일 갱신을 누가 시작했는지(Claude, GitHub) `Log` 창에 표시 |

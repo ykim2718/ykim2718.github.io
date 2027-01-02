@@ -1,6 +1,8 @@
 name: Homepage Update
 on:
   workflow_call: # every day at 4:00 AM in Austin, from daily.yml
+    inputs:
+      by: {type: string} # who started the daily update: claude, github or person
   workflow_dispatch:
   push:
     branches: [main]
@@ -11,6 +13,9 @@ permissions:
   issues: write
   actions: read # the logs of failed steps
 concurrency: contributions
+env: # a daily update counts as scheduled, whoever started it
+  EVENT: ${{ inputs.by && 'schedule' || github.event_name }}
+  BY: ${{ inputs.by }}
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -33,8 +38,6 @@ jobs:
       - name: Check before publishing
         id: before
         run: python3 scripts/check_operations.py before
-        env:
-          EVENT: ${{ github.event_name }}
       - name: Commit and publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -142,7 +145,6 @@ jobs:
         env:
           BASE: ${{ needs.update.outputs.base }}
           AT: ${{ needs.update.outputs.at }}
-          EVENT: ${{ github.event_name }}
           UPDATE: ${{ needs.update.result }}
           CARDS: ${{ needs.cards.result }}
           EXCERPTS: ${{ needs.excerpts.result }}
@@ -212,7 +214,6 @@ jobs:
         run: python3 scripts/update_log.py --check
         env:
           AT: ${{ needs.update.outputs.at }}
-          EVENT: ${{ github.event_name }}
           CAUSE: ${{ steps.cause.outputs.cause }}
           CHANGED: ${{ needs.verify.outputs.changed }}
       - name: Commit and publish

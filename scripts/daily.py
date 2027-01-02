@@ -20,12 +20,12 @@ def decide(now, log):
 
 
 def running():
-    """Whether an earlier run of daily.yml is still updating. It writes log.json only near its end."""
-    url = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/daily.yml/runs?status=in_progress"
+    """Whether an earlier run of daily.yml is still on the daily update. It writes log.json only near its end."""
+    url = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/daily.yml/runs?per_page=30"
     request = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN']})
     try:
         with urllib.request.urlopen(request, timeout=40) as r:
-            return any(str(run['id']) != os.environ['GITHUB_RUN_ID'] for run in json.load(r)['workflow_runs'])
+            return any(run['id'] < int(os.environ['GITHUB_RUN_ID']) and run['status'] != 'completed' and run['event'] != 'push' for run in json.load(r)['workflow_runs'])
     except Exception as e:  # updating twice is better than not at all
         print(f'::warning::could not look for other runs: {e}', flush=True)
         return False

@@ -1,9 +1,13 @@
 name: Hourly Check
+run-name: Hourly Check by ${{ github.event_name == 'schedule' && 'GitHub' || inputs.by == 'claude' && 'Claude' || 'hand' }}
 # GitHub starts scheduled runs hours late or not at all. So this wakes every hour, and scripts/daily.py decides:
 # wait for 4:00 AM in Austin, catch up when that was missed, or do nothing.
 on:
   schedule:
     - cron: '0 * * * *'
+  workflow_dispatch: # a Claude scheduled task does this every day just before 4:00 AM
+    inputs:
+      by: {type: choice, options: [person, claude], default: person, description: Who starts it}
   push:
     branches: [main]
     paths: [.github/workflows/daily.yml, scripts/daily.py]
@@ -16,9 +20,7 @@ jobs:
   wait:
     runs-on: ubuntu-latest
     timeout-minutes: 75
-    concurrency: # one waiting run is enough
-      group: daily-wait
-      cancel-in-progress: true
+    concurrency: daily-wait # one decides at a time, and the next one sees what it started
     outputs:
       due: ${{ steps.decide.outputs.due }}
     steps:
@@ -34,4 +36,6 @@ jobs:
     needs: wait
     if: needs.wait.outputs.due == 'yes'
     uses: ./.github/workflows/contributions.yml
+    with:
+      by: ${{ github.event_name == 'schedule' && 'github' || inputs.by }}
     secrets: inherit

@@ -63,12 +63,17 @@ def changes(base, head):
     return [row for row in rows if row[0]]
 
 
+def started_by(event):
+    """Who started a daily update: claude, github or person."""
+    return {'by': os.environ.get('BY') or 'github'} if event == 'schedule' else {}
+
+
 def run_entry(at, event, base, head, failed):
     """The entry of one run, or None for a run after a push that changed nothing."""
     rows = changes(base, head)
     if event == 'push' and not rows and not failed:
         return None
-    entry = {'at': at, 'kind': KINDS[event], 'n': sum(row[0] for row in rows),
+    entry = {'at': at, 'kind': KINDS[event], **started_by(event), 'n': sum(row[0] for row in rows),
              'changes': [{'text': f"{n} {thing}{'' if n == 1 else 's'} {what}", 'names': names[:NAMES]} for n, thing, what, names in rows]}
     return {**entry, 'failed': failed} if failed else entry
 
@@ -94,7 +99,7 @@ def add_check(log, at, event, record, cause, changed):
     if entry:
         entry['check'] = record
     elif changed:
-        log.append({'at': at or record['at'], 'kind': KINDS[event], 'n': 0, 'changes': [], 'check': record})
+        log.append({'at': at or record['at'], 'kind': KINDS[event], **started_by(event), 'n': 0, 'changes': [], 'check': record})
 
 
 def read():

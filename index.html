@@ -102,8 +102,9 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 #log i{font-style:normal;font-size:13px;line-height:1.4;border:1px solid var(--line);border-radius:15px;padding:2px 10px}
 #log i.s{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 #log time{font-size:14px;color:var(--mute)}#log b{font-size:15px;font-weight:600;margin-left:auto}
+#runs{margin:14px 22px 2px;background:var(--card);border-radius:14px;padding:12px 16px}#runs h3{font-size:16px;margin:0}#runs h4{font-size:14px;font-weight:600;margin:10px 0 0;font-variant-numeric:tabular-nums}#runs p{color:var(--ink)}#runs p span{color:var(--mute)}#runs .f{color:#c00000;font-weight:600}
 #log li p{color:var(--ink)}#log li p span{color:var(--mute)}#log li .f{color:#c00000;font-weight:600}
-@media (prefers-color-scheme:dark){#log li .f{color:#ff9a9a}}
+@media (prefers-color-scheme:dark){#log li .f,#runs .f{color:#ff9a9a}}
 [hidden]{display:none!important}
 @media(max-width:1000px){#top{grid-template-columns:repeat(2,minmax(0,1fr))}#new li{flex-direction:column;gap:6px}}
 @media(max-width:600px){#top{grid-template-columns:1fr}#cal{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}#yr{display:flex;align-items:center;gap:14px}#sum{margin:0}#tot{font-size:11.5px;letter-spacing:-.01em}.sc{padding-bottom:12px}main,header{padding-left:16px;padding-right:16px}header{padding-top:32px}h1{font-size:34px}.g{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.c.o{grid-template-columns:1fr;gap:12px;padding:14px}.c.o .h img{width:130px}li{flex-direction:column;gap:6px}.l span{padding-left:0}}
@@ -114,7 +115,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <div class="hd"><h1>yRocket's Engineering Praxis: Posts and Codes</h1><button id="logb" type="button" aria-haspopup="dialog">Log</button></div>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 33 | Created 2026-12-30 | Updated 2027-01-01 12:20 PM CST</p>
+<p id="ver">Version 34 | Created 2026-12-30 | Updated 2027-01-02 12:51 AM CST</p>
 <p>Posts and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
@@ -129,7 +130,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <div id="docs"></div>
 <footer>Every post opens on GitHub.<span id="listed"></span><span id="asof"></span></footer>
 </main>
-<dialog id="log" aria-labelledby="logt"><div class="hd"><div><h2 id="logt">Update log</h2><p>Scheduled runs start every day at 4:00 AM in Austin.</p></div><button type="button">Close</button></div><ol></ol></dialog>
+<dialog id="log" aria-labelledby="logt"><div class="hd"><div><h2 id="logt">Update log</h2><p>Scheduled runs start every day at 4:00 AM in Austin.</p></div><button type="button">Close</button></div><section id="runs"></section><ol></ol></dialog>
 <script>
 const OWNER='ykim2718';
 // Description of each folder card, by repository. scripts/contributions.py reads the repositories and folders from here.
@@ -257,15 +258,38 @@ const log=document.getElementById('log'), KIND={scheduled:'Scheduled',manual:'Ma
 const when=t=>{const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).formatToParts(new Date(t)).forEach(x=>p[x.type]=x.value);return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} ${p.dayPeriod} ${p.timeZoneName}`};
 // The result of the operations checks of a run.
 const checked=c=>[$('p',{textContent:`Checks: ${c.passed} of ${c.passed+c.failed.length} passed | SPEC ${c.spec}, operations SPEC ${c.operations}`}),
- ...c.failed.length?[$('p',{className:'f',textContent:'Failed checks: '+c.failed.map(f=>f.id+' '+f.name).join(', ')})]:[],
+ ...c.failed.length?[$('p',{className:'f',textContent:'Failed checks: '+c.failed.map(f=>`${f.id} ${f.name}`+(f.seen==='아직 안 함'?' (not yet)':/^[ -~]+$/.test(f.seen)?` (${f.seen})`:'')).join(', ')})]:[],
  ...['cause','response'].filter(k=>c[k]).map(k=>$('p',{},k[0].toUpperCase()+k.slice(1),$('span',{textContent:': '+c[k]})))];
 const line=({text,names})=>{const more=parseInt(text)-names.length;return $('p',{},text,...names.length?[$('span',{textContent:': '+names.join(', ')+(more>0?` and ${more} more`:'')})]:[])};
+// Whether the two workflows ran. GitHub lists only the runs that started, so the hours without one are worked out here.
+const HOUR=36e5, FIRST=Date.parse('2027-01-01T18:00:00Z'), runs=document.getElementById('runs');
+const part=(t,o)=>new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',...o}).format(new Date(t));
+const day=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:'America/Chicago'}), hour=t=>part(t,{hour:'numeric'}), clock=t=>part(t,{hour:'numeric',minute:'2-digit'});
+const hours=H=>{const G=[];H.forEach(h=>{const g=G.at(-1);g&&h-g[1]===HOUR?g[1]=h:G.push([h,h])});return G.map(([a,b])=>a===b?hour(a):`${hour(a)} to ${hour(b)}`).join(', ')};
+const list=(file,q)=>fetch(`https://api.github.com/repos/${OWNER}/${OWNER}.github.io/actions/workflows/${file}/runs?per_page=100&${q}`).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>j.workflow_runs.map(x=>({at:Date.parse(x.created_at),bad:x.status==='completed'&&!['success','cancelled'].includes(x.conclusion),open:x.status!=='completed'})));
+const job=(name,good,bad)=>[...good.length?[$('p',{},name+': ',$('span',{textContent:good.join(' | ')}))]:[],...bad.map((t,i)=>$('p',{className:'f',textContent:(good.length||i?'':name+': ')+t}))];
+const drawRuns=async j=>{
+ const now=Date.now(), days=[...new Set(Array.from({length:60},(_,i)=>day(now-i*HOUR)))].slice(0,3), since=new Date(now-73*HOUR).toISOString().slice(0,19)+'Z';
+ const [checks,others]=await Promise.all([list('daily.yml','event=schedule&created=>='+since),list('contributions.yml','created=>='+since)]);
+ const daily=(await j).filter(e=>e.kind==='scheduled').map(e=>({at:Date.parse(e.at),failed:e.failed}));
+ runs.replaceChildren($('h3',{textContent:'Runs in the last 3 days'}),...days.flatMap(d=>{
+  const started=new Map(checks.map(c=>[Math.floor(c.at/HOUR)*HOUR,c])), this_=Math.floor(now/HOUR)*HOUR;
+  const slots=Array.from({length:74},(_,i)=>this_-(73-i)*HOUR).filter(h=>h>=FIRST&&day(h)===d&&(h<this_||started.has(h)));
+  const missed=slots.filter(h=>!started.has(h)), broke=slots.filter(h=>started.get(h)?.bad);
+  const e=daily.find(x=>day(x.at)===d), mins=t=>{const [h,m]=part(t,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).split(':');return h*60+ +m}, more=others.filter(x=>day(x.at)===d), lost=more.filter(x=>x.bad).length;
+  const due=!e&&d===days[0];
+  return [$('h4',{textContent:d}),
+   ...job('Hourly Check',[slots.length?`${slots.length-missed.length} of ${slots.length} ran`:d<day(FIRST)?'not set up yet':'no hour has passed yet'],[...missed.length?['Did not run: '+hours(missed)]:[],...broke.length?['Failed: '+hours(broke)]:[]]),
+   ...job('Homepage Update',[...e?[`ran at ${clock(e.at)}`+(mins(e.at)>270?', late':'')]:due?['due at 4:00 AM'+(mins(now)>270?', late':'')]:[],...more.length?[`${many(more.length,'other run')}, last at ${clock(more[0].at)}`+(more[0].open?' (in progress)':'')]:[]],
+    [...!e&&!due?['Scheduled update did not run']:[],...e?.failed?['Scheduled update failed: '+e.failed.join(', ')]:[],...lost?[`${many(lost,'other run')} failed`]:[]])]}))};
 document.getElementById('logb').onclick=()=>{
  log.showModal();
- fetch('log.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>log.querySelector('ol').replaceChildren(...j.map(e=>$('li',{},
+ const j=fetch('log.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+ drawRuns(j).catch(()=>runs.replaceChildren($('p',{textContent:'The runs could not be loaded from GitHub.'})));
+ j.then(j=>log.querySelector('ol').replaceChildren(...j.map(e=>$('li',{},
   $('div',{},$('i',{className:e.kind==='scheduled'?'s':'',textContent:KIND[e.kind]}),$('time',{dateTime:e.at,textContent:when(e.at)}),...e.kind==='page'?[]:[$('b',{textContent:e.n?many(e.n,'item'):'No changes'})]),
   ...e.kind==='page'?[$('p',{textContent:`Version ${e.version}: ${e.text}`})]:e.changes.map(line),
-  ...e.failed?[$('p',{className:'f',textContent:'Failed: '+e.failed.join(', ')})]:[],...e.check?checked(e.check):[])))
+  ...e.failed?[$('p',{className:'f',textContent:'Failed: '+e.failed.join(', ')})]:e.kind==='page'?[]:[$('p',{textContent:'Update succeeded'})],...e.check?checked(e.check):[])))
  ).catch(()=>log.querySelector('ol').replaceChildren($('li',{textContent:'The log could not be loaded.'})))};
 log.querySelector('button').onclick=()=>log.close();
 log.onclick=e=>{if(e.target===log)log.close()};

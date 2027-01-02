@@ -4,7 +4,7 @@ run-name: Hourly Check by ${{ github.event_name == 'schedule' && 'GitHub' || inp
 # wait for 4:00 AM in Austin, catch up when that was missed, or do nothing.
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '43 * * * *' # not on the hour, when GitHub is busiest
   workflow_dispatch: # a Claude scheduled task does this every day just before 4:00 AM
     inputs:
       by: {type: choice, options: [person, claude], default: person, description: Who starts it}

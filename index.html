@@ -115,7 +115,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <div class="hd"><h1>yRocket's Engineering Praxis: Posts and Codes</h1><button id="logb" type="button" aria-haspopup="dialog">Log</button></div>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 37 | Created 2026-12-30 | Updated 2027-01-02 1:21 AM CST</p>
+<p id="ver">Version 38 | Created 2026-12-30 | Updated 2027-01-02 1:35 AM CST</p>
 <p>Posts and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
@@ -264,10 +264,12 @@ const checked=c=>[$('p',{textContent:`Checks: ${c.passed} of ${c.passed+c.failed
  ...['cause','response'].filter(k=>c[k]).map(k=>$('p',{},k[0].toUpperCase()+k.slice(1),$('span',{textContent:': '+c[k]})))];
 const line=({text,names})=>{const more=parseInt(text)-names.length;return $('p',{},text,...names.length?[$('span',{textContent:': '+names.join(', ')+(more>0?` and ${more} more`:'')})]:[])};
 // Whether the two workflows ran. GitHub lists only the runs that started, so the hours without one are worked out here.
-const HOUR=36e5, FIRST=Date.parse('2027-01-01T18:00:00Z'), CLAUDE='2027-01-02', runs=document.getElementById('runs');
+const HOUR=36e5, FIRST=Date.parse('2027-01-01T18:00:00Z'), CLAUDE='2027-01-02', MOVED=Date.parse('2027-01-02T07:43:00Z'), runs=document.getElementById('runs');
 const part=(t,o)=>new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',...o}).format(new Date(t));
 const day=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:'America/Chicago'}), hour=t=>part(t,{hour:'numeric'}), clock=t=>part(t,{hour:'numeric',minute:'2-digit'});
-const hours=H=>{const G=[];H.forEach(h=>{const g=G.at(-1);g&&h-g[1]===HOUR?g[1]=h:G.push([h,h])});return G.map(([a,b])=>a===b?hour(a):`${hour(a)} to ${hour(b)}`).join(', ')};
+// Hourly Check is due at minute 43, and was due on the hour before MOVED.
+const slot=t=>t<MOVED?Math.floor(t/HOUR)*HOUR:MOVED+Math.floor((t-MOVED)/HOUR)*HOUR, at=t=>t<MOVED?hour(t):clock(t);
+const hours=H=>{const G=[];H.forEach(h=>{const g=G.at(-1);g&&h-g[1]===HOUR?g[1]=h:G.push([h,h])});return G.map(([a,b])=>a===b?at(a):`${at(a)} to ${at(b)}`).join(', ')};
 const list=(file,q)=>fetch(`https://api.github.com/repos/${OWNER}/${OWNER}.github.io/actions/workflows/${file}/runs?per_page=100&${q}`).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>j.workflow_runs.map(x=>({at:Date.parse(x.created_at),title:x.display_title||'',bad:x.status==='completed'&&!['success','cancelled'].includes(x.conclusion),open:x.status!=='completed'})));
 const job=(name,good,bad)=>[...good.length?[$('p',{},name+': ',$('span',{textContent:good.join(' | ')}))]:[],...bad.map((t,i)=>$('p',{className:'f',textContent:(good.length||i?'':name+': ')+t}))];
 const drawRuns=async j=>{
@@ -275,8 +277,8 @@ const drawRuns=async j=>{
  const [checks,calls,others]=await Promise.all([list('daily.yml','event=schedule&created=>='+since),list('daily.yml','event=workflow_dispatch&created=>='+since),list('contributions.yml','created=>='+since)]);
  const daily=(await j).filter(e=>e.kind==='scheduled').map(e=>({at:Date.parse(e.at),failed:e.failed,by:e.by}));
  runs.replaceChildren($('h3',{textContent:'Runs in the last 3 days'}),...days.flatMap(d=>{
-  const started=new Map(checks.map(c=>[Math.floor(c.at/HOUR)*HOUR,c])), this_=Math.floor(now/HOUR)*HOUR;
-  const slots=Array.from({length:74},(_,i)=>this_-(73-i)*HOUR).filter(h=>h>=FIRST&&day(h)===d&&(h<this_||started.has(h)));
+  const started=new Map(checks.map(c=>[slot(c.at),c])), this_=slot(now);
+  const slots=[...new Set(Array.from({length:223},(_,i)=>slot(now-(222-i)*HOUR/3)))].filter(h=>h>=FIRST&&day(h)===d&&(h<this_||started.has(h)));
   const missed=slots.filter(h=>!started.has(h)), broke=slots.filter(h=>started.get(h)?.bad);
   const e=daily.find(x=>day(x.at)===d), mins=t=>{const [h,m]=part(t,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).split(':');return h*60+ +m}, more=others.filter(x=>day(x.at)===d), lost=more.filter(x=>x.bad).length;
   const due=!e&&d===days[0];

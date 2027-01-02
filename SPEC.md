@@ -4,7 +4,7 @@
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 37 |
+| 이 SPEC이 기술하는 페이지 | Version 38 |
 | SPEC 작성일 | 2026-12-31 |
 
 이 문서는 spec의 네 요소로 구성한다.
@@ -241,7 +241,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, SandBox4Python, Math의 7개다. 
 | 항목 | 내용 |
 |---|---|
 | 제목 (브라우저 탭 제목도 같음) | yRocket's Engineering Praxis: Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 37 \| Created 2026-12-30 \| Updated 2027-01-02 1:21 AM CST` |
+| 버전 줄 (제목 바로 밑) | `Version 38 \| Created 2026-12-30 \| Updated 2027-01-02 1:35 AM CST` |
 | `Log` 버튼 | 제목과 같은 줄의 오른쪽 끝. 누르면 업데이트 기록(3.1.8)이 뜬다 |
 | 소개 | Posts and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
@@ -356,7 +356,7 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 |---|---|
 | 창 제목 | `Update log`. 그 밑에 `Scheduled runs start every day at 4:00 AM in Austin.` |
 | 실행 현황 | 기록보다 위에 `Runs in the last 3 days` 구역을 둔다. 오늘부터 3일을 하루씩, 작업별로 실행됐는지와 안 됐는지를 보인다. 창을 열 때 GitHub의 공개 실행 목록을 직접 읽으므로, 작업이 아예 실행되지 않은 것도 나온다. 못 읽으면 `The runs could not be loaded from GitHub.` |
-| 실행 현황: `Hourly Check by GitHub` | 지난 정각마다 그 시각부터 1시간 안에 시작한 예약 실행이 있으면 실행된 것으로 센다. 예: `2 of 9 ran`, `Did not run: 1 AM to 3 AM, 5 AM`. 진행 중인 시간은 실행된 경우에만 센다. 이 작업이 생긴 2027-01-01 12 PM부터 센다 |
+| 실행 현황: `Hourly Check by GitHub` | 예약 시각(매시 43분)마다 그때부터 1시간 안에 시작한 예약 실행이 있으면 실행된 것으로 센다. 예: `2 of 9 ran`, `Did not run: 1:43 AM to 3:43 AM, 5:43 AM`. 진행 중인 시간은 실행된 경우에만 센다. 이 작업이 생긴 2027-01-01 12 PM부터 센다. 2027-01-02 1:43 AM 전의 예약 시각은 정각으로 본다 |
 | 실행 현황: `Hourly Check by Claude` | Claude 예약 작업이 시작시킨 그날 3 AM 이후의 첫 실행. `ran at 3:50 AM`에 결과를 붙인다. 이 실행이 그날 갱신을 시작했으면 `started the update`, 다른 실행이 이미 했으면 `already updated, nothing to do`, 진행 중이면 `in progress`, 끝났는데 그날 갱신이 없으면 `no update recorded`. 아직이면 `due at 4:00 AM`, 4:30 AM이 지나도 없으면 `Did not run`. 2027-01-02부터 보인다 |
 | 실행 현황: `Homepage Update` | 그날 예약 갱신을 `ran at 4:00 AM`, `did not run`, 아직이면 `due at 4:00 AM`으로 쓴다. 4:30 AM 뒤에 시작했으면 `late`, 실패했으면 실패한 단계를 붙인다. 그 밖의 실행은 수와 마지막 시각, 실패한 수를 쓴다 |
 | 이름표 | `Homepage Update (daily, by Claude)`와 `Homepage Update (daily, by GitHub)` 매일 정해진 시각의 갱신과 이를 시작시킨 쪽(사람이 `Hourly Check`를 실행했으면 `daily, by hand`), `Homepage Update (after new version)` 페이지를 고쳐 올린 직후의 자동 작업, `Homepage Update (manual)` 손으로 실행한 작업, `New version` 페이지 자체의 새 버전. 매일 갱신만 색을 채워 구별한다 |
@@ -459,3 +459,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 35 | `Log` 창에서 검사 번호를 빼고, 늦은 갱신을 끝난 시각과 기한으로 표시 |
 | 36 | `Log` 창의 이름표를 `Homepage Update (daily)`, `(after new version)`, `(manual)`과 `New version`으로 변경 |
 | 37 | 매일 갱신을 누가 시작했는지(Claude, GitHub) `Log` 창에 표시 |
+| 38 | `Hourly Check`의 실행 여부를 매시 43분 기준으로 표시 |

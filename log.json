@@ -1,5 +1,11 @@
 [
  {
+  "at": "2027-01-02T06:51:26Z",
+  "kind": "page",
+  "version": 34,
+  "text": "Show in the Log window whether Hourly Check and Homepage Update ran"
+ },
+ {
   "at": "2027-01-02T04:54:43Z",
   "kind": "push",
   "n": 11,

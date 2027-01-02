@@ -4,7 +4,7 @@
 |---|---|
 | 대상 | https://ykim2718.github.io/ |
 | 저장소 | `ykim2718/ykim2718.github.io`, branch `main` |
-| 이 SPEC이 기술하는 페이지 | Version 34 |
+| 이 SPEC이 기술하는 페이지 | Version 35 |
 | SPEC 작성일 | 2026-12-31 |
 
 이 문서는 spec의 네 요소로 구성한다.
@@ -138,7 +138,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, SandBox4Python, Math의 7개다. 
 - 새 버전의 내용은 그 버전을 처음 올린 commit의 제목이다. 그래서 commit 제목은 바뀐 점을 알 수 있는 영어로 쓴다.
 - 최신 300건만 둔다.
 - 운영 검사의 결과는 그 실행의 기록에 `check`로 넣는다. `OPERATIONS-SPEC.md` 3.10을 따른다.
-- `check`의 형식: `{at, spec, operations, passed, failed: [{id, name, seen}], cause, response, verified}`. `name`, `cause`, `response`는 영어다. `verified`는 되돌린 뒤의 검사에 합격했는지이며, 되돌리지 않았으면 없다
+- `check`의 형식: `{at, spec, operations, passed, failed: [{id, name, seen, due}], cause, response, verified}`. `name`, `cause`, `response`는 영어다. `due`는 `OPERATIONS-SPEC.md` 4장 C1의 한계 시각이며 C1에만 있다. 없는 옛 기록은 `04:30`으로 본다. `verified`는 되돌린 뒤의 검사에 합격했는지이며, 되돌리지 않았으면 없다
 - 형식: `[{at, kind, n, changes: [{text, names}], failed, check}]`, 최신순. 새 버전은 `{at, kind: "page", version, text}`
 
 ### 2.6 폴더 카드 목록
@@ -240,7 +240,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, SandBox4Python, Math의 7개다. 
 | 항목 | 내용 |
 |---|---|
 | 제목 (브라우저 탭 제목도 같음) | yRocket's Engineering Praxis: Posts and Codes |
-| 버전 줄 (제목 바로 밑) | `Version 34 \| Created 2026-12-30 \| Updated 2027-01-02 12:51 AM CST` |
+| 버전 줄 (제목 바로 밑) | `Version 35 \| Created 2026-12-30 \| Updated 2027-01-02 12:54 AM CST` |
 | `Log` 버튼 | 제목과 같은 줄의 오른쪽 끝. 누르면 업데이트 기록(3.1.8)이 뜬다 |
 | 소개 | Posts and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories. |
 
@@ -362,7 +362,7 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 항목 수 | `Page update`가 아닌 기록에 `7 items`처럼 바뀐 항목의 합계를 쓴다. 없으면 `No changes` |
 | 내용 | 종류별 수와 이름. 예: `2 posts changed: <제목>, <제목>`. 이름은 10개까지 쓰고 나머지는 `and 3 more`로 쓴다. `Page update`는 `Version 20: <바뀐 내용>`이다 |
 | 갱신 결과 | `Page update`가 아닌 기록에 쓴다. 모든 단계가 끝났으면 `Update succeeded`, 아니면 실패한 단계를 `Failed: excerpts`처럼 쓴다. 운영 검사의 합격 여부와는 별개다 |
-| 운영 검사 | 검사 결과가 있는 기록에 `Checks: 9 of 10 passed \| SPEC 33, operations SPEC 2`를 쓴다. 불합격이면 실패와 같은 색으로 `Failed checks: C1 daily update time (16:53)`처럼 측정값과 함께 쓰고, 그 밑에 `Cause:`와 `Response:`를 있는 것만 쓴다 |
+| 운영 검사 | 검사 결과가 있는 기록에 `Checks: 9 of 10 passed \| SPEC 33, operations SPEC 2`를 쓴다. 불합격은 실패와 같은 색으로 쓴다. 매일 갱신의 완료 시각은 `Late: daily update finished at 16:53, due by 04:30`, 아직 안 끝났으면 `Late: daily update not finished, due by 04:30`이다. 나머지는 `Failed checks: response time`처럼 이름을 쓴다. `C1` 같은 기준 번호는 쓰지 않는다. 그 밑에 `Cause:`와 `Response:`를 있는 것만 쓴다 |
 | 데이터를 못 읽을 때 | `The log could not be loaded.` |
 
 ### 3.2 디자인
@@ -454,3 +454,4 @@ repo마다 구역을 하나 두고, 폴더마다 그림 카드 하나를 놓는�
 | 32 | 카드 이름 AI and ML을 Machine Intelligence로 변경 |
 | 33 | `Log` 창에 운영 검사의 결과, 원인, 대응 표시. 이 문서를 spec의 네 요소로 다시 구성 |
 | 34 | `Log` 창에 `Hourly Check`와 `Homepage Update`가 실행됐는지 표시. 갱신 결과와 검사 측정값 표시 |
+| 35 | `Log` 창에서 검사 번호를 빼고, 늦은 갱신을 끝난 시각과 기한으로 표시 |

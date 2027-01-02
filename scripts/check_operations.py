@@ -285,14 +285,17 @@ def after(limits, expires):
         print('ok  ' if good else 'FAIL', c, limits[c][0], '|', limits[c][1], '|', seen)
     print(done)
     report(limits, result, done)
-    hand_over(result, response, verified)
+    hand_over(limits, result, response, verified)
 
 
-def hand_over(result, response, verified):
+def hand_over(limits, result, response, verified):
     """Give the record of this check to the next step, and say whether anything is new since the last record."""
     log = json.loads((ROOT / 'log.json').read_text(encoding='utf-8'))
     last = next((e['check'] for e in log if 'check' in e), {'failed': []})
     bad = [{'id': c, 'name': NAMES[c], 'seen': result[c][1]} for c in result if not result[c][0]]
+    for f in bad:
+        if f['id'] == 'C1':
+            f['due'] = '{:02d}:{:02d}'.format(*limits['C1'][2])
     spec, operations = versions()
     record = {'at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'spec': spec, 'operations': operations,
               'passed': len(result) - len(bad), 'failed': bad}

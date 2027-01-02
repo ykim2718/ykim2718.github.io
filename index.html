@@ -115,7 +115,7 @@ footer{color:var(--mute);font-size:14px;margin:60px 0 48px;padding-top:16px;bord
 <header>
 <div class="hd"><h1>yRocket's Engineering Praxis: Posts and Codes</h1><button id="logb" type="button" aria-haspopup="dialog">Log</button></div>
 <!-- On every revision of this page: add 1 to Version and set Updated to the current US Central time (CST in winter, CDT in summer). Keep Created. -->
-<p id="ver">Version 34 | Created 2026-12-30 | Updated 2027-01-02 12:51 AM CST</p>
+<p id="ver">Version 35 | Created 2026-12-30 | Updated 2027-01-02 12:54 AM CST</p>
 <p>Posts and code on machine learning, mathematics, semiconductors and programming, collected from my GitHub repositories.</p>
 </header>
 <main>
@@ -257,8 +257,10 @@ document.addEventListener('click',e=>{if(e.target.closest('a'))keep()});
 const log=document.getElementById('log'), KIND={scheduled:'Scheduled',manual:'Manual',push:'After page update',page:'Page update'};
 const when=t=>{const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).formatToParts(new Date(t)).forEach(x=>p[x.type]=x.value);return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} ${p.dayPeriod} ${p.timeZoneName}`};
 // The result of the operations checks of a run.
+const late=f=>f.id==='C1', due=f=>`Late: daily update ${/^\d/.test(f.seen)?'finished at '+f.seen:'not finished'}, due by ${f.due||'04:30'}`;
 const checked=c=>[$('p',{textContent:`Checks: ${c.passed} of ${c.passed+c.failed.length} passed | SPEC ${c.spec}, operations SPEC ${c.operations}`}),
- ...c.failed.length?[$('p',{className:'f',textContent:'Failed checks: '+c.failed.map(f=>`${f.id} ${f.name}`+(f.seen==='아직 안 함'?' (not yet)':/^[ -~]+$/.test(f.seen)?` (${f.seen})`:'')).join(', ')})]:[],
+ ...c.failed.filter(late).map(f=>$('p',{className:'f',textContent:due(f)})),
+ ...c.failed.every(late)?[]:[$('p',{className:'f',textContent:'Failed checks: '+c.failed.filter(f=>!late(f)).map(f=>f.name).join(', ')})],
  ...['cause','response'].filter(k=>c[k]).map(k=>$('p',{},k[0].toUpperCase()+k.slice(1),$('span',{textContent:': '+c[k]})))];
 const line=({text,names})=>{const more=parseInt(text)-names.length;return $('p',{},text,...names.length?[$('span',{textContent:': '+names.join(', ')+(more>0?` and ${more} more`:'')})]:[])};
 // Whether the two workflows ran. GitHub lists only the runs that started, so the hours without one are worked out here.

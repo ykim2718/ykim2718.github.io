@@ -1,5 +1,12 @@
 [
  {
+  "at": "2027-01-02T10:00:08Z",
+  "kind": "scheduled",
+  "by": "claude",
+  "n": 0,
+  "changes": []
+ },
+ {
   "at": "2027-01-02T07:36:03Z",
   "kind": "page",
   "version": 38,

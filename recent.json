@@ -1,5 +1,19 @@
 [
  {
+  "repo": "Math",
+  "title": "Turing Patterns in a Reaction-Diffusion Model",
+  "path": "Turing-Pattern/turing-pattern-ko.md",
+  "date": "2027-01-01",
+  "added": "2027-01-01"
+ },
+ {
+  "repo": "Math",
+  "title": "Width-Constrained Compact Hexagonal Packing",
+  "path": "Optimization/Hexagonal-Packing/hexagonal-packing-optimization-ko.md",
+  "date": "2027-01-01",
+  "added": "2027-01-01"
+ },
+ {
   "repo": "AIML",
   "title": "Spec-Driven Operations (SDO)",
   "path": "AIOps/Spec-Driven-Development/spec-driven-operations-ko.md",

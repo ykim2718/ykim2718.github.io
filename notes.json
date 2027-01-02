@@ -1,9 +1,9 @@
 {
  "asof": "2027-01-01",
  "total": {
-  "posts": 235,
-  "code": 2775,
-  "charts": 5,
+  "posts": 237,
+  "code": 2777,
+  "charts": 6,
   "slides": 4
  },
  "repos": {
@@ -442,7 +442,7 @@
     "Linear-Algebra": 20,
     "Notation": 1,
     "Numerics": 3,
-    "Optimization": 1,
+    "Optimization": 6,
     "R2-Aggregation": 7,
     "R2-Between-Within-Wafer": 3,
     "R2-Excel-vs-Sklearn": 1,
@@ -453,6 +453,7 @@
     "Standard-Deviation-of-Standard-Deviations": 13,
     "Statistical Process Control": 79,
     "Time-Series": 10,
+    "Turing-Pattern": 7,
     "ZScore": 10
    },
    "d": {
@@ -483,6 +484,7 @@
     "Linear-Algebra/Row-Space/row-space-primer-ko.md": "Row Space Primer",
     "Linear-Algebra/Singular-Value-Decomposition/singular-value-decomposition-primer-ko.md": "Singular Value Decomposition Primer",
     "Notation/Conditioning-vs-Parameterization/conditioning-vs-parameterization.md": "The notation of | for Conditioning and ; for Parameterization in Statistics",
+    "Optimization/Hexagonal-Packing/hexagonal-packing-optimization-ko.md": "Width-Constrained Compact Hexagonal Packing",
     "Optimization/Lagrange-Multiplier/lagrange-multiplier-ko.md": "Lagrange Multiplier Method",
     "R2-Aggregation/r2-aggregation-ko.md": "R2 by Aggregation Level",
     "R2-Between-Within-Wafer/r2-between-within-wafer-ko.md": "R2 Decomposition into Between-Wafer and Within-Wafer",
@@ -515,6 +517,7 @@
     "Statistical Process Control/Uniformity/wafer-uniformity-index.md": "The Wafer Uniformity Index",
     "Statistical Process Control/Xbar-S-Chart/xbar-s-chart.md": "The xbar-s Control Chart",
     "Time-Series/Stationary/stationarity-ko.md": "Stationarity in Engineering Data",
+    "Turing-Pattern/turing-pattern-ko.md": "Turing Patterns in a Reaction-Diffusion Model",
     "ZScore/long-term-short-term-sigma-shift.md": "The 1.5 Sigma Shift Between Long-Term and Short-Term Capability",
     "ZScore/standard-error-of-the-mean-ko.md": "Standard Deviation of a Population and of Its Sample Mean",
     "ZScore/standard-error-of-the-mean.md": "Standard Deviation of a Population and of Its Sample Mean",
@@ -548,6 +551,7 @@
     "32bde883c3",
     "5e2b435042",
     "96c0dc8bb6",
+    "e1baa26fd8",
     "869daa3b75",
     "ab41bec0ab",
     "0370db2586",
@@ -580,6 +584,7 @@
     "834d4b355b",
     "755fa30f0c",
     "ecd1b3c8ad",
+    "ad2dbbddd7",
     "4b1bc6d357",
     "ef20092454",
     "efe45afd83",

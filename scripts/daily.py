@@ -1,5 +1,5 @@
 """Decide whether the daily update starts now (OPERATIONS-SPEC.md 3.1). daily.yml runs this every hour."""
-import json, os, time
+import json, os, time, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -19,9 +19,23 @@ def decide(now, log):
     return not done, 0
 
 
+def running():
+    """Whether an earlier run of daily.yml is still updating. It writes log.json only near its end."""
+    url = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/daily.yml/runs?status=in_progress"
+    request = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN']})
+    try:
+        with urllib.request.urlopen(request, timeout=40) as r:
+            return any(str(run['id']) != os.environ['GITHUB_RUN_ID'] for run in json.load(r)['workflow_runs'])
+    except Exception as e:  # updating twice is better than not at all
+        print(f'::warning::could not look for other runs: {e}', flush=True)
+        return False
+
+
 if __name__ == '__main__':
     now = datetime.now(ZoneInfo('America/Chicago'))
     due, wait = (True, 0) if os.environ['EVENT'] == 'push' else decide(now, json.loads(LOG.read_text(encoding='utf-8')))
+    if due and not wait and os.environ['EVENT'] != 'push' and running():
+        due = False
     print(f'{now:%Y-%m-%d %H:%M} in Austin:', f'start in {wait:.0f} s' if due else 'nothing to do', flush=True)
     time.sleep(wait)
     if due:

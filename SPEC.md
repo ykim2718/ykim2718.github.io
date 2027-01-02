@@ -226,6 +226,7 @@ AIML, MLOps, Semiconductor, Snippets, MongoDB, SandBox4Python, Math의 7개다. 
 | Math | Standard-Deviation-of-Standard-Deviations | How much a standard deviation varies |
 | Math | Statistical Process Control | Control charts, capability and uniformity |
 | Math | Time-Series | Stationary and non-stationary series |
+| Math | Turing-Pattern | Spots, stripes and mazes from reaction and diffusion |
 | Math | ZScore | z-scores and standard error |
 
 ## 3. Behavior (기능과 동작)

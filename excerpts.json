@@ -767,6 +767,10 @@
   "blob": "96c0dc8bb697511936fba940a37285f3b7a7e46c",
   "text": "In statistical and machine learning notation, the vertical bar denotes conditioning one random variable on another, as in a VAE encoder giving latent z from input x. The semicolon separates random variables from distribution parameters such as mean and covariance, while subscripts like phi mark learned weights updated during training."
  },
+ "Math/Optimization/Hexagonal-Packing/hexagonal-packing-optimization": {
+  "blob": "e1baa26fd8c9b13aec59efd7f2c8b8b8c96c1b86",
+  "text": "Equal circles are packed into centered, hexagonally offset rows of limited width by minimizing mean squared distance from the centroid. Integer branch and bound matches exhaustive search in 55 cases. With four per row, nine give 4-3-2 and eleven an uneven-looking 1-4-3-2-1. Row-difference, farthest-circle and incremental variants are outlined."
+ },
  "Math/Optimization/Lagrange-Multiplier/lagrange-multiplier": {
   "blob": "869daa3b753723dc5a219d83166661f4221e2110",
   "text": "At equality-constrained extrema with nonzero constraint gradient, objective and constraint gradients are parallel; setting the Lagrangian's derivatives to zero finds candidates. The multiplier measures optimum sensitivity to the constraint constant. Maximizing xy with x+y=10 gives x=y=5. Applications include SVMs, regularization, and semiconductor recipes; inequalities require KKT conditions."
@@ -870,6 +874,10 @@
  "Math/Time-Series/Stationary/stationarity": {
   "blob": "ecd1b3c8ade6f6abe8065e3d74f187da8d1e612f",
   "text": "Stationarity in engineering data means statistics stay unchanged over time. Weak stationarity requires constant mean, constant variance and lag-only autocovariance, supporting spectral analysis and model reuse across signal, vibration and reliability engineering. Finite records are assessed using split comparisons, ADF and KPSS tests. Judgments depend on the observation window; non-stationarity needs cause-specific treatment and can be informative."
+ },
+ "Math/Turing-Pattern/turing-pattern": {
+  "blob": "ad2dbbddd7329d07d8987a13f8966197bf01c648",
+  "text": "A Gray-Scott-type reaction-diffusion model is analyzed for Turing instability, which requires a faster-diffusing inhibitor; wavelength scales with the square root of diffusivity. Noise grows into patterns when the condition holds. Eight spot, stripe, maze, hole, ring and spiral patterns instead arise from large stimuli; only rings and spirals survive equal diffusion."
  },
  "Math/ZScore/long-term-short-term-sigma-shift": {
   "blob": "4b1bc6d357fbf8c5c21f463cfe6bc093a8e9a966",

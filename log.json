@@ -1,5 +1,11 @@
 [
  {
+  "at": "2027-01-02T07:22:12Z",
+  "kind": "page",
+  "version": 37,
+  "text": "Let a Claude scheduled task start the daily update, and show who started it in the Log window"
+ },
+ {
   "at": "2027-01-02T07:09:44Z",
   "kind": "page",
   "version": 36,
